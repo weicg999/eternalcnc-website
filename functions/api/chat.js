@@ -2842,8 +2842,23 @@ export async function onRequestPost(context) {
     });
 
   } catch (err) {
+    // 2026-11-29 修复：AbortError 以前一律当「客户端断连」返 499 —— 那是误标。
+    // 真身是 Workers AI 25s 软超时（或视觉 12s 超时），客户端根本没断。
+    // 首轮超时又不重试，结果客户拿到空回复（实测 8/21 场景）。
+    // 改为按访客语种回一段兜底话术，走同一条 SSE 流，前端无需改动。
     if (err.name === 'AbortError') {
-      return jsonResponse(499, { code: 499, msg: 'Client closed request' }, origin);
+      console.warn('AI soft timeout — serving multilingual fallback:', err.message, visitorLangRaw || userLang);
+      const fallback = getFallbackReply(userLang, visitorLangRaw);
+      return new Response(createSseStream(fallback, conversationId || ('timeout_' + userId), null), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache, no-transform',
+          'Connection': 'keep-alive',
+          'X-Accel-Buffering': 'no',
+          ...corsHeaders(origin),
+        },
+      });
     }
     console.error('Chat API error:', err);
     return jsonResponse(502, { code: 502, msg: 'Upstream service error', detail: err.message }, origin);
