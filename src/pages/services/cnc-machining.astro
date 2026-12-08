@@ -51,11 +51,130 @@ const capabilities = [
   },
 ];
 
+// 规格一览：数值全部来自站内 /capabilities/size-range/ 与设备页，可逐项核对
+const specs = [
+  { label: 'Max milling travel (X / Y / Z)', value: '1270 × 700 × 700 mm' },
+  { label: 'Max turning swing', value: 'Ø400 mm' },
+  { label: 'Max turning length', value: '700 mm' },
+  { label: 'Bar feed capacity', value: 'Ø65 mm' },
+  { label: '5-axis rotary table', value: 'Ø400 mm' },
+  { label: '5-axis travel (X / Y / Z)', value: '500 × 450 × 400 mm' },
+  { label: 'Minimum tool diameter', value: '0.1 mm' },
+  { label: 'Minimum feature size', value: '0.15 mm' },
+  { label: 'Minimum wall thickness', value: '0.5 mm' },
+  { label: 'Max part weight', value: '25 kg / piece' },
+  { label: 'Batch size', value: '1 – 10,000 pcs' },
+  { label: 'General tolerance', value: 'ISO 2768-m (ISO 2768-f on request)' },
+];
+
+const toleranceRows = [
+  { feature: 'Linear dimensions', standard: 'ISO 2768-m', tight: '±0.01 mm on critical features' },
+  { feature: 'Angular dimensions', standard: '±0.5° general', tight: '±0.01° on machined datums' },
+  { feature: 'Surface roughness', standard: 'Ra 1.6–3.2 µm as-machined', tight: 'Ra 0.4 µm (precision grinding)' },
+  { feature: 'True position', standard: 'Per drawing', tight: '⌀0.02 mm' },
+  { feature: 'Flatness / parallelism', standard: 'ISO 2768-m', tight: '0.01 mm on ground faces' },
+  { feature: 'GD&T interpretation', standard: 'ASME Y14.5 / ISO GPS', tight: '—' },
+];
+
+const leadTimes = [
+  { stage: 'Quotation', time: 'Within 2 hours', note: 'During Shenzhen business hours (GMT+8)' },
+  { stage: 'Prototype — rush', time: '3–5 days', note: 'Simplified fixture, priority machine allocation' },
+  { stage: 'Standard sample', time: '7 days', note: 'Full routing with first-article inspection' },
+  { stage: 'Small batch (10–50 pcs)', time: '10–15 days', note: 'Dedicated quality plan, sampling inspection' },
+  { stage: 'Mass production (50+ pcs)', time: '15–30 days', note: 'Stable output, PPAP documentation available' },
+];
+
+const materialGroups = [
+  { group: 'Aluminum', grades: '6061-T6, 7075-T6, 2024-T4, 5052', note: 'Housings, brackets, heat sinks, structural frames' },
+  { group: 'Stainless steel', grades: '303, 304, 316L, 17-4PH, 440C', note: 'Shafts, food-grade parts, medical instruments' },
+  { group: 'Carbon & alloy steel', grades: '1045, 4140, P20, H13', note: 'Mold bases, gears, fixtures, wear parts' },
+  { group: 'Titanium', grades: 'Ti-6Al-4V (Grade 5)', note: 'Aerospace brackets, implants, lightweight joints' },
+  { group: 'Copper alloys', grades: 'C360 brass, C110 copper, bronze', note: 'Electrical contacts, bushings, RF components' },
+  { group: 'Engineering plastics', grades: 'PEEK, POM (Delrin), Nylon, PC, PTFE, UHMW', note: 'Insulators, seals, low-friction guides' },
+];
+
+const typicalParts = [
+  {
+    title: 'Robotic joint flanges & housings',
+    body: 'Machined from 6061-T6 and 7075 on 4-axis and 5-axis centers. Bearing seats held to ±0.01 mm, anodized for wear resistance. Wall thickness typically 3–6 mm on weight-critical arms.',
+    href: '/industries/robotics/',
+    linkText: 'Robotics machining →',
+  },
+  {
+    title: 'Medical instrument components',
+    body: 'Stainless 303/316L and Ti-6Al-4V parts with Ra 0.4 µm surfaces, passivated and deburred to instrument standards. Small features down to 0.15 mm on surgical and diagnostic hardware.',
+    href: '/industries/medical/',
+    linkText: 'Medical machining →',
+  },
+  {
+    title: 'Automotive fixtures & check gauges',
+    body: '1045 and 4140 fixture plates, locating pins and checking fixtures. Flatness held to 0.01 mm across ground faces, with datum-aligned hole patterns verified against the drawing.',
+    href: '/industries/automotive/',
+    linkText: 'Automotive machining →',
+  },
+];
+
+const faq = [
+  {
+    q: 'What is the minimum order quantity for CNC machining?',
+    a: 'One piece. We machine prototypes and one-offs at the same tolerance as production runs. There is no setup fee structure that punishes small orders — you pay for machine time and material, and we quote it per part.',
+  },
+  {
+    q: 'How fast can you return a quote?',
+    a: 'Within 2 hours during Shenzhen business hours (GMT+8). Send a STEP or IGES file plus quantity, material and any critical tolerances. If the drawing has open questions, our engineers come back with a DFM note rather than a silent delay.',
+  },
+  {
+    q: 'What tolerance can you hold?',
+    a: 'General tolerances follow ISO 2768-m. On critical features — bearing seats, mating faces, ground surfaces — we hold ±0.01 mm, with true position to ⌀0.02 mm and surface finish down to Ra 0.4 µm when grinding is required.',
+  },
+  {
+    q: 'Can you machine from a 3D model only, without a 2D drawing?',
+    a: 'Yes, for parts where the geometry defines everything. But for anything with fits, threads or GD&T callouts, a 2D drawing removes ambiguity — otherwise we have to assume tolerances, and assumptions are where rework comes from.',
+  },
+  {
+    q: 'What is the largest part you can machine?',
+    a: 'Milling up to 1270 × 700 × 700 mm. Turning up to Ø400 mm swing and 700 mm length, with bar feed to Ø65 mm. Single parts up to 25 kg. For anything larger we will tell you honestly rather than quote and fail.',
+  },
+  {
+    q: 'Do you provide material certificates?',
+    a: 'Yes. EN 10204 3.1 certificates are available on request for production orders, and full batch traceability is maintained from incoming material to shipped part.',
+  },
+  {
+    q: 'Can you handle surface finishing as well as machining?',
+    a: 'Anodizing, passivation, plating, painting and heat treatment are carried out by vetted partners under our unified quality control — we inspect the finished parts before they ship, so you deal with one supplier and one set of documents.',
+  },
+  {
+    q: 'Are you ISO 9001 certified?',
+    a: 'Certification is currently in progress. Our quality control process already runs to ISO 9001 requirements — first-article inspection, AQL 2.5 sampling, documented inspection reports and PPAP where required.',
+  },
+  {
+    q: 'How do you ship, and who handles customs?',
+    a: 'DHL and FedEx for express, sea freight for bulk. Standard terms are FOB Shenzhen; we can quote CIF or DDP if you prefer to have the logistics handled end to end.',
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
 const standards = [
-  { label: 'Surface Finish Control', desc: 'Roughness measured by profilometer. Anodizing, passivation, plating and painting available.' },
+  { label: 'Surface Finish Control', desc: 'Roughness measured by profilometer. Anodizing, passivation, plating and painting available through vetted partners under our QC.' },
   { label: 'Dimensional Inspection', desc: "First-article and sampling use CMM verification (via our group's shared metrology center on request), compliant with ISO 2768-m and AQL 2.5 sampling standards." },
   { label: 'Material Traceability', desc: 'EN 10204 3.1 material certificates available on request; full batch traceability maintained.' },
   { label: 'Quality Documentation', desc: 'PPAP, FAI reports, and full inspection records available for production orders.' },
+];
+
+const steps = [
+  { n: '01', title: 'Send your files', desc: 'STEP, IGES, STL, DWG or PDF, plus quantity, material and any critical tolerances. No account needed — the quote form takes drawings up to 25 MB each.' },
+  { n: '02', title: 'DFM review & quote', desc: 'An engineer reviews manufacturability and returns a price and lead time within 2 hours. If something in the drawing will cost you money for no reason, we say so.' },
+  { n: '03', title: 'First article approval', desc: 'For production orders we machine and inspect a first article, send the dimensional report, and wait for your approval before running the batch.' },
+  { n: '04', title: 'Production & shipping', desc: 'Batch machining with in-process checks, final inspection, documentation pack, then DHL, FedEx or sea freight depending on volume and urgency.' },
 ];
 ---
 
@@ -81,6 +200,25 @@ const standards = [
         <a href="/services/dfm-analysis/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
           Free DFM Review →
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">What We Do</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">From a drawing to a part that fits</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          We machine metal and engineering-plastic parts for equipment builders, robotics companies and medical device manufacturers. Most of what leaves our floor is functional hardware — brackets, housings, shafts, flanges, fixtures and manifolds — where the part has to assemble correctly on the first try, not just look right in a photo.
+        </p>
+        <p>
+          The work splits roughly three ways: single prototypes that need to be in hand this week, small batches of 10 to 50 pieces for pilot builds, and repeat production runs where the drawing is frozen and the job is consistency. The same machines and the same inspection routine cover all three — we do not run prototypes on a different, looser standard and then discover the tolerance was never achievable at volume.
+        </p>
+        <p>
+          Quoting is done by engineers, not by a price list. That matters more than it sounds: a drawing with a ±0.005 mm callout on a non-functional surface is a drawing that will cost you money for no reason, and we will tell you so before you place the order rather than after.
+        </p>
       </div>
     </div>
   </section>
@@ -117,7 +255,7 @@ const standards = [
                 <>
                   <p class="text-xs mb-1" style="color: var(--text-muted);">Precision Tolerance</p>
                   <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
+                  <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
                   <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">Common Materials</p>
                   <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
                 </>
@@ -129,7 +267,246 @@ const standards = [
     </div>
   </section>
 
-  <!-- Machining Process Showcase -->
+  <!-- Specs -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Specifications</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Capabilities at a Glance</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        The numbers below are the limits we actually run to, not catalogue maximums. If your part sits near an edge — a long thin wall, a deep pocket, a heavy blank — send it anyway and we will tell you whether it is practical on our machines.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Parameter</th>
+              <th class="text-left px-4 py-3 font-semibold">Capability</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {specs.map((s) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3">{s.label}</td>
+                <td class="px-4 py-3 font-medium whitespace-nowrap" style="color: var(--brand-dark);">{s.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Full machine-by-machine detail: <a href="/capabilities/size-range/" class="underline" style="color: var(--brand-red);">size range</a> ·
+        <a href="/capabilities/equipment/" class="underline" style="color: var(--brand-red);">equipment list</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Materials</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What We Machine</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Stocked and commonly run grades. Anything not listed is usually a phone call away from our material suppliers — the question is whether it machines well and whether the price makes sense for your application.
+      </p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {materialGroups.map((m) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <h3 class="font-bold mb-2" style="color: var(--brand-dark);">{m.group}</h3>
+            <p class="text-sm font-medium mb-2" style="color: var(--brand-red);">{m.grades}</p>
+            <p class="text-sm" style="color: var(--text-muted);">{m.note}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-sm" style="color: var(--text-muted);">
+        Material properties, machinability and substitution guidance:
+        <a href="/materials/" class="underline font-medium" style="color: var(--brand-red);">full materials guide →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Tolerance -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Precision</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Tolerances &amp; Surface Finish</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Two columns: what we hold as a matter of course, and what is achievable when a feature genuinely needs it. The second column costs more — it means slower passes, extra setups and more inspection — so it belongs on functional surfaces, not everywhere.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Feature</th>
+              <th class="text-left px-4 py-3 font-semibold">Standard</th>
+              <th class="text-left px-4 py-3 font-semibold">When required</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {toleranceRows.map((r) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{r.feature}</td>
+                <td class="px-4 py-3">{r.standard}</td>
+                <td class="px-4 py-3">{r.tight}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Detailed tolerance standards: <a href="/capabilities/tolerance/" class="underline" style="color: var(--brand-red);">precision standards →</a> ·
+        Surface finishing options: <a href="/services/surface-treatment/" class="underline" style="color: var(--brand-red);">surface treatment →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Lead times -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Timeline</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">How Long It Takes</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Typical working days from drawing approval, not from enquiry. Rush slots exist and we will say honestly whether your date is achievable before you commit.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color); background-color: var(--card-white);">
+          <thead>
+            <tr style="color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Stage</th>
+              <th class="text-left px-4 py-3 font-semibold">Typical lead time</th>
+              <th class="text-left px-4 py-3 font-semibold">Notes</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {leadTimes.map((l) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{l.stage}</td>
+                <td class="px-4 py-3 whitespace-nowrap">{l.time}</td>
+                <td class="px-4 py-3" style="color: var(--text-muted);">{l.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Full lead time policy and logistics options: <a href="/capabilities/lead-time/" class="underline" style="color: var(--brand-red);">lead time →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Quality -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Quality Control</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Quality Standards</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Every order follows our full quality control process.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {standards.map((std) => (
+          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
+            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Typical parts -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Applications</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Typical Parts We Machine</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Three categories that come through our floor most often. None of them are exotic — they are the parts that have to work, in equipment that has to keep running.
+      </p>
+      <div class="grid md:grid-cols-3 gap-6">
+        {typicalParts.map((p) => (
+          <div class="p-7 border rounded-lg flex flex-col" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <h3 class="font-bold mb-3" style="color: var(--brand-dark);">{p.title}</h3>
+            <p class="text-sm leading-relaxed mb-5 flex-1" style="color: var(--text-body);">{p.body}</p>
+            <a href={p.href} class="text-sm font-medium underline" style="color: var(--brand-red);">{p.linkText}</a>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-sm" style="color: var(--text-muted);">
+        More worked examples: <a href="/cases/cnc/" class="underline" style="color: var(--brand-red);">CNC machining cases →</a> ·
+        <a href="/cases/5-axis/" class="underline" style="color: var(--brand-red);">5-axis cases →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Process</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">How It Works</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Four steps, no account setup, no sales call required before you see a price.
+      </p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {steps.map((s) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <p class="text-2xl font-bold mb-3" style="color: var(--brand-red);">{s.n}</p>
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{s.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Pricing</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">How the Price Is Built</h2>
+      <p class="mb-8" style="color: var(--text-muted);">
+        The same drawing can come back at $8 and at $24 from two suppliers, and both quotes can be honestly calculated. The gap is almost never the hourly rate — it is what each shop assumed.
+      </p>
+      <div class="space-y-6 text-base leading-relaxed" style="color: var(--text-body);">
+        <div>
+          <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Material</h3>
+          <p>A 6061 block is cheap; a 7075 block of the same size can cost three times more. When a drawing says &ldquo;aluminum&rdquo; without a grade, two shops will quote two different metals and neither is wrong — they just read the drawing differently.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Tolerance and finish</h3>
+          <p>A ±0.1 mm part and a ±0.01 mm part are not the same job. The tight one needs slower passes, more setups and more inspection — typically 40–60% more machine time. Add Ra 0.4 µm and it needs grinding after machining, which is a second process on a second machine.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Volume</h3>
+          <p>Setup is a fixed cost, and one part carries all of it. A hundred parts share it. This is why the first unit always looks expensive and the hundredth looks cheap — not because anything changes on the shop floor.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Lead time</h3>
+          <p>Rush work means taking a machine off another job. It genuinely costs more, and we would rather say that upfront than quote a normal price and then explain the delay.</p>
+        </div>
+      </div>
+      <div class="mt-8 p-6 border-l-4 rounded-r-lg" style="background-color: var(--card-white); border-color: var(--brand-red);">
+        <p class="text-sm leading-relaxed" style="color: var(--text-body);">
+          What we will not do: quote a number that only works if nothing goes wrong. If a drawing carries a tolerance we cannot hold reliably, or a wall thickness that will chatter, you will hear it before the order — not after the parts fail inspection.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Questions</p>
+      <h2 class="text-3xl font-bold mb-10" style="color: var(--brand-dark);">Frequently Asked</h2>
+      <div class="space-y-4">
+        {faq.map((f) => (
+          <details class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--brand-dark);">{f.q}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-body);">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
   <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">In Action</p>
@@ -174,25 +551,6 @@ const standards = [
     </div>
   </section>
 
-  <!-- Quality -->
-  <section style="background-color: var(--card-white); padding: 80px 0;">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Quality Control</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Quality Standards</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Every order follows our full quality control process.
-      </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {standards.map((std) => (
-          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
-            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
-            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -210,4 +568,6 @@ const standards = [
       </div>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </PageLayout>
