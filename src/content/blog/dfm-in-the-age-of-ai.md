@@ -176,7 +176,7 @@ Yes, and increasingly so. Just keep a person downstream of it. The tool generate
 
 ## Last
 
-We are a precision parts shop. 23 years in manufacturing, 15 years in CNC precision machining, 30 machines. We make joint module housings, reducer planet carriers, structural parts — the kind that look unremarkable but fail if they are slightly off.
+We are a precision parts shop. Manufacturing since 2003, CNC precision machining since 2011, 30 machines. We make joint module housings, reducer planet carriers, structural parts — the kind that look unremarkable but fail if they are slightly off.
 
 If you have a part that AI drew for you and you want to know what it costs to actually make — send it over. We will not just answer "yes, we can."
 

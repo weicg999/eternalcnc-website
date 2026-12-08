@@ -161,7 +161,7 @@ The wave of creators is coming, and it will be large. But **a wave only lifts pe
 
 ## 6. In closing
 
-We are a precision parts shop. 23 years in manufacturing, 15 years in CNC precision machining, 30 machines. We make joint module housings, reducer planet carriers, precision structural parts — the kind that look unremarkable but fail if they're slightly off.
+We are a precision parts shop. Manufacturing since 2003, CNC precision machining since 2011, 30 machines. We make joint module housings, reducer planet carriers, precision structural parts — the kind that look unremarkable but fail if they're slightly off.
 
 The question this era is asking us:
 
