@@ -1473,7 +1473,9 @@ async function notifyLeadEmail(profile, userId, env, assigned) {
   lines.push('访客 ID：' + userId);
 
   const fromEmail = env.FROM_EMAIL || 'onboarding@resend.dev';
-  const toEmail = env.NOTIFY_EMAIL || 'sales@eternalcnc.com';
+  // NOTIFY_EMAIL 支持逗号分隔多收件人
+  const toEmails = (env.NOTIFY_EMAIL || 'sales@eternalcnc.com')
+    .split(',').map((s) => s.trim()).filter(Boolean);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
@@ -1486,7 +1488,7 @@ async function notifyLeadEmail(profile, userId, env, assigned) {
       headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: fromEmail,
-        to: [toEmail],
+        to: toEmails,
         subject: '[EternalCNC 国际官网] 官网高意向客户线索（自动告警）',
         text: lines.join('\n'),
       }),

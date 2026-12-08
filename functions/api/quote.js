@@ -79,7 +79,9 @@ export async function onRequestPost({ request, env }) {
     }
 
     const fromEmail = env.FROM_EMAIL || 'onboarding@resend.dev';
-    const toEmail = env.NOTIFY_EMAIL || 'sales@eternalcnc.com';
+    // NOTIFY_EMAIL 支持逗号分隔多收件人，例如 "sales@eternalcnc.com,ops@example.com"
+    const toEmails = (env.NOTIFY_EMAIL || 'sales@eternalcnc.com')
+      .split(',').map((s) => s.trim()).filter(Boolean);
     const subject = `[Quote Request] ${fields.partName || fields.name} — EternalCNC`;
     const text = [
       'New quote request from EternalCNC website',
@@ -102,7 +104,7 @@ export async function onRequestPost({ request, env }) {
 
     const resendBody = {
       from: fromEmail,
-      to: [toEmail],
+      to: toEmails,
       subject,
       text,
     };
