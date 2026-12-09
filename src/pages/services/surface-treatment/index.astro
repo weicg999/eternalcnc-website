@@ -1,4 +1,4 @@
-﻿---
+---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
 const breadcrumbs = [
@@ -6,44 +6,145 @@ const breadcrumbs = [
   { label: 'Surface Treatment' },
 ];
 
-const capabilities = [
+const finishes = [
+  { finish: 'Clear / color anodize (Type II)', thickness: '5–25 µm', does: 'Corrosion resistance, wear resistance, cosmetic color on aluminum', watch: 'Color varies with alloy and batch — 7075 comes out darker than 6061. Build-up tightens holes and threads.' },
+  { finish: 'Hard anodize (Type III)', thickness: '25–50 µm', does: 'Wear resistance on sliding and loaded aluminum surfaces', watch: 'Reduces fatigue strength, is brittle under impact, and grows the part dimensionally — plan the pre-machine size.' },
+  { finish: 'Chem film / chromate conversion', thickness: '< 1 µm', does: 'Corrosion protection while keeping electrical conductivity; a paint base', watch: 'Not wear resistant. Thin enough that handling marks it before assembly.' },
+  { finish: 'Passivation (ASTM A967)', thickness: 'Negligible', does: 'Removes free iron from stainless surfaces after machining', watch: 'Prevents rust, does not remove rust that is already there. Appearance barely changes, so do not expect a cosmetic fix.' },
+  { finish: 'Electroless nickel', thickness: '5–25 µm', does: 'Uniform coverage, hardness and corrosion resistance, including inside bores', watch: 'Build-up on threads and precision bores. Masking decisions must be made before plating, not after.' },
+  { finish: 'Zinc plating (trivalent)', thickness: '5–8 µm', does: 'Corrosion protection for steel parts', watch: 'High-strength steels need a post-plate bake for hydrogen embrittlement. Confirm the requirement at RFQ.' },
+  { finish: 'Powder coating', thickness: '60–120 µm', does: 'Durable cosmetic finish, wide color range', watch: 'Thick enough to change fits. Threads and mating surfaces must be masked, which is a drawing decision.' },
+  { finish: 'Bead blasting / brushing', thickness: 'n/a', does: 'Cosmetic preparation, uniform matte or directional grain', watch: 'Changes surface roughness and can hide or reveal tool marks. Media contamination shows up as embedded specks.' },
+  { finish: 'Laser marking', thickness: 'n/a', does: 'Part numbers, serials, traceability codes', watch: 'Contrast depends on the base finish — mark before anodizing and it disappears, mark after and it is legible.' },
+];
+
+const failures = [
   {
-    title: 'Anodizing',
-    items: ['Type II — standard decorative', 'Type III — hard coat for wear', 'Color anodizing (black, red, blue)', 'Masked anodizing for selective areas'],
-    tolerance: 'Coating thickness 5-25μm',
-    materials: 'Aluminum alloys (6061, 7075, 2024)',
+    title: 'Color that does not match the sample',
+    desc: `Anodized color is a chemical result, not a paint code. Alloy, temper, pre-finish, bath condition and batch size all move it. Two parts from different heats of 7075 can differ visibly under the same process. If color is critical, send a physical sample and accept a stated batch tolerance — and we will say when a match is not realistic rather than ship a surprise.`,
   },
   {
-    title: 'Electroplating',
-    items: ['Nickel plating (electroless & electrolytic)', 'Zinc plating for corrosion', 'Chrome plating for hardness', 'Gold/silver for conductivity'],
-    tolerance: 'Coating thickness 3-50μm',
-    materials: 'Steel, brass, copper substrates',
+    title: 'Threads that no longer fit',
+    desc: `Every coating adds thickness, and threads feel it first. 20 µm on an M6 thread is enough to stop a nut going on by hand. The fix is designed in, not discovered at assembly: masked threads, a pre-machined allowance, or a thread insert — all decided before the parts leave the machine.`,
   },
   {
-    title: 'Passivation & Conversion',
-    items: ['Stainless steel passivation', 'Chromate conversion (Alodine)', 'Phosphate coating', 'Black oxide finishing'],
-    tolerance: 'Per ASTM A967 / AMS2700',
-    materials: 'Stainless steel, aluminum, steel',
+    title: 'Pitting and blotches from pre-treatment',
+    desc: `Most plating and anodizing defects are cleaning defects. Residual coolant, fingerprint oil, oxide from a part that sat too long, or weak deoxidation all show up as pits, streaks or patchy coverage. That is why we specify the cleaning route and pack parts so they reach the finisher clean.`,
   },
   {
-    title: 'Painting & Blasting',
-    items: ['Powder coating (RAL colors)', 'Wet spray painting', 'Glass bead blasting', 'Sandblasting & satin finishing'],
-    tolerance: 'Surface profile per spec',
-    materials: 'All metals, some plastics',
+    title: 'Adhesion failure on coated parts',
+    desc: `Powder coat and paint lift or flake when the substrate was not prepared properly, or when outgassing pushes through during cure. On machined aluminum the usual causes are poor keying and trapped moisture. We check adhesion to ASTM D3359 on first articles where the finish is load-bearing.`,
+  },
+  {
+    title: 'Masking that was never specified',
+    desc: `A finisher masks what the drawing asks for. If the drawing is silent they make a reasonable assumption — which is not a guarantee that your bearing seat stayed bare. Grounding points, mating faces, seal surfaces and threaded holes all need explicit masking notes.`,
   },
 ];
 
-const standards = [
-  { label: 'Adhesion Testing', desc: 'Cross-cut adhesion test (ISO 2409) performed on every batch. Minimum Class 4B required.' },
-  { label: 'Thickness Verification', desc: 'Coating thickness measured by eddy current or X-ray fluorescence. Multi-point sampling.' },
-  { label: 'Salt Spray Testing', desc: 'Available on request. Neutral salt spray (ASTM B117) for corrosion resistance validation.' },
-  { label: 'Appearance Standards', desc: 'Visual inspection under D65 lighting. Color matching by spectrophotometer for custom colors.' },
+const boundaries = [
+  {
+    title: 'We do not anodize in-house',
+    desc: `Surface finishing is carried out by qualified external partners, and we say so plainly. What we control is the process route, the specification on the purchase order, the inspection of what comes back, and the decision to reject it. If a finish is wrong, that is our problem to resolve with the finisher, not yours.`,
+  },
+  {
+    title: 'We do not offer every process',
+    desc: `Common anodizing, passivation, plating, powder coating, blasting and marking are routine. Specialized work — PVD, DLC, chrome, aerospace-spec anodizing, MIL-spec paints — we either source through a partner we trust or tell you we cannot do it well.`,
+  },
+  {
+    title: 'We will not promise a color match we cannot hold',
+    desc: `If you need three batches visually identical in a dark anodized finish, no shop can guarantee it without a batch-size commitment and color control. Better to hear that before you order than after the third batch is rejected.`,
+  },
+  {
+    title: 'Finish is not a substitute for material',
+    desc: `Plating protects a surface; it does not change what the part is made of. Coated mild steel still will not survive the environment that demanded stainless. If the requirement is corrosion resistance through the section, the material decision comes first.`,
+  },
 ];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Specify the finish on the drawing',
+    desc: `Process, specification and color, plus masking notes and any thickness allowance for threads and bores. If you only have a requirement ("must not corrode for two years outdoors"), send that instead.`,
+    owner: 'You',
+  },
+  {
+    n: '02',
+    title: 'We confirm the route and the implications',
+    desc: `Which process, what it does to dimensions, what it costs, what lead time it adds and where the risk sits. If the finish will break a tolerance, this is where it gets caught.`,
+    owner: 'Us',
+  },
+  {
+    n: '03',
+    title: 'Machining to the pre-finish size',
+    desc: `Where coating adds thickness, the part is machined to the size that becomes correct after finishing. Shops without process control get this wrong, which is why coated parts sometimes arrive out of tolerance.`,
+    owner: 'Us',
+  },
+  {
+    n: '04',
+    title: 'Finishing at the partner, against our PO',
+    desc: `The purchase order carries the specification, the masking requirements and the acceptance criteria. Parts are packed and shipped clean, because most finish defects start as contamination.`,
+    owner: 'Partner',
+  },
+  {
+    n: '05',
+    title: 'Incoming inspection before it ships to you',
+    desc: `Thickness verification where it matters, visual inspection against the agreed standard, thread and mating-feature fit checks, and adhesion testing on first articles. Anything out of specification is rejected and re-run before you see it.`,
+    owner: 'Us',
+  },
+];
+
+const numbers = [
+  { item: 'Anodize build-up', value: 'Roughly half the coating thickness grows outward; plan pre-machine size accordingly' },
+  { item: 'Anodize salt spray', value: 'Typically 336 hours to ISO 9227 for architectural-grade sealing — confirmed per the finisher’s test report' },
+  { item: 'Trivalent zinc salt spray', value: 'Typically 96–200 hours depending on passivation — confirmed per the finisher’s test report' },
+  { item: 'Coating adhesion', value: 'ASTM D3359, Class 4B or better on first articles where specified' },
+  { item: 'Hard anodize thickness', value: '25–50 µm, wear surfaces' },
+  { item: 'Powder coat thickness', value: '60–120 µm, cosmetic and durability' },
+  { item: 'Typical added lead time', value: '3–7 working days for standard anodizing, passivation and plating' },
+  { item: 'Certification', value: 'ISO 9001:2015 — 49226Q00513R001, valid to 2029-12-07' },
+];
+
+const faq = [
+  {
+    q: 'Do you do anodizing in your own factory?',
+    a: `No. Surface finishing is carried out by qualified external partners, and we would rather tell you that than imply otherwise. What stays with us is the process specification, the purchase order that carries it, the incoming inspection, and the responsibility for making it right if it comes back wrong. In practice that is the part that determines whether your parts arrive correct.`,
+  },
+  {
+    q: 'Which finish should I choose for an aluminum housing?',
+    a: `For most housings, clear or black Type II anodizing at 10–15 µm is the sensible default: it protects the surface, resists handling wear and adds little dimensional change. Go to hard anodizing only when a surface actually slides or wears — it is harder but brittle under impact, and needs a pre-machine allowance. If the part must conduct, chem film is the answer.`,
+  },
+  {
+    q: 'Will the finish change my part dimensions?',
+    a: `Yes, and this is the most common source of out-of-tolerance coated parts. Anodizing grows the part by roughly half the coating thickness on each surface; plating and powder coating add their full thickness. On a ±0.01 mm bore, a 20 µm coating is the whole tolerance. The answer is to specify the masking and the pre-machine allowance on the drawing, which is a conversation to have at RFQ rather than after finishing.`,
+  },
+  {
+    q: 'How do I stop threads from getting coated?',
+    a: `Specify it. Add a masking note on the drawing: "mask all M-threads", or list the specific holes and faces that must remain bare. A finisher will mask what the drawing asks for and make a reasonable assumption where it is silent. For critical threads the alternatives are a pre-machined allowance or a post-finish tap, and both need to be decided before the parts leave the machine.`,
+  },
+  {
+    q: 'Do you provide salt spray test reports?',
+    a: `The finisher issues the salt spray result against their own process control, and we forward it with the parts. We do not run salt spray in-house — that requires a chamber and a test schedule that a machine shop does not reasonably carry. If your quality plan requires an independent test report, tell us at RFQ so it is priced and scheduled rather than discovered at shipment.`,
+  },
+  {
+    q: 'What happens if the finish is wrong?',
+    a: `We reject it and re-run it at our cost, and we tell you it happened rather than shipping it and hoping. Where a finish can be stripped and redone without damaging the part — anodizing on aluminum, most plating on steel — that is the route. Where it cannot, the part is remade. This is one of the reasons we inspect incoming finishing rather than shipping it straight through.`,
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
 
 <PageLayout
-  title="Surface Treatment Services | Anodizing, Plating & More | Eternal CNC"
-  description="Anodizing, electroplating, passivation, powder coating, and blasting. Multiple processes to meet aesthetic and functional requirements."
+  title="Surface Treatment | Anodizing, Plating & Passivation | Eternal CNC"
+  description="Anodizing, passivation, plating and powder coating for CNC machined parts, with process control and incoming inspection before shipment."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -51,48 +152,127 @@ const standards = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Services</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        Surface Treatment
+        The finish is the part your customer actually sees
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Anodizing, plating, passivation, painting, and blasting — multiple processes to meet your aesthetic and functional requirements.
+        Anodizing, passivation, plating, powder coating, blasting and marking — specified, controlled and inspected before it reaches you, not handed off and hoped for.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Quote
+          Discuss Your Finish
         </a>
-        <a href="/knowledge/surface-finishing/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
-          Surface Finish Guide →
+        <a href="/services/material-selection/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
+          Material Selection →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities -->
+  <!-- The honest model -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">How it works</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">We do not anodize in-house. Here is why that is not a problem.</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          Surface finishing is carried out by qualified external partners. Some shops imply otherwise; we would rather be clear, because the alternative is a customer discovering it from a shipping label.
+        </p>
+        <p>
+          What matters is not who owns the tank. It is who owns the specification, who decides whether the part coming back is acceptable, and who pays when it is not. That is us, on all three. The purchase order carries the process, the thickness, the color and the masking requirements. The parts are inspected on return — thickness, appearance, thread fit, adhesion on first articles. Anything out of specification is rejected and re-run before it ships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finishes table -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Processes</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What we specify, and what each one costs you in tolerance</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Thickness ranges are typical for the process, not a fixed menu. The last column is where the surprises live.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Finish</th>
+              <th class="text-left px-4 py-3 font-semibold">Thickness</th>
+              <th class="text-left px-4 py-3 font-semibold">What it does</th>
+              <th class="text-left px-4 py-3 font-semibold">Watch out</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {finishes.map((f) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{f.finish}</td>
+                <td class="px-4 py-3 whitespace-nowrap">{f.thickness}</td>
+                <td class="px-4 py-3">{f.does}</td>
+                <td class="px-4 py-3">{f.watch}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Failures -->
   <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capabilities</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">By Treatment Process</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We offer four categories of surface treatment to meet diverse aesthetic and functional needs.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Failure modes</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Five ways a finish goes wrong</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Named explicitly, because a supplier who cannot describe these has probably not dealt with them.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
-        {capabilities.map((cap) => (
-          <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
-            <ul class="space-y-2 mb-6" style="color: var(--text-body);">
-              {cap.items.map((item) => (
-                <li class="text-sm flex items-start">
-                  <span class="mr-2" style="color: var(--brand-red);">—</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div class="pt-4 border-t" style="border-color: var(--border-color);">
-              <p class="text-xs mb-1" style="color: var(--text-muted);">Precision Tolerance</p>
-              <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
-              <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">Common Materials</p>
-              <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
+        {failures.map((f) => (
+          <div class="p-7 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <h3 class="font-bold mb-3" style="color: var(--brand-dark);">{f.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Boundaries -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Limits</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Where the service stops</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Five boundaries worth reading before you write the finish callout.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {boundaries.map((b) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{b.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Process</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Five steps, and two of them are where it goes right</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Machining to the pre-finish size and inspecting what comes back — those are the two steps that separate a controlled finish from a hopeful one.
+      </p>
+      <div class="space-y-4">
+        {steps.map((s) => (
+          <div class="p-6 border rounded-lg flex flex-col md:flex-row md:items-start gap-4" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <p class="text-2xl font-bold md:w-16 shrink-0" style="color: var(--brand-red);">{s.n}</p>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3 class="font-semibold" style="color: var(--brand-dark);">{s.title}</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded" style="background-color: var(--page-bg); color: var(--text-muted);">{s.owner}</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-body);">{s.desc}</p>
             </div>
           </div>
         ))}
@@ -100,57 +280,51 @@ const standards = [
     </div>
   </section>
 
-  <!-- Surface Treatment Gallery -->
+  <!-- Numbers -->
   <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Finishes</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Surface Finish Gallery</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        The following are 3D renderings illustrating the typical look of each surface treatment. Real sample photos will be added over time.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Specifications</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">The numbers, with their sources</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Where a figure comes from the finisher's process control rather than our own measurement, it says so.
       </p>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-anodizing-render-01.webp" alt="3D render of anodized aluminum enclosure with matte black finish" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Anodizing · Matte Black</p></div>
-        </div>
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-electroplating-render-01.webp" alt="3D render of chrome plated stainless bracket, mirror reflective finish" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Electroplating · Mirror Chrome</p></div>
-        </div>
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-black-oxide-render-01.webp" alt="3D render of black oxide steel component, dark matte gunmetal finish" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Black Oxide · Gunmetal</p></div>
-        </div>
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-powder-coating-render-01.webp" alt="3D render of powder coated aluminum housing, matte blue RAL finish" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Powder Coating · RAL Blue</p></div>
-        </div>
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-bead-blasting-render-01.webp" alt="3D render of bead blasted stainless part, satin matte texture" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Bead Blasting · Satin</p></div>
-        </div>
-        <div class="group overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-xl hover:-translate-y-1" style="border-color: var(--border-color);">
-          <img src="/images/surface-treatment/surface-treatment-mirror-polish-render-01.webp" alt="3D render of mirror polished brass fitting, highly reflective golden finish" width="400" height="400" loading="lazy" class="w-full h-48 object-cover" />
-          <div class="p-3"><p class="text-xs font-medium" style="color: var(--brand-dark);">Mirror Polishing · Brass</p></div>
-        </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Item</th>
+              <th class="text-left px-4 py-3 font-semibold">Value</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {numbers.map((n) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{n.item}</td>
+                <td class="px-4 py-3">{n.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Related: <a href="/services/material-selection/" class="underline" style="color: var(--brand-red);">material selection →</a> ·
+        <a href="/services/quality-inspection/" class="underline" style="color: var(--brand-red);">quality inspection →</a> ·
+        <a href="/capabilities/tolerance/" class="underline" style="color: var(--brand-red);">tolerance standards →</a>
+      </p>
     </div>
   </section>
 
-  <!-- Quality -->
-  <section style="background-color: var(--card-white); padding: 80px 0;">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Quality Control</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Quality Standards</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Every surface treatment undergoes strict quality verification before delivery.
-      </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {standards.map((std) => (
-          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
-            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
-            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
-          </div>
+  <!-- FAQ -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Questions</p>
+      <h2 class="text-3xl font-bold mb-10" style="color: var(--brand-dark);">Frequently Asked</h2>
+      <div class="space-y-4">
+        {faq.map((f) => (
+          <details class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--brand-dark);">{f.q}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-body);">{f.a}</p>
+          </details>
         ))}
       </div>
     </div>
@@ -159,18 +333,20 @@ const standards = [
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold text-white mb-5">Need Surface Treatment?</h2>
+      <h2 class="text-3xl font-bold text-white mb-5">Tell us what the surface has to survive</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        Upload your drawings. Our engineers will provide a quote and DFM feedback within 2 hours.
+        If you have a specification, send it. If you only have a requirement, send that — we will translate it into a process and tell you what it does to your tolerances.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Free Quote
+          Get a Quote With Finishing
         </a>
-        <a href="/knowledge/surface-finishing/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
-          Surface Finish Guide →
+        <a href="/services/quality-inspection/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
+          How We Inspect →
         </a>
       </div>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </PageLayout>

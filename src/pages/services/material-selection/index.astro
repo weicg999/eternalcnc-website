@@ -1,4 +1,4 @@
-﻿---
+---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
 const breadcrumbs = [
@@ -6,64 +6,155 @@ const breadcrumbs = [
   { label: 'Material Selection' },
 ];
 
-const capabilities = [
+const grades = [
+  { grade: '6061-T6', family: 'Aluminum', use: 'General machining, housings, brackets, fixtures', note: 'Anodizes cleanly and predictably. The default unless something argues otherwise.' },
+  { grade: '7075-T6', family: 'Aluminum', use: 'High-strength structural parts, robot links, aerospace brackets', note: 'Stronger, but anodized color comes out darker and less uniform; more prone to stress corrosion in wet environments.' },
+  { grade: '2024-T4', family: 'Aluminum', use: 'Fatigue-loaded parts', note: 'Poor corrosion resistance on its own — needs plating or painting, which adds cost and lead time.' },
+  { grade: '5052', family: 'Aluminum', use: 'Corrosion-resistant covers, panels, enclosures', note: 'Gummy to machine; better as sheet than as a milled part.' },
+  { grade: '303', family: 'Stainless', use: 'Shafts, fittings, fast-turn parts', note: 'Free-machining grade with sulphur — do not weld it, and expect reduced corrosion resistance at the cut edges.' },
+  { grade: '304 / 316L', family: 'Stainless', use: 'Food, medical, marine, chemical exposure', note: 'Work-hardens under the tool, so deep pockets and small holes get slow. 316L costs more and machines similarly.' },
+  { grade: '17-4 PH', family: 'Stainless', use: 'High-strength + corrosion resistance, valve parts', note: 'Supplied in a condition that then needs ageing — and ageing moves dimensions, so finishing sequence matters.' },
+  { grade: '1045 / 4140', family: 'Carbon & alloy steel', use: 'Shafts, gears, wear parts, fixtures', note: 'Will rust without a finish; 4140 in the pre-hardened state is noticeably slower to cut.' },
+  { grade: 'C360', family: 'Brass', use: 'Fittings, connectors, conductive parts', note: 'Fastest-cutting metal on this list — but it contains lead, which matters for RoHS-bound exports.' },
+  { grade: 'POM (Delrin)', family: 'Engineering plastic', use: 'Bushings, insulators, low-friction parts', note: 'Dimensionally stable and pleasant to machine; softens well below metal service temperatures.' },
+  { grade: 'PEEK', family: 'Engineering plastic', use: 'High-temperature, chemically aggressive environments', note: 'Expensive per kilo and abrasive to tooling; cost per part is often dominated by machining, not material.' },
+  { grade: 'PTFE', family: 'Engineering plastic', use: 'Chemical inertness, electrical insulation', note: 'Creeps under load and machines poorly — it deforms rather than cuts. Rarely the right answer for a structural part.' },
+];
+
+const drivers = [
   {
-    title: 'Aluminum Alloys',
-    items: [
-      { grade: '6061-T6', desc: 'general purpose' },
-      { grade: '7075-T6', desc: 'high strength' },
-      { grade: '2011-T3', desc: 'free-machining (screw machine stock)' },
-      { grade: '5052', desc: 'corrosion resistant' },
-    ],
-    tolerance: 'Varies by alloy',
-    materials: 'Lightweight, excellent machinability, good strength-to-weight ratio',
+    n: '01',
+    title: 'Material price per kilo',
+    desc: `The visible number. It is also the one that misleads most often, because a cheaper alloy that machines slower can cost more per finished part.`,
   },
   {
-    title: 'Steel & Stainless',
-    items: [
-      { grade: '1045', desc: 'medium carbon' },
-      { grade: '4140', desc: 'chromium-moly' },
-      { grade: '303/304', desc: 'austenitic SS' },
-      { grade: '17-4 PH', desc: 'precipitation hardened' },
-    ],
-    tolerance: 'Varies by grade',
-    materials: 'High strength, wear resistance, corrosion protection',
+    n: '02',
+    title: 'Machinability, which sets cycle time',
+    desc: `The invisible number, and usually the bigger one. Stainless work-hardens, 7075 resists the cutter more than 6061, plastics conduct heat badly and need different speeds. Roughly: if a material is twice as slow to cut, it is roughly twice the machining cost.`,
   },
   {
-    title: 'Copper & Brass',
-    items: [
-      { grade: 'C360', desc: 'free-cutting brass' },
-      { grade: 'C110', desc: 'electrolytic copper' },
-      { grade: 'silicon bronze', desc: '' },
-      { grade: 'phosphor bronze', desc: '' },
-    ],
-    tolerance: 'Excellent machinability',
-    materials: 'Electrical conductivity, thermal management, decorative finish',
-  },
-  {
-    title: 'Engineering Plastics',
-    items: [
-      { grade: 'POM (Delrin)', desc: 'stiff & smooth' },
-      { grade: 'Nylon (PA6/PA66)', desc: 'tough' },
-      { grade: 'PEEK', desc: 'high-temp' },
-      { grade: 'PTFE', desc: 'chemical inert' },
-    ],
-    tolerance: 'Lower thermal conductivity',
-    materials: 'Electrical insulation, lightweight, chemical resistance',
+    n: '03',
+    title: 'What the finish and the environment demand',
+    desc: `A material that needs plating, painting or a specific pre-treatment carries cost beyond the machine. 2024 needs protection. 17-4 PH needs ageing after machining. 7075 anodizes unevenly. These are all solvable — they just have to be priced in, not discovered later.`,
   },
 ];
 
-const standards = [
-  { label: 'Application Matching', desc: 'We match material properties to your functional requirements — strength, weight, temperature, and environment.' },
-  { label: 'Cost Comparison', desc: 'Side-by-side cost analysis across material options, including machining time impact and post-processing needs.' },
-  { label: 'Certification Support', desc: 'Material certificates (EN 10204 3.1) available on request. RoHS and REACH compliance available.' },
-  { label: 'Prototype & FAI (First Article Inspection)', desc: 'We offer low-volume trial runs and prototype machining. A comprehensive FAI report with full dimensional data is provided before mass production to ensure the part meets all specifications.' },
+const comparison = [
+  { option: '6061-T6', material: '1.0×', machining: '1.0×', part: '1.0×', verdict: 'Baseline for most housings and brackets' },
+  { option: '7075-T6', material: '≈1.8–2.2×', machining: '≈1.2–1.4×', part: '≈1.6–2.0×', verdict: 'Worth it when strength or weight is the constraint' },
+  { option: '304 stainless', material: '≈1.4–1.8×', machining: '≈2.5–3.0×', part: '≈2.5–3.5×', verdict: 'Only when corrosion resistance is non-negotiable' },
 ];
+
+const boundaries = [
+  {
+    title: 'We are not material engineers',
+    desc: `We will tell you what machines well and what it costs. We will not tell you whether a grade survives your load case, fatigue cycle or regulatory test. That is a materials engineer's call, and pretending otherwise is how parts fail in the field instead of on the bench.`,
+  },
+  {
+    title: 'We do not stock every grade',
+    desc: `Common aluminum, stainless and engineering plastics are available at short notice in Shenzhen. Exotics — titanium, Inconel, some PEEK variants — are bought to order, which adds lead time and a minimum quantity you should know about before you design around them.`,
+  },
+  {
+    title: 'We do not make the material',
+    desc: `We buy certified stock and machine it. Composition, temper and cleanliness are the mill's responsibility, documented by the certificate. If a heat is out of specification, that is a mill issue and we will chase it, but we cannot manufacture our way around it.`,
+  },
+  {
+    title: 'Substitution changes more than price',
+    desc: `Swapping 6061 for 7075 changes weight, anodized appearance, corrosion behavior and sometimes the thread strength. It is not a like-for-like cost edit, and we will flag the side effects rather than quietly deliver a part that looks the same and behaves differently.`,
+  },
+  {
+    title: 'Lead time is part of the answer',
+    desc: `A grade that is in stock this week and one that arrives in three weeks are different decisions, even at the same price. We quote the availability we actually have, not the catalog's theoretical one.`,
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Tell us the job, not just the grade',
+    desc: `What the part does, what it bolts to, whether it sees water, heat, load or vibration, and whether it is cosmetic. The functional brief decides the shortlist far more than a preference does.`,
+    owner: 'You',
+  },
+  {
+    n: '02',
+    title: 'We propose two to four options',
+    desc: `Usually the obvious one, a cheaper one and a stronger one — priced on your actual geometry, so the comparison is per finished part rather than per kilo.`,
+    owner: 'Us',
+  },
+  {
+    n: '03',
+    title: 'You see the delta in money',
+    desc: `Side-by-side: material cost, machining impact, finishing implications, availability. One of the options is usually clearly wrong once it is laid out this way, and it is rarely the one the customer expected.`,
+    owner: 'Both',
+  },
+  {
+    n: '04',
+    title: 'Certificates and traceability',
+    desc: `EN 10204 3.1 mill certificates on request, traceable to the heat we cut. RoHS and REACH statements where the grade allows them — note that leaded brass such as C360 is a problem for EU-bound product.`,
+    owner: 'Us',
+  },
+];
+
+const numbers = [
+  { item: 'Common stock', value: '6061-T6, 7075-T6, 2024-T4, 5052, 303/304/316L, 1045/4140, C360, POM, PEEK, PTFE' },
+  { item: 'Minimum wall thickness', value: '0.5 mm' },
+  { item: 'Maximum part weight', value: '25 kg per piece' },
+  { item: 'Material certificates', value: 'EN 10204 3.1 on request, traceable to heat number' },
+  { item: 'General tolerance', value: 'ISO 2768-m' },
+  { item: 'Critical features', value: '±0.01 mm' },
+  { item: 'Compliance statements', value: 'RoHS / REACH on request where the grade permits' },
+  { item: 'Certification', value: 'ISO 9001:2015 — 49226Q00513R001, valid to 2029-12-07' },
+];
+
+const faq = [
+  {
+    q: 'Should I just use 6061-T6 for everything?',
+    a: `For most housings, brackets and fixtures, yes — it machines well, anodizes predictably, is widely available and is the cheapest of the common options per finished part. The cases where it is wrong are specific: a genuine strength limit, a weight target, a corrosive environment, or a surface finish requirement that needs a harder substrate. If none of those apply, 6061-T6 is usually the answer and we will say so instead of upselling.`,
+  },
+  {
+    q: 'Is 7075 worth the extra cost?',
+    a: `It is worth it when strength or weight drives the design — a robot link that has to be stiff and light. It is not worth it when 6061 already passes: 7075 costs more per kilo, machines slower, and anodizes to a darker, less uniform finish. Strength you do not need is cost you did not have to pay.`,
+  },
+  {
+    q: 'Why is stainless so much more expensive than aluminum?',
+    a: `Two reasons compounding. The material costs more per kilo, and it is far slower to machine — it work-hardens under the cutter, so feeds and speeds drop and tool life shortens. A 304 part often lands at two to three times the price of the same geometry in 6061. If the requirement is really just "must not rust", anodized 6061 or a plated steel may solve it for much less.`,
+  },
+  {
+    q: 'Can you supply material certificates?',
+    a: `Yes — EN 10204 3.1 mill certificates on request, traceable to the heat number we actually cut. Ask at quote so it is included in the price and the documentation pack. For export orders, tell us if your customer's quality plan requires the certificate before shipment rather than after.`,
+  },
+  {
+    q: 'Is C360 brass a problem for European customers?',
+    a: `It can be. C360 contains lead for machinability, which runs into RoHS restrictions depending on the application and the exemption that applies. If the part is going into EU-bound product, raise it at RFQ — there are lead-free machining brass alternatives, and they machine differently, so the price changes.`,
+  },
+  {
+    q: 'What about titanium and Inconel?',
+    a: `We machine them, and we will tell you honestly that they are a different economic proposition: much higher material cost, much slower cutting, faster tool wear, and often a minimum buy quantity on stock. They make sense for aerospace, medical and high-temperature work. For a general industrial bracket, they are almost always the wrong answer and we will say so.`,
+  },
+  {
+    q: 'Does the material choice affect the lead time?',
+    a: `Yes, and it is often the deciding factor. Common aluminum and stainless grades are available in Shenzhen at short notice. Exotics are bought to order, which can add one to three weeks before machining even starts. If you are working to a launch date, ask about availability before you design around a grade.`,
+  },
+  {
+    q: 'Can you change the material after I have approved the quote?',
+    a: `Before cutting starts, usually yes — it is a re-quote, not a problem. After material has been purchased and cut, it is a new order. This is why the material decision belongs in the first conversation rather than the last: it is the cheapest thing to change at RFQ and one of the most expensive to change at the machine.`,
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
 
 <PageLayout
-  title="Material Selection Guide | Metals & Plastics | Eternal CNC"
-  description="Comprehensive material selection for CNC machining — metals, plastics, and specialty alloys. Find the optimal material for your application."
+  title="Material Selection | CNC Machining Materials | Eternal CNC"
+  description="Choose the right material for your CNC machined parts. Compare aluminum, stainless steel, brass and engineering plastics with real cost and performance trade-offs."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -71,48 +162,169 @@ const standards = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Services</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        Material Selection
+        Material is most of your part cost. Spend it on purpose.
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Covering metals, plastics, and specialty materials — we help you choose the optimal material for your application.
+        Two to four priced options per part, compared per finished piece rather than per kilo — including what each choice does to machining time, finishing and availability.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Quote
+          Get Material Options
         </a>
-        <a href="/materials/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
-          View Material Database →
+        <a href="/services/dfm-analysis/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
+          Free DFM Review →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities -->
+  <!-- Why -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">The decision</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">The grade you pick quietly decides the price</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          Material is typically 30–60% of the cost of a machined part. A grade that cuts slowly raises cycle time. A grade that needs plating adds a supplier and a week. A grade that is bought to order adds lead time before the spindle ever turns.
+        </p>
+        <p>
+          Which means the material line on a drawing is not a detail to fill in last. It is the single largest lever most customers have over what they pay — and the cheapest moment to move it is before the quote, not after the first article.
+        </p>
+        <p>
+          We do not have a preferred grade we are trying to sell. We have a stock list, a machining reality and your functional requirement, and the job is to line those three up honestly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three drivers -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Cost structure</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Three things decide what a material really costs</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Only the first one is visible on a price list. The second is usually bigger.
+      </p>
+      <div class="grid md:grid-cols-3 gap-6">
+        {drivers.map((d) => (
+          <div class="p-7 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <p class="text-2xl font-bold mb-3" style="color: var(--brand-red);">{d.n}</p>
+            <h3 class="font-bold mb-3" style="color: var(--brand-dark);">{d.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{d.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Worked comparison -->
   <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capabilities</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Service Categories</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We cover four major material families with full selection guidance for each.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Worked example</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Same bracket, three materials</h2>
+      <p class="mb-8 max-w-3xl" style="color: var(--text-muted);">
+        A 120 × 80 × 25 mm machined bracket, 6061-T6 taken as 1.0×. The multipliers below are typical for this geometry class, not a quotation — your actual numbers depend on the drawing.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--card-white); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Material</th>
+              <th class="text-left px-4 py-3 font-semibold">Material cost</th>
+              <th class="text-left px-4 py-3 font-semibold">Machining cost</th>
+              <th class="text-left px-4 py-3 font-semibold">Part cost</th>
+              <th class="text-left px-4 py-3 font-semibold">When it is the right answer</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {comparison.map((c) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{c.option}</td>
+                <td class="px-4 py-3">{c.material}</td>
+                <td class="px-4 py-3">{c.machining}</td>
+                <td class="px-4 py-3 font-semibold">{c.part}</td>
+                <td class="px-4 py-3">{c.verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm max-w-3xl" style="color: var(--text-muted);">
+        Note what the table shows: on this geometry, moving from aluminum to stainless multiplies the price by roughly three, and most of that comes from cutting time rather than the metal itself. That is the number customers usually underestimate.
+      </p>
+    </div>
+  </section>
+
+  <!-- Grades table -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Stock list</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Grades we machine, and what to watch</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Temper matters as much as alloy — 6061-T6 and 6061-O behave nothing alike. Where a grade has a trap, it is in the last column.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Grade</th>
+              <th class="text-left px-4 py-3 font-semibold">Family</th>
+              <th class="text-left px-4 py-3 font-semibold">Typical use</th>
+              <th class="text-left px-4 py-3 font-semibold">Watch out</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {grades.map((g) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium whitespace-nowrap" style="color: var(--brand-dark);">{g.grade}</td>
+                <td class="px-4 py-3 whitespace-nowrap">{g.family}</td>
+                <td class="px-4 py-3">{g.use}</td>
+                <td class="px-4 py-3">{g.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boundaries -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Limits</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Where our advice stops</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Five boundaries. Reading them here is cheaper than discovering them in validation testing.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
-        {capabilities.map((cap) => (
-          <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
-            <ul class="space-y-2 mb-6" style="color: var(--text-body);">
-              {cap.items.map((item) => (
-                <li class="text-sm flex items-start">
-                  <span class="mr-2" style="color: var(--brand-red);">—</span>
-                  <span translate="no">{item.grade}</span>{item.desc && ` — ${item.desc}`}
-                </li>
-              ))}
-            </ul>
-            <div class="pt-4 border-t" style="border-color: var(--border-color);">
-              <p class="text-xs mb-1" style="color: var(--text-muted);">Precision Tolerance</p>
-              <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
-              <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">Common Materials</p>
-              <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
+        {boundaries.map((b) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{b.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Process</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">How the material decision gets made</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Four steps, and it starts with what the part has to do rather than with a grade.
+      </p>
+      <div class="space-y-4">
+        {steps.map((s) => (
+          <div class="p-6 border rounded-lg flex flex-col md:flex-row md:items-start gap-4" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <p class="text-2xl font-bold md:w-16 shrink-0" style="color: var(--brand-red);">{s.n}</p>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3 class="font-semibold" style="color: var(--brand-dark);">{s.title}</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded" style="background-color: var(--card-white); color: var(--text-muted);">{s.owner}</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-body);">{s.desc}</p>
             </div>
           </div>
         ))}
@@ -120,20 +332,51 @@ const standards = [
     </div>
   </section>
 
-  <!-- Quality -->
-  <section style="background-color: var(--card-white); padding: 80px 0;">
+  <!-- Numbers -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Why Us</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Service Standards</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Our material selection service ensures you make informed decisions backed by data and experience.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Specifications</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">The numbers behind it</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        All of it verifiable on the certificate and the inspection report.
       </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {standards.map((std) => (
-          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
-            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
-            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
-          </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--card-white); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Item</th>
+              <th class="text-left px-4 py-3 font-semibold">Value</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {numbers.map((n) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{n.item}</td>
+                <td class="px-4 py-3">{n.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Related: <a href="/services/surface-treatment/" class="underline" style="color: var(--brand-red);">surface treatment →</a> ·
+        <a href="/services/dfm-analysis/" class="underline" style="color: var(--brand-red);">DFM analysis →</a> ·
+        <a href="/capabilities/tolerance/" class="underline" style="color: var(--brand-red);">tolerance standards →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Questions</p>
+      <h2 class="text-3xl font-bold mb-10" style="color: var(--brand-dark);">Frequently Asked</h2>
+      <div class="space-y-4">
+        {faq.map((f) => (
+          <details class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--brand-dark);">{f.q}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-body);">{f.a}</p>
+          </details>
         ))}
       </div>
     </div>
@@ -142,18 +385,20 @@ const standards = [
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold text-white mb-5">Need Help Choosing Materials?</h2>
+      <h2 class="text-3xl font-bold text-white mb-5">Send the drawing. Get two materials priced.</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        Upload your drawings. Our engineers will provide a quote and DFM feedback within 2 hours.
+        If the grade you wrote down is the expensive one, you will see it in the comparison before you commit.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Free Quote
+          Request Material Options
         </a>
-        <a href="/materials/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
-          Browse Materials →
+        <a href="/services/dfm-analysis/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
+          Free DFM Review →
         </a>
       </div>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </PageLayout>

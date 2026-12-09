@@ -1,4 +1,4 @@
-﻿---
+---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
 const breadcrumbs = [
@@ -6,39 +6,158 @@ const breadcrumbs = [
   { label: 'DFM Analysis' },
 ];
 
-const capabilities = [
+const findings = [
   {
-    title: 'Design Review',
-    items: ['Wall thickness analysis', 'Internal corner radius check', 'Hole depth-to-diameter ratio', 'Thread feasibility assessment'],
-    tolerance: 'N/A',
-    materials: 'All CNC-machinable materials',
+    title: 'Tolerance that costs money and buys nothing',
+    desc: `A ±0.01 mm callout on a cosmetic face, or a general tolerance block tighter than the part needs. Each one adds a finishing pass, a setup or an inspection step. We mark it, say what it adds, and tell you what the part would cost at ISO 2768-m.`,
+    typical: 'Most common finding on first-time drawings',
   },
   {
-    title: 'Cost Optimization',
-    items: ['Material waste reduction', 'Setup count optimization', 'Tolerance relaxation suggestions', 'Surface finish alternatives'],
-    tolerance: 'N/A',
-    materials: 'Cost models for 20+ materials',
+    title: 'Features the tool cannot reach',
+    desc: `A pocket with a 2 mm internal corner, a slot deeper than four times its width, a hole that meets another hole at an angle. These are not impossible — they are slow, and slow is expensive. Sometimes a 0.5 mm radius change halves the cycle time.`,
+    typical: 'Common on parts designed without machining in mind',
   },
   {
-    title: 'Manufacturing Feasibility',
-    items: ['Tool access analysis', 'Fixturing recommendations', 'Process sequence planning', 'Lead time estimation'],
-    tolerance: 'N/A',
-    materials: 'Process-specific DFM rules',
+    title: 'Setup count nobody counted',
+    desc: `A part that needs four faces machined is four setups, four chances to lose datum, and four times the handling. Flipping the design so three of those faces are reachable in one orientation is often the single biggest cost lever on a quote.`,
+    typical: 'Biggest lever on small-batch economics',
   },
   {
-    title: 'Rapid Feedback',
-    items: ['2-hour turnaround', 'Annotated PDF reports', '3D markup comparisons', 'Direct engineer consultation'],
-    tolerance: 'N/A',
-    materials: 'Free for new customers',
+    title: 'Thin walls and what they do to yield',
+    desc: `Below about 0.5 mm, wall thickness stops being a design choice and starts being a process risk: chatter, deflection, and scrap that has to be paid for somewhere. We flag it, quote the realistic yield, and suggest ribs or a change of stock if it helps.`,
+    typical: 'Watch on lightweight robot and drone frames',
+  },
+  {
+    title: 'Material and finish that fight each other',
+    desc: `7075 anodizes to a darker, less uniform finish than 6061. 304 work-hardens and fights deep pockets. A hardness requirement may force a steel that triples machining time. Material decisions are cost decisions, and they are cheapest to change before the first chip.`,
+    typical: 'Where a 20% material saving becomes a 60% cost increase',
+  },
+  {
+    title: 'Datums and drawing ambiguity',
+    desc: `Two datums that conflict, a dimension that can be read from either end, a thread with no class specified. These turn into questions at the machine, and questions at the machine turn into delays. We list them and propose the reading we would use.`,
+    typical: 'The quiet cause of rework',
   },
 ];
 
-const standards = [
-  { label: 'Expert Review', desc: 'Every DFM report reviewed by a senior manufacturing engineer with 10+ years of CNC experience.' },
-  { label: 'Actionable Insights', desc: 'Reports include specific recommendations with before/after comparisons and cost impact estimates.' },
-  { label: 'Confidentiality', desc: 'All drawings protected under NDA. Files stored on encrypted servers and deleted after 90 days.' },
-  { label: 'No Obligation', desc: 'DFM analysis is free with no commitment. Use our feedback or iterate with your team.' },
+const checklist = [
+  { item: 'Wall thickness vs. part size', what: 'Minimum 0.5 mm; thinner flagged with a yield estimate' },
+  { item: 'Internal corner radii vs. tool diameter', what: 'Smallest cutter that can reach the corner, and the time penalty' },
+  { item: 'Hole depth-to-diameter ratio', what: 'Beyond 4:1 needs peck drilling or a different approach' },
+  { item: 'Tolerance vs. function', what: 'Which callouts are load-bearing and which are habit' },
+  { item: 'Datum scheme', what: 'Whether the datums can actually be fixtured and measured' },
+  { item: 'Setup count', what: 'How many orientations, and whether the design can reduce them' },
+  { item: 'Thread callouts', what: 'Class, depth and whether a thread mill is needed' },
+  { item: 'Surface finish vs. process', what: 'Ra 0.4 µm needs grinding, not a finishing pass' },
+  { item: 'Material machinability', what: 'Cycle-time multiplier vs. the obvious alternative' },
+  { item: 'Post-processing compatibility', what: 'Anodizing, passivation, heat treat — and what they do to dimensions' },
 ];
+
+const boundaries = [
+  {
+    title: 'We are not your design department',
+    desc: `DFM tells you what is expensive or risky to machine. It does not tell you whether the part will survive a drop test, whether the wall is strong enough, or whether the design meets a standard. That is structural engineering, and it is a different discipline.`,
+  },
+  {
+    title: 'No FEA, no simulation',
+    desc: `We do not run finite element analysis on your part. If a design needs stress, thermal or fatigue validation, it needs an engineer with the right tools — we will say so rather than produce a colorful plot that means nothing.`,
+  },
+  {
+    title: 'One review, not an open consultancy',
+    desc: `The free review covers one drawing set and one round of revisions. If the design iterates five times, the fifth review is a paid engineering task. This is not a limitation we are hiding; it is why the first one can be free.`,
+  },
+  {
+    title: 'We only review what we can make',
+    desc: `If a part needs casting, forging, or a process we do not run, our feedback on that process is general rather than expert. We will tell you where our knowledge stops.`,
+  },
+  {
+    title: 'Tolerances still have to be held',
+    desc: `Relaxing a tolerance is a cost decision, not a quality decision. If the function genuinely needs ±0.01 mm, we will machine to ±0.01 mm and charge for it. DFM is not a route to a cheaper part at the same specification — it is a route to the same function at a lower specification where the extra precision was never doing any work.`,
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Send the drawing and the quantity',
+    desc: `STEP or IGES plus a 2D drawing if you have one, the quantity you expect now and later, the material if it is fixed, and anything the part has to fit into. Files up to 25 MB each through the quote form — no account needed.`,
+    owner: 'You',
+  },
+  {
+    n: '02',
+    title: 'An engineer reads it, not a script',
+    desc: `The review is done by someone who programs and quotes the same kind of part, which is why it catches setup problems that software does not. This is also why it takes two hours rather than two seconds.`,
+    owner: 'Us',
+  },
+  {
+    n: '03',
+    title: 'You get an annotated drawing and a price',
+    desc: `Marked-up PDF with the findings numbered, each one tied to a cost or schedule effect, plus the quote at your current specification and, where relevant, at the relaxed one.`,
+    owner: 'Us',
+  },
+  {
+    n: '04',
+    title: 'A short call, if you want one',
+    desc: `Fifteen minutes on the phone is usually faster than three rounds of email for anything involving a tolerance stack or a fixturing question. Optional, but it is where most of the value lands.`,
+    owner: 'Both',
+  },
+  {
+    n: '05',
+    title: 'You decide, and nothing is committed',
+    desc: `Change the drawing, keep it as is, or take it to another shop. The review is free and there is no obligation attached to it. If you keep the drawing unchanged, we quote it unchanged — no pressure dressed up as advice.`,
+    owner: 'You',
+  },
+];
+
+const numbers = [
+  { item: 'Turnaround', value: 'Within 2 hours, Shenzhen business hours (GMT+8)' },
+  { item: 'Cost', value: 'Free for the first drawing set, no obligation' },
+  { item: 'File size', value: 'Up to 25 MB per file, STEP / IGES / STL / DWG / PDF' },
+  { item: 'Typical findings', value: '3–8 per drawing, each with a cost or schedule note' },
+  { item: 'Revisions covered', value: 'One round included' },
+  { item: 'Deliverable', value: 'Annotated PDF + quote at current and relaxed spec' },
+  { item: 'Confidentiality', value: 'NDA on request before files are sent' },
+];
+
+const faq = [
+  {
+    q: 'Is the DFM review really free, and what is the catch?',
+    a: `It is free for the first drawing set and there is no obligation to order. The catch, such as it is, is honest: a quote built on an unexamined drawing is a quote we will lose money on, and a customer who discovers a cost problem after the first batch does not come back. Reviewing the drawing protects both sides. We do not hold the review hostage to an order, and we do not invoice it if you go elsewhere.`,
+  },
+  {
+    q: 'How can you review a drawing in two hours?',
+    a: `Because it is a focused manufacturability read by an engineer who quotes this kind of part daily — not a simulation, not a design audit. Two hours covers a normal part. Complex assemblies or drawings with fifty dimensions take longer, and we will say so instead of quietly missing the deadline.`,
+  },
+  {
+    q: 'What do I actually receive?',
+    a: `An annotated PDF with numbered findings, each one stating what it is, what it adds in cost or time, and what we suggest. Plus a quote at your current specification and, where the change is material, a second quote at the relaxed specification so you can see the delta in money rather than adjectives.`,
+  },
+  {
+    q: 'Will you sign an NDA before I send drawings?',
+    a: `Yes, on request, before any file leaves your side. For most customers the standard terms are enough, but if your IP is the product, send the NDA first and we will sign it before the drawing arrives. We do not need to see the part to agree to keep it confidential.`,
+  },
+  {
+    q: 'Do you review parts you cannot machine?',
+    a: `We will tell you if a part is outside our process — casting, forging, a geometry our machines cannot reach — and our feedback on those processes is general rather than expert. What we will not do is review it as if we could make it, quote it, and then discover the problem at the machine.`,
+  },
+  {
+    q: 'Can DFM reduce the price without changing the part?',
+    a: `Sometimes. A different stock size, a change in setup order, or a smarter fixturing approach can take cost out without touching a single dimension. But if the specification is fixed and the geometry is fixed, the honest answer is that the price is the price — and anyone who says otherwise is planning to recover it later.`,
+  },
+  {
+    q: 'What if I disagree with your recommendation?',
+    a: `Then we machine it your way and quote it honestly, including the cost of the tighter tolerance. DFM advice is advice. The only thing we will not do is quote a tight tolerance at a loose-tolerance price to win the order and then ask for more money after the first article fails.`,
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
 
 <PageLayout
@@ -51,48 +170,127 @@ const standards = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Services</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        DFM Analysis
+        Find the three lines on your drawing that cost the most
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Upload your drawings and receive a professional manufacturability analysis within 2 hours — helping you reduce costs and lead times.
+        A manufacturability review by the engineer who will quote the part — annotated drawing, costed alternatives, back within two hours. Free, and no obligation to order.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Quote
+          Send a Drawing
         </a>
-        <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
-          Contact Engineer →
+        <a href="/services/quality-inspection/" class="inline-block px-6 py-3 text-sm font-medium border border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
+          How We Inspect →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Capabilities -->
-  <section style="background-color: var(--page-bg); padding: 80px 0;">
+  <!-- Intro -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Why it matters</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">The most expensive word in a drawing is "just"</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          Just hold it to ±0.01 mm. Just put a 2 mm corner in that pocket. Just make it from 7075. Each of those decisions is reasonable on its own, and together they can double the price of a part that would have worked perfectly at a looser specification.
+        </p>
+        <p>
+          The problem is that the cost of those decisions is invisible until someone quotes them. A designer sees a tolerance; a machinist sees an extra finishing pass, a different cutter, another setup and an inspection step. The gap between those views is where budgets quietly disappear.
+        </p>
+        <p>
+          DFM closes that gap before the first chip is cut — while changing a radius is still a two-minute edit instead of a rework ticket.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Findings -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">What We Cover</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Service Categories</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Our DFM analysis covers four key areas to ensure your design is optimized for manufacturing.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">What we find</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Six findings that show up again and again</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        These are not theoretical. They are the categories that account for most of the cost we remove on a first review.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
-        {capabilities.map((cap) => (
-          <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
-            <ul class="space-y-2 mb-6" style="color: var(--text-body);">
-              {cap.items.map((item) => (
-                <li class="text-sm flex items-start">
-                  <span class="mr-2" style="color: var(--brand-red);">—</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div class="pt-4 border-t" style="border-color: var(--border-color);">
-              <p class="text-xs mb-1" style="color: var(--text-muted);">Precision Tolerance</p>
-              <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
-              <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">Common Materials</p>
-              <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
+        {findings.map((f) => (
+          <div class="p-7 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="font-bold mb-3" style="color: var(--brand-dark);">{f.title}</h3>
+            <p class="text-sm leading-relaxed mb-4" style="color: var(--text-body);">{f.desc}</p>
+            <p class="text-xs pt-3 border-t" style="color: var(--text-muted); border-color: var(--border-color);">{f.typical}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Checklist -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">The review</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Ten things we check on every drawing</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Not a complete list of everything that can go wrong — a working checklist, applied consistently, so the obvious problems do not depend on who happened to open the file.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--card-white); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Check</th>
+              <th class="text-left px-4 py-3 font-semibold">What we are looking for</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {checklist.map((c) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{c.item}</td>
+                <td class="px-4 py-3">{c.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boundaries -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Limits</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What DFM does not do</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Five things customers sometimes expect and should not. Better to read them here than to discover them at the kickoff meeting.
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {boundaries.map((b) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{b.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Process</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">From file to feedback</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Five steps, and only the first one is yours.
+      </p>
+      <div class="space-y-4">
+        {steps.map((s) => (
+          <div class="p-6 border rounded-lg flex flex-col md:flex-row md:items-start gap-4" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <p class="text-2xl font-bold md:w-16 shrink-0" style="color: var(--brand-red);">{s.n}</p>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3 class="font-semibold" style="color: var(--brand-dark);">{s.title}</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded" style="background-color: var(--page-bg); color: var(--text-muted);">{s.owner}</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-body);">{s.desc}</p>
             </div>
           </div>
         ))}
@@ -100,20 +298,51 @@ const standards = [
     </div>
   </section>
 
-  <!-- Quality -->
+  <!-- Numbers -->
   <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Why Us</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Service Standards</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We deliver professional, actionable DFM feedback — not generic automated reports.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Commitments</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What we commit to</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Short list, all of it checkable on the first order.
       </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {standards.map((std) => (
-          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
-            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
-            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
-          </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Item</th>
+              <th class="text-left px-4 py-3 font-semibold">Value</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {numbers.map((n) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{n.item}</td>
+                <td class="px-4 py-3">{n.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Related: <a href="/services/material-selection/" class="underline" style="color: var(--brand-red);">material selection →</a> ·
+        <a href="/services/surface-treatment/" class="underline" style="color: var(--brand-red);">surface treatment →</a> ·
+        <a href="/capabilities/tolerance/" class="underline" style="color: var(--brand-red);">tolerance standards →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Questions</p>
+      <h2 class="text-3xl font-bold mb-10" style="color: var(--brand-dark);">Frequently Asked</h2>
+      <div class="space-y-4">
+        {faq.map((f) => (
+          <details class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--brand-dark);">{f.q}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-body);">{f.a}</p>
+          </details>
         ))}
       </div>
     </div>
@@ -122,18 +351,20 @@ const standards = [
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold text-white mb-5">Ready to Optimize Your Design?</h2>
+      <h2 class="text-3xl font-bold text-white mb-5">Send one drawing. See what comes back.</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        Upload your drawings. Our engineers will provide a quote and DFM feedback within 2 hours.
+        No account, no commitment, no sales call before you have a price and a manufacturability note in your inbox.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Get a Free Quote
+          Get a Free DFM Review
         </a>
-        <a href="/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
-          Contact Engineer →
+        <a href="/services/quality-inspection/" class="inline-block px-8 py-3.5 text-sm font-semibold border border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white/10 hover:shadow-md hover:-translate-y-0.5">
+          How We Inspect →
         </a>
       </div>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </PageLayout>

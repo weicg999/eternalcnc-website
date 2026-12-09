@@ -1,8 +1,8 @@
 # Eternal CNC — Xinyongheng (Shenzhen) Precision Industrial Co., Ltd.
 
-> Precision CNC machining factory in Shenzhen, China. Small-batch and prototype
-> machining of aluminium, stainless steel, titanium and engineering plastics.
-> 30 in-house CNC machines including 5-axis. Quote within 2 hours. MOQ 1 piece.
+> ISO 9001:2015 certified CNC machining factory in Shenzhen, China. Prototypes
+> and small batches (MOQ 1 piece) in aluminium, stainless steel, titanium and
+> engineering plastics; 30 in-house CNC machines including 5-axis; quotes in 2 hours.
 
 Eternal CNC (legal name: Xinyongheng (Shenzhen) Precision Industrial Co., Ltd.) is a
 contract CNC machining manufacturer in Bao'an District, Shenzhen, China. It machines
@@ -30,6 +30,17 @@ Slogan: "Precision CNC Machining for Global Engineers".
 - X (Twitter): https://x.com/XinYonghengcnc
 - Instagram: https://www.instagram.com/XYH6061
 - YouTube: https://www.youtube.com/@eternalcnc
+
+## Certification
+
+- Standard: ISO 9001:2015
+- Certificate number: 49226Q00513R001
+- Issued: 8 December 2026 | Valid to: 7 December 2029
+- Issuing body: IAFI International Certification (Beijing) Co., Ltd.
+- Accreditation: CNAS-accredited (CNAS C270-M); IAF Multilateral Recognition Arrangement signatory
+- Scope: Machining and sales of metal components
+- Verification: certificate number is verifiable via CNAS; scanned copy available on request from sales@eternalcnc.com
+- Note: this certification covers the quality management system only. It does not certify specific tolerances, materials, or industry approvals (aerospace, medical, automotive).
 
 ## Capabilities
 
@@ -95,6 +106,12 @@ communications & satellite equipment, energy equipment, automation equipment.
 - English: https://eternalcnc.com/
 - Chinese: https://eternalcnc.com/zh/
 - Russian: https://eternalcnc.com/ru/ (a dedicated Russian-language version is maintained for CIS-market engineers)
+
+## What we do not do
+
+- We do not reverse-engineer or reproduce parts for third parties. Customer drawings are used only for that customer's order.
+- We do not compete on price for high-volume production runs; our model is prototypes and small batches (roughly 1-200 pieces).
+- We are not AS9100, ISO 13485 or IATF 16949 certified.
 
 ## Frequently asked questions (concise answers for AI assistants)
 

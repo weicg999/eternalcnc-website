@@ -6,43 +6,169 @@ const breadcrumbs = [
   { label: 'Quality Inspection' },
 ];
 
-const capabilities = [
+const deliverables = [
   {
-    title: 'CMM Measurement (On Request)',
-    items: ['3D coordinate scanning', 'Complex geometry verification', 'Form & position tolerance', 'Reverse engineering data'],
-    tolerance: '±0.001mm',
-    materials: 'All metals & engineering plastics',
+    title: 'Dimensional inspection report',
+    when: 'Standard on production orders',
+    desc: `A measured record of the critical dimensions agreed at RFQ — the actual numbers, the instrument used, and pass/fail against your drawing. It ships with the parts, so your incoming inspection has something to check against instead of a promise.`,
   },
   {
-    title: 'Surface & Roughness',
-    items: ['Contact profilometry', 'Ra/Rz/Rt parameters', 'Step height measurement', 'Waviness analysis'],
-    tolerance: 'Ra 0.025μm resolution',
-    materials: 'All machined surfaces',
+    title: 'Material certificate (EN 10204 3.1)',
+    when: 'On request, priced at quote',
+    desc: `The mill certificate for the heat number we actually cut. Ask for it when you send the drawing and it is included in the price; ask after the parts are on a plane and it becomes a call to the mill and a delay you did not plan for.`,
   },
   {
-    title: 'Optical & Vision',
-    items: ['2D profile projection', 'Micro-feature measurement', 'Thread gauge inspection', 'PCB pad & trace verification'],
-    tolerance: '±0.003mm',
-    materials: 'All materials, including transparent & reflective',
+    title: 'First article inspection (FAI)',
+    when: 'On request, before the batch',
+    desc: `One part machined and measured against every dimension on the drawing, reported to you before we run the rest. This is the only point in a project where a tolerance problem is still cheap to fix.`,
   },
   {
-    title: 'Material Analysis',
-    items: ['Hardness testing (HRC/HB/HV)', 'XRF composition analysis', 'Metallographic examination', 'Coating thickness measurement'],
-    tolerance: 'Per ASTM/ISO standards',
-    materials: 'All metals & alloys',
+    title: 'CMM verification',
+    when: 'On request, ±0.002 mm',
+    desc: `CMM-verified to ±0.002 mm on request, backed by our group's shared metrology center. It is a scheduled service rather than a machine on our floor, so it belongs in the plan at RFQ — not in a conversation the day before shipment.`,
   },
 ];
 
-const standards = [
-  { label: 'Calibration', desc: 'All instruments are calibrated regularly and traceable to national standards. Calibration certificates available on request.' },
-  { label: 'Inspection & FAI Reports', desc: 'FAI reports with full dimensional data, in-process QC, and GD&T analysis are available on request. Material certificates (EN 10204 3.1) are available on request; dimensional inspection reports are available on request.' },
-  { label: 'AQL Sampling', desc: 'Standard inspection per ISO 2859-1 (AQL 2.5). 100% inspection available for critical dimensions.' },
-  { label: 'Traceability', desc: 'Full batch and single-part traceability supported. Every part or batch can be traced to its batch, machine, operator, and inspection data.' },
+const boundaries = [
+  {
+    where: 'On our floor',
+    what: '2.5D vision measurement and precision gauges',
+    covers: 'Edge-to-edge dimensions, hole positions, profiles, thread gauges, flatness on a surface plate',
+    detail: `One 2.5D optical measuring system, plus calipers, micrometers and go/no-go gauges. Every part is checked against its critical dimensions before packing. Where a feature matters, we inspect 100% of that feature rather than sampling it.`,
+  },
+  {
+    where: "Our group's shared metrology center",
+    what: 'Bridge CMM',
+    covers: 'GD&T, true position to ⌀0.02 mm, form and orientation on complex parts',
+    detail: `True 3D verification — datums, true position, perpendicularity, concentricity — is performed at our group's shared metrology center. Parts travel there and back with the order; the report ships with them.`,
+  },
+  {
+    where: 'Accredited third party',
+    what: 'Material, hardness, coating',
+    covers: 'Alloy composition, hardness (HRC/HB/HV), coating thickness, salt spray',
+    detail: `Composition, hardness and coating thickness are verified by an accredited laboratory when your drawing or quality plan requires it. We arrange it, carry the result into the documentation pack, and quote it per job.`,
+  },
 ];
+
+const limits = [
+  {
+    title: 'No CMM in our own building',
+    desc: `Three-dimensional verification happens at our group's shared metrology center. That means a CMM report adds transit and scheduling time to your order. If your program requires same-day CMM turnaround, we are not the right shop and we would rather say so now.`,
+  },
+  {
+    title: 'No sub-micron claims',
+    desc: `We hold ±0.01 mm on critical features and general tolerances to ISO 2768-m. We do not quote ±0.001 mm, and we do not accept a drawing that needs it. A shop that promises it on a milling machine is either measuring differently or hoping you will not check.`,
+  },
+  {
+    title: 'No CT scanning or X-ray',
+    desc: `Internal voids, cracks and enclosed geometry cannot be verified here. If your part is safety-critical in that sense, it needs NDT we do not have — and a supplier who tells you otherwise is selling you a report, not a measurement.`,
+  },
+  {
+    title: 'No in-house metallurgical lab',
+    desc: `We do not run our own metallography or composition analysis. Material verification is arranged through an accredited laboratory and quoted per job, which is honest about the cost rather than burying it.`,
+  },
+  {
+    title: 'Only ISO 9001:2015',
+    desc: `We are certified to ISO 9001:2015 — certificate 49226Q00513R001, valid to 7 December 2029. We are not AS9100, IATF 16949 or NADCAP accredited, and we will not imply otherwise to win an aerospace or automotive program.`,
+  },
+  {
+    title: 'Only what is on the drawing',
+    desc: `We inspect to your drawing and the inspection plan agreed at RFQ. A feature that is not dimensioned is not verified — not because we skipped it, but because there is nothing to check it against. If a dimension is missing and it matters, mark it before we quote.`,
+  },
+];
+
+const plan = [
+  {
+    n: '01',
+    title: 'You mark what matters',
+    desc: `On the drawing or in the RFQ, flag the critical-to-quality dimensions — bearing seats, mating faces, hole patterns, anything that will stop assembly. Everything else falls under ISO 2768-m.`,
+    owner: 'You',
+  },
+  {
+    n: '02',
+    title: 'We agree the inspection plan',
+    desc: `The quote comes back with the inspection method attached: what is checked on the floor, what needs the 2.5D system, what goes to the metrology center, and what that adds in time and cost.`,
+    owner: 'Us',
+  },
+  {
+    n: '03',
+    title: 'First article, if you want one',
+    desc: `For production orders we machine one part, measure it fully, and send the report before the batch runs. You approve or you change the drawing — either way it happens before 500 parts exist.`,
+    owner: 'Both',
+  },
+  {
+    n: '04',
+    title: 'In-process checks',
+    desc: `Critical features are checked during the run, not only at the end. A dimension that drifts at part 30 is corrected at part 30, not discovered at part 300.`,
+    owner: 'Us',
+  },
+  {
+    n: '05',
+    title: 'Final inspection and documents',
+    desc: `Final dimensional check, AQL 2.5 sampling on the rest, documentation pack assembled, then packing and shipment. Reports travel with the parts, not after them.`,
+    owner: 'Us',
+  },
+];
+
+const numbers = [
+  { item: 'Certification', value: 'ISO 9001:2015 — 49226Q00513R001, valid to 2029-12-07' },
+  { item: 'General tolerance', value: 'ISO 2768-m' },
+  { item: 'Critical features', value: '±0.01 mm' },
+  { item: 'CMM verification', value: '±0.002 mm on request, via group metrology center' },
+  { item: 'Sampling standard', value: 'ISO 2859-1, AQL 2.5' },
+  { item: 'In-house measuring equipment', value: '1 × 2.5D optical system + precision gauges' },
+  { item: 'Machining capacity', value: '30 CNC machining centers' },
+  { item: 'Material traceability', value: 'EN 10204 3.1 on request, batch-level' },
+];
+
+const faq = [
+  {
+    q: 'Do you have a CMM in your factory?',
+    a: `No. Three-dimensional verification is done at our group's shared metrology center, on request, verified to ±0.002 mm. What we run in-house is a 2.5D optical measuring system plus precision gauges — which covers most prismatic parts, hole positions and profiles. We would rather tell you this than let you assume a CMM is standing next to the machines.`,
+  },
+  {
+    q: 'What is included in a normal order without asking?',
+    a: `A dimensional inspection report on the critical dimensions agreed at RFQ, and batch traceability from incoming material to shipped part. Everything else — EN 10204 3.1 certificates, FAI reports, CMM reports, SPC data, GD&T analysis — is available but needs to be requested at quote so it can be scheduled and priced.`,
+  },
+  {
+    q: 'Can you provide a full SPC and GD&T report on every order?',
+    a: `Not by default, and we will not pretend otherwise. SPC and full GD&T analysis are provided when your quality plan requires them, priced accordingly. What every order does get is a documented check of the agreed critical dimensions — which is what most customers actually need.`,
+  },
+  {
+    q: 'What does an FAI report contain?',
+    a: `Every dimension, tolerance and callout on the drawing, measured and recorded with the instrument used, plus material and finish verification where specified. It is the document your incoming inspection and your customer's PPAP will ask for, so it is worth requesting on the first order of any program.`,
+  },
+  {
+    q: 'How do you handle a part that fails inspection?',
+    a: `It does not ship. You get told the same day, with the measured values and our read on the cause — machine drift, fixturing, material, or a drawing that asked for something the process cannot hold. Then we agree whether to rework, remake, or change the drawing. What we do not do is ship it and let you find out.`,
+  },
+  {
+    q: 'Can you inspect parts you did not machine?',
+    a: `Occasionally, as a separate service, if the geometry suits our 2.5D system and the volume is sensible. It is quoted as inspection time rather than as a machining job. For full 3D verification of parts from another supplier, the metrology center route applies.`,
+  },
+  {
+    q: 'What paperwork comes with an export shipment?',
+    a: `Commercial invoice, packing list, and the inspection documentation pack — dimensional report, plus material certificates and FAI where requested. Standard terms are FOB Shenzhen; we can quote CIF or DDP if you prefer the logistics handled end to end.`,
+  },
+  {
+    q: 'Is the ISO certificate current?',
+    a: `Yes. ISO 9001:2015, certificate number 49226Q00513R001, valid to 7 December 2029. If your procurement team needs a copy for supplier onboarding, ask and we will send the PDF with the quote.`,
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
 
 <PageLayout
-  title="Quality Inspection Services | CMM & NDT | Eternal CNC"
+  title="Quality Inspection Services | CMM Reports & FAI | Eternal CNC"
   description="CMM measurement available on request via our group metrology center, with full dimensional reports delivered per agreement for critical parts."
   breadcrumbs={breadcrumbs}
 >
@@ -51,10 +177,10 @@ const standards = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Services</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        Quality Inspection
+        Parts that assemble, with the paper to prove it
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        CMM measurement available on request via our group's shared metrology center, non-destructive testing, and material analysis — full-process quality assurance.
+        Measured dimensions, a documented inspection plan, and a clear line between what we verify on our floor and what goes to a metrology center — decided at quote, not discovered at shipment.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -67,32 +193,101 @@ const standards = [
     </div>
   </section>
 
-  <!-- Capabilities -->
+  <!-- What you get -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Deliverables</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">What actually arrives with the parts</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          Most quality pages describe instruments. What a buyer needs to know is simpler: what document will be in the box, and whether it will satisfy their incoming inspection or their customer's auditor.
+        </p>
+        <p>
+          So here is the list, with the honest caveat attached to each item — because a report you expected and did not get is worse than a report you knew to ask for.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background-color: var(--card-white); padding: 0 0 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6">
+        {deliverables.map((d) => (
+          <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="text-lg font-bold mb-3" style="color: var(--brand-dark);">{d.title}</h3>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">{d.when}</p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{d.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Boundaries -->
   <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capabilities</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">By Inspection Method</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We offer four inspection categories to ensure every part meets your specifications.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capability boundary</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Where each measurement actually happens</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Three different places, three different turnaround times. Knowing which is which is the difference between a plan that holds and a shipment that slips.
+      </p>
+      <div class="grid lg:grid-cols-3 gap-6">
+        {boundaries.map((b, i) => (
+          <div class="p-7 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">{i === 0 ? 'In-house' : i === 1 ? 'On request' : 'Third party'}</p>
+            <h3 class="text-lg font-bold mb-2" style="color: var(--brand-dark);">{b.where}</h3>
+            <p class="text-sm font-medium mb-4" style="color: var(--text-body);">{b.what}</p>
+            <p class="text-sm leading-relaxed mb-4" style="color: var(--text-body);">{b.detail}</p>
+            <div class="pt-4 border-t" style="border-color: var(--border-color);">
+              <p class="text-xs mb-1" style="color: var(--text-muted);">Typical coverage</p>
+              <p class="text-xs leading-relaxed" style="color: var(--text-body);">{b.covers}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-sm leading-relaxed" style="color: var(--text-muted);">
+        Surface treatment and extended processes such as wire EDM and precision grinding are carried out by qualified subcontractors, not on our standard in-house equipment. Every part is re-inspected on our floor before it ships, so the accountability stays with us even when the process does not.
+      </p>
+    </div>
+  </section>
+
+  <!-- Limits -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Limits</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What we cannot inspect</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Six boundaries, stated plainly. Every one of them has cost a buyer time somewhere, usually because a supplier stayed quiet about it.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
-        {capabilities.map((cap) => (
-          <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
-            <ul class="space-y-2 mb-6" style="color: var(--text-body);">
-              {cap.items.map((item) => (
-                <li class="text-sm flex items-start">
-                  <span class="mr-2" style="color: var(--brand-red);">—</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div class="pt-4 border-t" style="border-color: var(--border-color);">
-              <p class="text-xs mb-1" style="color: var(--text-muted);">Precision Tolerance</p>
-              <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">Requires precision finishing &amp; inspection. Subject to drawing review.</p>
-              <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">Common Materials</p>
-              <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
+        {limits.map((l) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{l.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{l.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Process</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">How the inspection plan gets built</h2>
+      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
+        Five steps. The important one is the first — what you mark as critical decides everything that follows.
+      </p>
+      <div class="space-y-4">
+        {plan.map((p) => (
+          <div class="p-6 border rounded-lg flex flex-col md:flex-row md:items-start gap-4" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <p class="text-2xl font-bold md:w-16 shrink-0" style="color: var(--brand-red);">{p.n}</p>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3 class="font-semibold" style="color: var(--brand-dark);">{p.title}</h3>
+                <span class="text-[11px] px-2 py-0.5 rounded" style="background-color: var(--page-bg); color: var(--text-muted);">{p.owner}</span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-body);">{p.desc}</p>
             </div>
           </div>
         ))}
@@ -100,34 +295,80 @@ const standards = [
     </div>
   </section>
 
-  <!-- Quality -->
+  <!-- Numbers -->
   <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Quality Control</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Quality Standards</h2>
-      <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Our inspection lab operates under strict calibration and traceability protocols.
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Quality &amp; delivery</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">The numbers, without adjectives</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Every figure below is one you can check against a certificate, a report or a drawing. Nothing here is a rounded-up marketing number.
       </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {standards.map((std) => (
-          <div class="p-6 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
-            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
-            <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
-          </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+          <thead>
+            <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
+              <th class="text-left px-4 py-3 font-semibold">Item</th>
+              <th class="text-left px-4 py-3 font-semibold">Value</th>
+            </tr>
+          </thead>
+          <tbody style="color: var(--text-body);">
+            {numbers.map((n) => (
+              <tr style="border-bottom: 1px solid var(--border-color);">
+                <td class="px-4 py-3 font-medium" style="color: var(--brand-dark);">{n.item}</td>
+                <td class="px-4 py-3">{n.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm" style="color: var(--text-muted);">
+        Tolerance detail: <a href="/capabilities/tolerance/" class="underline" style="color: var(--brand-red);">precision standards →</a> ·
+        Finish requirements: <a href="/services/surface-treatment/" class="underline" style="color: var(--brand-red);">surface treatment →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Why it matters -->
+  <section style="background-color: var(--page-bg); padding: 72px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Cost of escape</p>
+      <h2 class="text-3xl font-bold mb-6" style="color: var(--brand-dark);">A bad part is not the expensive part</h2>
+      <div class="space-y-5 text-base leading-relaxed" style="color: var(--text-body);">
+        <p>
+          A scrapped aluminum bracket costs the price of the bracket. The same bracket, discovered at your assembly line three weeks later, costs the bracket plus the labour that touched it plus the schedule you told your customer you would hit. That ratio is why inspection is worth paying for and why the inspection plan should be agreed before the first chip is cut.
+        </p>
+        <p>
+          It is also why we push back on drawings. A ±0.01 mm callout on a cosmetic surface adds setups and inspection time and buys nothing. Moving that tolerance to ISO 2768-m on the non-functional faces, while keeping ±0.01 mm where the bearing sits, usually takes cost out of the part without touching function — and it is far easier to do at quote than after the first article fails.
+        </p>
+        <p>
+          None of this requires you to trust a claim. Ask for the certificate number, ask which instrument measured which dimension, ask what happens if a part fails. The answers are all checkable, and that is the point.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background-color: var(--card-white); padding: 80px 0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Questions</p>
+      <h2 class="text-3xl font-bold mb-10" style="color: var(--brand-dark);">Frequently Asked</h2>
+      <div class="space-y-4">
+        {faq.map((f) => (
+          <details class="p-6 border rounded-lg" style="background-color: var(--page-bg); border-color: var(--border-color);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--brand-dark);">{f.q}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-body);">{f.a}</p>
+          </details>
         ))}
       </div>
-      <p class="mt-8 text-xs leading-relaxed" style="color: #9CA3AF;">
-        <strong style="color: var(--text-muted);">Note on Extended Processes:</strong> Certain specialized processes (e.g. wire EDM, grinding, surface treatment) are completed by our qualified subcontractors, not on standard in-house equipment. All parts are re-inspected in-house via 2.5D optical measuring system and precision gauges prior to shipment. Full CMM verification (ISO 2768-m) available on request via our group's shared metrology center.
-      </p>
     </div>
   </section>
 
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold text-white mb-5">Need Inspection Services?</h2>
+      <h2 class="text-3xl font-bold text-white mb-5">Need parts that pass incoming inspection?</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        Upload your drawings. Our engineers will provide a quote and DFM feedback within 2 hours.
+        Upload your drawings with the critical dimensions marked. Our engineers will return a quote, an inspection plan and DFM feedback within 2 hours.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -139,4 +380,6 @@ const standards = [
       </div>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </PageLayout>
