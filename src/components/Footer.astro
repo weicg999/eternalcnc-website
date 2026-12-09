@@ -209,6 +209,9 @@ const L = (slug: string) => {
         <p class="text-xs" style="color: var(--text-muted);">
           &copy; {currentYear} {lang === 'ru' ? 'Eternal CNC' : lang === 'zh' ? '鑫永恒（深圳）精密实业有限公司' : 'Eternal CNC'}. {lang === 'ru' ? 'Все права защищены.' : lang === 'zh' ? '版权所有.' : 'All rights reserved.'}
         </p>
+        {lang === 'zh' && (
+          <p class="text-xs" style="color: var(--text-muted);">粤ICP备2026181618号-1</p>
+        )}
       </div>
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <a href={L('/confidentiality/')} class="text-xs text-gray-400 inline-block transition-all duration-300 hover:text-[#8B0000] hover:translate-x-0.5">

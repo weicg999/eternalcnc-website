@@ -276,7 +276,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       eyebrow: 'Typical Parts & Tolerances',
       heading: 'What We Machine for Robotics Teams',
       quickAnswer:
-        'Joint module housings, reducer planet carriers and end-effector bases in 7075-T6, 8620 and 6061-T6 — bearing-seat concentricity ±0.005 mm, batch-to-batch repeatability verified, lots from 1 piece to hundreds.',
+        'Joint module housings, reducer planet carriers and end-effector bases in 7075-T6, 8620 and 6061-T6 — bearing-seat concentricity ±0.01 mm, batch-to-batch repeatability verified, lots from 1 piece to hundreds.',
       partsHeading: 'Typical parts, materials and tolerances',
       parts: [
         { part: 'Joint module housings', material: 'Aluminum 7075-T6', tolerance: '±0.01 mm', note: 'Bearing-seat concentricity critical' },
@@ -299,7 +299,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       ],
       qaHeading: 'Robotics quality specifics',
       qaItems: [
-        { label: 'Repeatability across batches', desc: 'Parts tested across multiple batches for ±0.005 mm repeatability; quality data available for critical dimensions.' },
+        { label: 'Repeatability across batches', desc: 'Parts tested across multiple batches for ±0.01 mm repeatability; quality data available for critical dimensions.' },
         { label: 'Bearing surfaces', desc: 'Bearing seats finished to Ra 0.4–0.8; mating surfaces matched for fit and motion.' },
         { label: 'Stress relief before final cuts', desc: 'Stress-relief treatment before final machining keeps critical dimensions stable after heat treatment.' },
         { label: 'Heat-treatment records', desc: 'Gear and shaft heat treatment documented with hardness test results, traceable per batch.' },
