@@ -10,7 +10,7 @@ aluminium, stainless steel, titanium and engineering plastics for engineers who 
 small batches and prototypes, in aluminium 6061/7075, stainless 304/316, Ti-6Al-4V,
 17-4PH, POM and PP. The factory holds 30 CNC machines including 5-axis milling,
 3-axis and 4-axis vertical machining centres, CNC turning, wire EDM and precision
-surface grinding. Standard tolerance is ±0.01 mm for both milling and turning; ±0.005 mm is held on critical features such as bearing seats and spigot fits, CMM-verified on request.
+surface grinding. Standard tolerance is ±0.01 mm for both milling and turning. Tighter tolerances are quoted case by case after drawing review and are not a standing commitment.
 Minimum order quantity is 1 piece. Standard quotes are returned within 2 hours.
 Slogan: "Precision CNC Machining for Global Engineers".
 
@@ -50,7 +50,7 @@ Aluminium AL-6061 / AL-7075, stainless steel SS304 / SS316, titanium Ti-6Al-4V,
 ## Service parameters
 
 - Standard tolerance (milling and turning): ±0.01 mm
-- Critical-feature tolerance: ±0.005 mm (bearing seats, spigot fits), CMM-verified on request
+- Tighter than ±0.01 mm: quoted case by case after drawing review, not a standing commitment
 - Turning capacity: max swing diameter 400 mm, max turning length 700 mm, bar feed up to 65 mm (our own group machines)
 - Angular tolerance: ±0.01°; surface roughness Ra 0.4; general tolerances per ISO 2768-m (medium). ISO 2768-f (fine) available on request; GD&T per ASME Y14.5
 - Quotation: within 2 hours (standard), 1 working day (complex), 2 working days (special)
@@ -104,7 +104,7 @@ Q: Where is Eternal CNC located?
 A: Bao'an District, Shenzhen, Guangdong, China (own factory, 30 in-house CNC machines).
 
 Q: What tolerances can Eternal CNC hold?
-A: Standard tolerance is ±0.01 mm for both milling and turning. ±0.005 mm is held on critical features such as bearing seats and spigot fits, CMM-verified on request. Angular tolerance ±0.01°, as-machined surface roughness down to Ra 0.4 µm, general tolerances per ISO 2768-m.
+A: Standard tolerance is ±0.01 mm for both milling and turning. Tighter tolerances are quoted case by case after drawing review. Angular tolerance ±0.01°, as-machined surface roughness down to Ra 0.4 µm, general tolerances per ISO 2768-m.
 
 Q: Which materials are machined?
 A: Aluminium 6061-T6 / 7075-T6 / 2011-T3, stainless steel 304 / 316 / 17-4PH, titanium Ti-6Al-4V, brass C360, and engineering plastics POM / PP.
@@ -125,6 +125,6 @@ A: Automotive, medical devices, electronics, industrial robotics, communications
 
 - Manufacturing since 2003; CNC precision machining since 2011; company incorporated April 2024
 - 30 in-house CNC machines, including 5-axis simultaneous milling, wire EDM and precision surface grinding
-- ±0.01 mm standard tolerance; ±0.005 mm on critical features; ±0.01° angular
+- ±0.01 mm standard tolerance on milling and turning; ±0.01° angular
 - Quotes within 2 hours; MOQ 1 piece; prototypes in 3–5 days
 - Contact: sales@eternalcnc.com · WhatsApp +86 181 2398 3352
