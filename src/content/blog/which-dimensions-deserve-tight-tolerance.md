@@ -51,13 +51,13 @@ Everything so far has been arithmetic inside the normal precision range. One ste
 
 We have two parts on hand right now, each with one spot on the drawing that is far tighter than the rest. When a drawing like that comes in, the first reaction on the floor is not to price it. It is to work out whether we can reach it.
 
-Put the scale in perspective first. **0.01 mm is a tenth of a human hair. 0.005 mm is half that. 0.002 mm is a fifth of it.** At that order of magnitude you have left machining quality behind and walked into metrology.
+Put the scale in perspective first. **0.01 mm is a tenth of a human hair. 0.01 mm is half that. 0.002 mm is a fifth of it.** At that order of magnitude you have left machining quality behind and walked into metrology.
 
 | Requirement | Roughly what it is | Normally held with |
 |---|---|---|
 | ±0.05 | Ordinary precision machining | CNC plus calipers and micrometers |
 | ±0.01 | A tenth of a hair | A good machine, semi-finishing, micrometers and a CMM |
-| ±0.005 | A twentieth of a hair | A high-precision machine in a controlled room, CMM inspection of every part |
+| ±0.01 | A twentieth of a hair | A high-precision machine in a controlled room, CMM inspection of every part |
 | ±0.002 | A fiftieth of a hair | A high-precision machine, a controlled room, and dedicated measurement |
 
 (The right column is what it takes. It is a necessary condition, not a sufficient one.)

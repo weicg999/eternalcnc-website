@@ -632,7 +632,7 @@ function fixNdaOnlineSign(replyContent, visitorLangRaw, userLang) {
 // 真相 = 30 台（官网统一口径，用户 2026-10-30 确认）；25-35 视为合理放行，其余强制改回 30。
 // ========== 设备台数本地硬改（2026-10-30，针对模型随机性偶发偏 24 / 越语「máy CNC」等漏网） ==========
 // 确定性替换：凡出现「数字 + 设备/机床类名（跨语种）」且数字不在 25–35 区间，一律改写为 30 台。
-// 放行 25–35（含官方 30），不碰无关数字（如 24/7、±0.005mm、X1270mm、Ra 0.4）。
+// 放行 25–35（含官方 30），不碰无关数字（如 24/7、±0.01mm、X1270mm、Ra 0.4）。
 // 教训：初版正则只认英文 machines / 中文台，漏掉越语「24 máy CNC」，线上实测仍报 24 → 已补全多语种关键词。
 const MACHINE_CJK_RE = /(\d{2,3})\s*(?:台|設備|设备)/;
 const MACHINE_LAT_RE = /(\d{2,3})(?:\s+\S+){0,6}?\s+(?:sets?\s+of|machines?|equipments?|CNC|máy|maschinen?|станок|машин|機械|기계|대|máquina|macchina|mesin|peralatan|production\s+equipment|testing\s+equipment)/i;
@@ -1189,9 +1189,9 @@ function buildRetryMessage(originalMessage, failureReason, userLang, retryCount,
   }
   if (failureReason === 'wrong_standard_tolerance') {
     if (userLang === 'zh') {
-      parts.push('【事实校验：常规CNC公差±0.05mm，精密级±0.01mm，磨削/线切割最高±0.005mm。严禁说常规公差是±0.01mm。】');
+      parts.push('【事实校验：常规CNC公差±0.05mm，精密级±0.01mm，磨削/线切割最高±0.01mm。严禁说常规公差是±0.01mm。】');
     } else {
-      parts.push('【FACT CHECK: Standard CNC tolerance is ±0.05mm (ISO 2768-m), precision grade ±0.01mm, grinding/wire EDM up to ±0.005mm. NEVER say standard tolerance is ±0.01mm.】');
+      parts.push('【FACT CHECK: Standard CNC tolerance is ±0.05mm (ISO 2768-m), precision grade ±0.01mm, grinding/wire EDM up to ±0.01mm. NEVER say standard tolerance is ±0.01mm.】');
     }
   }
   if (failureReason === 'wrong_lead_time') {
@@ -1334,7 +1334,7 @@ function buildContextPrefix(visitorInfo, userLang) {
     '- 邮箱对接：仅接受对公企业邮箱（个人 Gmail/QQ/163/126/Outlook/Yahoo/Hotmail/Foxmail 等不算对公）。访客用个人邮箱索要报价/图纸/技术资料，礼貌说明「我们对公邮箱对接，请提供贵司企业邮箱」，并转 sales@eternalcnc.com 让销售跟；绝不承诺把报价/资料发到任何个人邮箱。' +
     '- 业务范围澄清：本公司是精密机加工「零部件」制造商，不做整车/终端产品/装配。用「辆/台/部/台套」等非零件量词（零件用「件/个/套」），或访客主动提及整车/消费成品型号时，礼貌澄清「我们仅做精密机加工零件，不造整车/整机；如该型号是您内部零件编号请发图纸评估」，不承诺承接整车/整机/装配业务。注意：仅在访客主动提及整车/成品型号时才做此澄清；访客未提及任何型号时，严禁在回复中写入任何整车/成品型号名称（如某电动车/手机型号），不得替访客构想具体产品需求。' +
     '- 法律与赔偿条款：赔偿责任 / indemnity / 质保范围属法务与合同范畴，机器人不得承诺出具书面赔偿条款、不得承诺具体回复时限(SLA)、不得自行判定「材料费是否包赔」。正确做法：说明「具体责任与赔偿以双方签订的合同/订单条款为准，我方法务/合同团队会据需求评估并跟进」，并转 sales@eternalcnc.com；可给通用原则性说明（如「通常我方责任以合同约定为限，来料加工场景下材料责任需在合同中明确」），但不下结论、不出条款文本。' +
-    '- 设备安全与操作边界：EternalCNC 是精密加工厂（非机床厂），按客户图纸加工「零部件」。① 红线（必须说死）：绝不改造机床、绝不解除/打磨/移位限位开关等安全联锁——那会使设备精度认证失效并带来严重安全隐患，我们不做也不建议。② 工件略超机床行程（如 852 vs 850mm）属常见工艺问题，给「工艺硬方案」并量化风险让客户选：方案A(精度优先·二次装夹)先 G54 加工主体、再 G55 偏移坐标系加工超出段，接刀处可能有 ~0.01–0.015mm 台阶(公差允许即可行)；方案B(装夹优先·悬空支撑)让超出段悬空、定制千斤顶支承、60% 进给减振，避免二次装夹误差但节拍 +40%，问客户重精度还是重交期。③ 量化兜底：CMM 报告(由集团共享计量中心按需送检)会分段测量；若要求全长无缝且平坦度 ≤0.005mm，须坦诚「该尺寸机床物理上一次走刀无法保证」、可能拒单或换更大行程设备(我方最大行程可达 1270mm 级，同类问题同理)。全程给典型值+依据、标「典型/视工况」，不吹无依据精度。'
+    '- 设备安全与操作边界：EternalCNC 是精密加工厂（非机床厂），按客户图纸加工「零部件」。① 红线（必须说死）：绝不改造机床、绝不解除/打磨/移位限位开关等安全联锁——那会使设备精度认证失效并带来严重安全隐患，我们不做也不建议。② 工件略超机床行程（如 852 vs 850mm）属常见工艺问题，给「工艺硬方案」并量化风险让客户选：方案A(精度优先·二次装夹)先 G54 加工主体、再 G55 偏移坐标系加工超出段，接刀处可能有 ~0.01–0.015mm 台阶(公差允许即可行)；方案B(装夹优先·悬空支撑)让超出段悬空、定制千斤顶支承、60% 进给减振，避免二次装夹误差但节拍 +40%，问客户重精度还是重交期。③ 量化兜底：CMM 报告(由集团共享计量中心按需送检)会分段测量；若要求全长无缝且平坦度 ≤0.01mm，须坦诚「该尺寸机床物理上一次走刀无法保证」、可能拒单或换更大行程设备(我方最大行程可达 1270mm 级，同类问题同理)。全程给典型值+依据、标「典型/视工况」，不吹无依据精度。'
   );
   // 英文版合规护栏（与中文护栏一一对应，约束英文回复——中文护栏对英文输出约束力弱）
   if (userLang === 'en') {
@@ -2171,9 +2171,9 @@ const FAQ_INTENTS = [
   {
     id: 'tolerance',
     re: /公差|精度|误差|誤差|tolerance|precision|accuracy|±\s*0\.00/i,
-    zh: '我们的精密加工公差可达 ±0.005mm（关键特征，5 轴联动 + 精密磨削），角度公差 ±0.01°，表面粗糙度最高 Ra 0.4。具体以零件特征与材料为准——把图纸发来，工程师会给出每个特征的可达精度。',
-    yue: '我哋嘅精密加工公差可達 ±0.005mm（關鍵特徵，5 軸聯動 + 精密磨削），角度公差 ±0.01°，表面粗糙度最高 Ra 0.4。具體以零件特徵同材料為準——將圖紙發嚟，工程師會逐個特徵話你知可達精度。',
-    en: 'Tolerance: down to ±0.005mm on critical features (5-axis machining + precision grinding), angular ±0.01°, surface finish down to Ra 0.4. Exact capability depends on the feature and material — send your drawing and our engineers will confirm feature by feature.',
+    zh: '我们的精密加工公差可达 ±0.01mm（关键特征，5 轴联动 + 精密磨削），角度公差 ±0.01°，表面粗糙度最高 Ra 0.4。具体以零件特征与材料为准——把图纸发来，工程师会给出每个特征的可达精度。',
+    yue: '我哋嘅精密加工公差可達 ±0.01mm（關鍵特徵，5 軸聯動 + 精密磨削），角度公差 ±0.01°，表面粗糙度最高 Ra 0.4。具體以零件特徵同材料為準——將圖紙發嚟，工程師會逐個特徵話你知可達精度。',
+    en: 'Tolerance: down to ±0.01mm on critical features (5-axis machining + precision grinding), angular ±0.01°, surface finish down to Ra 0.4. Exact capability depends on the feature and material — send your drawing and our engineers will confirm feature by feature.',
   },
   {
     id: 'fiveaxis',

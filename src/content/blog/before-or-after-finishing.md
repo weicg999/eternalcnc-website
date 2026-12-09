@@ -11,7 +11,7 @@ readingTime: "11 min read"
 
 A batch got scrapped, and there is no one to blame on the drawing.
 
-A shaft, Ø20 k6, with a note calling for 20 µm of electroless nickel. The machine shop turns it to Ø20.005 — comfortably inside the band (+0.002 / +0.015). The plater runs it as written, 20 µm. It comes back at Ø20.045.
+A shaft, Ø20 k6, with a note calling for 20 µm of electroless nickel. The machine shop turns it to Ø20.01 — comfortably inside the band (+0.002 / +0.015). The plater runs it as written, 20 µm. It comes back at Ø20.045.
 
 Thirty microns over the top limit. The bearing won't go on.
 

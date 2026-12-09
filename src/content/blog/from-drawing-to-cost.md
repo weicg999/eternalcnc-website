@@ -66,7 +66,7 @@ Four things quietly multiply a price:
 
 **2. Deep pockets.** A cutter hanging far out of its holder deflects and chatters. The practical limit is a pocket depth around three to four times the cutter diameter. Deeper than that means smaller cutters, slower feeds, more passes — or a different process entirely.
 
-**3. Tight tolerance everywhere.** Machining holds ±0.05 mm comfortably. Getting to ±0.01 mm means light finishing passes, more measurements, and a slower cycle. Below ±0.005 mm you are usually looking at grinding, not milling. Mark the three faces that actually mate with something. Let the rest be ordinary.
+**3. Tight tolerance everywhere.** Machining holds ±0.05 mm comfortably. Getting to ±0.01 mm means light finishing passes, more measurements, and a slower cycle. Below ±0.01 mm you are usually looking at grinding, not milling. Mark the three faces that actually mate with something. Let the rest be ordinary.
 
 **4. Thin walls.** Aluminum under about 1 mm will move away from the cutter and ring. Holding it flat takes reduced parameters, extra passes, sometimes a temporary rib that has to be removed afterwards.
 
@@ -132,7 +132,7 @@ Measuring is a ladder, and each rung costs more:
 | Tool | Realistically holds | Used for |
 |---|---|---|
 | Caliper | ~±0.02 mm | Quick checks, non-critical dimensions |
-| Micrometer | ~±0.005 mm | Diameter and thickness |
+| Micrometer | ~±0.01 mm | Diameter and thickness |
 | CMM | a few µm plus a length term | Anything geometric — position, flatness, profile |
 | Optical / surface tester | down to sub-µm | Roughness, fine features |
 

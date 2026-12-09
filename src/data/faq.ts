@@ -67,40 +67,40 @@ export const faqItems: FaqItem[] = [
     kwAr: ['خدمات', 'تصنيع', 'تفريز', 'خراطة', 'طحن', 'تفريغ', '5 محاور', 'cnc', 'تقدمون'],
     en: {
       q: 'What CNC services do you provide?',
-      a: 'We provide full CNC precision machining:\n• CNC milling — 3/4/5-axis, up to 1200×600×500mm, ±0.01mm\n• CNC turning — up to Ø500mm\n• Precision grinding — flatness 0.005mm, Ra 0.2µm mirror finish\n• Wire EDM — ±0.005mm, up to 400mm cut height\nPlus free DFM analysis, surface treatment and full quality inspection. We focus on non-standard custom machining — from a single piece to volume production.',
+      a: 'We provide full CNC precision machining:\n• CNC milling — 3/4/5-axis, up to 1200×600×500mm, ±0.01mm\n• CNC turning — up to Ø500mm\n• Precision grinding — flatness 0.01mm, Ra 0.2µm mirror finish\n• Wire EDM — ±0.01mm, up to 400mm cut height\nPlus free DFM analysis, surface treatment and full quality inspection. We focus on non-standard custom machining — from a single piece to volume production.',
     },
     zh: {
       q: '你们提供哪些 CNC 加工服务？',
-      a: '我们提供完整的 CNC 精密加工：\n• CNC 铣削 — 3/4/5 轴联动，最大 1200×600×500mm，精度 ±0.01mm\n• CNC 车削 — 最大直径 Ø500mm\n• 精密磨削 — 平面度 0.005mm，Ra 0.2µm 镜面\n• 线切割（Wire EDM）— 精度 ±0.005mm，最大切高 400mm\n另提供免费 DFM 分析、表面处理与全尺寸质量检测。我们专注非标定制，1 件起做，打样到量产都接。',
+      a: '我们提供完整的 CNC 精密加工：\n• CNC 铣削 — 3/4/5 轴联动，最大 1200×600×500mm，精度 ±0.01mm\n• CNC 车削 — 最大直径 Ø500mm\n• 精密磨削 — 平面度 0.01mm，Ra 0.2µm 镜面\n• 线切割（Wire EDM）— 精度 ±0.01mm，最大切高 400mm\n另提供免费 DFM 分析、表面处理与全尺寸质量检测。我们专注非标定制，1 件起做，打样到量产都接。',
     },
     ja: {
       q: 'どのようなCNC加工サービスを提供していますか？',
-      a: 'フルラインのCNC精密加工を提供しています：\n• CNCフライス加工 — 3/4/5軸、最大1200×600×500mm、±0.01mm\n• CNC旋盤加工 — 最大Ø500mm\n• 精密研削 — 平面度0.005mm、Ra 0.2µm鏡面仕上げ\n• ワイヤ放電加工（ワイヤEDM）— ±0.005mm、最大切高400mm\nさらに無料のDFM解析、表面処理、全寸法品質検査もご提供します。非標準のカスタム加工を専門とし、1個から量産まで対応します。',
+      a: 'フルラインのCNC精密加工を提供しています：\n• CNCフライス加工 — 3/4/5軸、最大1200×600×500mm、±0.01mm\n• CNC旋盤加工 — 最大Ø500mm\n• 精密研削 — 平面度0.01mm、Ra 0.2µm鏡面仕上げ\n• ワイヤ放電加工（ワイヤEDM）— ±0.01mm、最大切高400mm\nさらに無料のDFM解析、表面処理、全寸法品質検査もご提供します。非標準のカスタム加工を専門とし、1個から量産まで対応します。',
     },
     ru: {
       q: 'Какие услуги ЧПУ-обработки вы предоставляете?',
-      a: 'Мы предоставляем полный спектр прецизионной ЧПУ-обработки:\n• Фрезерная обработка — 3/4/5-осевая, до 1200×600×500 мм, ±0,01 мм\n• Токарная обработка — до Ø500 мм\n• Прецизионное шлифование — плоскостность 0,005 мм, зеркальная поверхность Ra 0,2 мкм\n• Проволочная электроэрозионная обработка (Wire EDM) — ±0,005 мм, высота реза до 400 мм\nТакже бесплатный DFM-анализ, обработка поверхности и полный контроль размеров. Мы специализируемся на нестандартной обработке по индивидуальным заказам — от одной детали до серии.',
+      a: 'Мы предоставляем полный спектр прецизионной ЧПУ-обработки:\n• Фрезерная обработка — 3/4/5-осевая, до 1200×600×500 мм, ±0,01 мм\n• Токарная обработка — до Ø500 мм\n• Прецизионное шлифование — плоскостность 0,01 мм, зеркальная поверхность Ra 0,2 мкм\n• Проволочная электроэрозионная обработка (Wire EDM) — ±0,01 мм, высота реза до 400 мм\nТакже бесплатный DFM-анализ, обработка поверхности и полный контроль размеров. Мы специализируемся на нестандартной обработке по индивидуальным заказам — от одной детали до серии.',
     },
     ko: {
       q: '어떤 CNC 가공 서비스를 제공하나요?',
-      a: '완전한 CNC 정밀 가공을 제공합니다:\n• CNC 밀링 — 3/4/5축, 최대 1200×600×500mm, ±0.01mm\n• CNC 선반 — 최대 Ø500mm\n• 정밀 연삭 — 평탄도 0.005mm, Ra 0.2µm 경면\n• 와이어컷 방전가공(Wire EDM) — ±0.005mm, 최대 절단 높이 400mm\n또한 무료 DFM 분석, 표면 처리, 전체 치수 품질 검사를 제공합니다. 비표준 맞춤 가공 전문으로, 1개부터 양산까지 대응합니다.',
+      a: '완전한 CNC 정밀 가공을 제공합니다:\n• CNC 밀링 — 3/4/5축, 최대 1200×600×500mm, ±0.01mm\n• CNC 선반 — 최대 Ø500mm\n• 정밀 연삭 — 평탄도 0.01mm, Ra 0.2µm 경면\n• 와이어컷 방전가공(Wire EDM) — ±0.01mm, 최대 절단 높이 400mm\n또한 무료 DFM 분석, 표면 처리, 전체 치수 품질 검사를 제공합니다. 비표준 맞춤 가공 전문으로, 1개부터 양산까지 대응합니다.',
     },
     es: {
       q: '¿Qué servicios de mecanizado CNC ofrecen?',
-      a: 'Ofrecemos mecanizado CNC de precisión completo:\n• Fresado CNC — 3/4/5 ejes, hasta 1200×600×500 mm, ±0,01 mm\n• Torneado CNC — hasta Ø500 mm\n• Rectificado de precisión — planitud 0,005 mm, acabado espejo Ra 0,2 µm\n• Electroerosión por hilo (Wire EDM) — ±0,005 mm, altura de corte hasta 400 mm\nAdemás, análisis DFM gratuito, tratamiento de superficies e inspección de calidad completa. Nos especializamos en mecanizado personalizado no estándar: desde una pieza hasta producción en serie.',
+      a: 'Ofrecemos mecanizado CNC de precisión completo:\n• Fresado CNC — 3/4/5 ejes, hasta 1200×600×500 mm, ±0,01 mm\n• Torneado CNC — hasta Ø500 mm\n• Rectificado de precisión — planitud 0,01 mm, acabado espejo Ra 0,2 µm\n• Electroerosión por hilo (Wire EDM) — ±0,01 mm, altura de corte hasta 400 mm\nAdemás, análisis DFM gratuito, tratamiento de superficies e inspección de calidad completa. Nos especializamos en mecanizado personalizado no estándar: desde una pieza hasta producción en serie.',
     },
     de: {
       q: 'Welche CNC-Dienstleistungen bieten Sie an?',
-      a: 'Wir bieten vollständige CNC-Präzisionsbearbeitung:\n• CNC-Fräsen — 3/4/5-Achsen, bis 1200×600×500 mm, ±0,01 mm\n• CNC-Drehen — bis Ø500 mm\n• Präzisionsschleifen — Ebenheit 0,005 mm, Spiegeloberfläche Ra 0,2 µm\n• Drahterodieren (Wire EDM) — ±0,005 mm, Schnitthöhe bis 400 mm\nZusätzlich kostenlose DFM-Analyse, Oberflächenbehandlung und vollständige Qualitätsprüfung. Wir sind auf nicht standardisierte Auftragsfertigung spezialisiert — vom Einzelstück bis zur Serie.',
+      a: 'Wir bieten vollständige CNC-Präzisionsbearbeitung:\n• CNC-Fräsen — 3/4/5-Achsen, bis 1200×600×500 mm, ±0,01 mm\n• CNC-Drehen — bis Ø500 mm\n• Präzisionsschleifen — Ebenheit 0,01 mm, Spiegeloberfläche Ra 0,2 µm\n• Drahterodieren (Wire EDM) — ±0,01 mm, Schnitthöhe bis 400 mm\nZusätzlich kostenlose DFM-Analyse, Oberflächenbehandlung und vollständige Qualitätsprüfung. Wir sind auf nicht standardisierte Auftragsfertigung spezialisiert — vom Einzelstück bis zur Serie.',
     },
     ar: {
       q: 'ما هي خدمات التصنيع باستخدام الحاسب الآلي (CNC) التي تقدمونها؟',
-      a: 'نقدم تصنيعاً دقيقاً كاملاً باستخدام الحاسب الآلي:\n• تفريز CNC — 3/4/5 محاور، حتى 1200×600×500 مم، ±0.01 مم\n• خراطة CNC — حتى Ø500 مم\n• طحن دقيق — استواء 0.005 مم، سطح مرآة Ra 0.2 ميكرومتر\n• التفريغ الكهربائي بالسلك (Wire EDM) — ±0.005 مم، ارتفاع قطع حتى 400 مم\nبالإضافة إلى تحليل DFM مجاني، ومعالجة الأسطح، وفحص الجودة الكامل. نتخصص في التصنيع المخصص غير القياسي — من قطعة واحدة إلى الإنتاج الكمي.',
+      a: 'نقدم تصنيعاً دقيقاً كاملاً باستخدام الحاسب الآلي:\n• تفريز CNC — 3/4/5 محاور، حتى 1200×600×500 مم، ±0.01 مم\n• خراطة CNC — حتى Ø500 مم\n• طحن دقيق — استواء 0.01 مم، سطح مرآة Ra 0.2 ميكرومتر\n• التفريغ الكهربائي بالسلك (Wire EDM) — ±0.01 مم، ارتفاع قطع حتى 400 مم\nبالإضافة إلى تحليل DFM مجاني، ومعالجة الأسطح، وفحص الجودة الكامل. نتخصص في التصنيع المخصص غير القياسي — من قطعة واحدة إلى الإنتاج الكمي.',
     },
     kwFr: ['service', 'services', 'usinage', 'fraisage', 'tournage', 'rectification', 'edm', 'électroérosion', 'electroerosion', '5 axes', 'cnc'],
     fr: {
       q: 'Quels services d\u2019usinage CNC proposez-vous ?',
-      a: 'Nous proposons un usinage CNC de précision complet :\n• Fraisage CNC — 3/4/5 axes, jusqu\u2019à 1200×600×500 mm, ±0,01 mm\n• Tournage CNC — jusqu\u2019à Ø500 mm\n• Rectification de précision — planéité 0,005 mm, fini miroir Ra 0,2 µm\n• Électroérosion par fil (Wire EDM) — ±0,005 mm, hauteur de coupe jusqu\u2019à 400 mm\nPlus une analyse DFM gratuite, des traitements de surface et un contrôle qualité complet. Nous sommes spécialisés dans l’usinage sur mesure non standard — de la pièce unique à la série.',
+      a: 'Nous proposons un usinage CNC de précision complet :\n• Fraisage CNC — 3/4/5 axes, jusqu\u2019à 1200×600×500 mm, ±0,01 mm\n• Tournage CNC — jusqu\u2019à Ø500 mm\n• Rectification de précision — planéité 0,01 mm, fini miroir Ra 0,2 µm\n• Électroérosion par fil (Wire EDM) — ±0,01 mm, hauteur de coupe jusqu\u2019à 400 mm\nPlus une analyse DFM gratuite, des traitements de surface et un contrôle qualité complet. Nous sommes spécialisés dans l’usinage sur mesure non standard — de la pièce unique à la série.',
     },
   },
   {
@@ -153,50 +153,50 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: 'tolerance',
-    kw: ['tolerance', 'precision', 'accuracy', '0.01', '0.005', 'micron', 'surface finish', 'ra ', 'flatness', 'how accurate', 'how precise'],
+    kw: ['tolerance', 'precision', 'accuracy', '0.005', '0.01', 'micron', 'surface finish', 'ra ', 'flatness', 'how accurate', 'how precise'],
     kwZh: ['公差', '精度', '精确', '光洁度', '粗糙度', '平面度', '准不准', '0.01'],
-    kwJa: ['公差', '精度', '面粗さ', '平面度', '0.01', '0.005'],
-    kwRu: ['допуск', 'точность', 'шероховатост', 'плоскостность', '0.01', '0.005', 'прецизион'],
-    kwKo: ['공차', '정밀도', '정확도', '표면조도', '평탄도', '0.01', '0.005'],
-    kwEs: ['tolerancia', 'precisión', 'precision', 'exactitud', 'acabado superficial', 'planitud', '0.01', '0.005'],
-    kwDe: ['toleranz', 'präzision', 'praezision', 'genauigkeit', 'oberflächengüte', 'oberflaechenguete', 'ebenheit', '0.01', '0.005'],
-    kwAr: ['تفاوت', 'دقة', 'تشطيب', 'استواء', '0.01', '0.005', 'دقيق'],
+    kwJa: ['公差', '精度', '面粗さ', '平面度', '0.005', '0.01'],
+    kwRu: ['допуск', 'точность', 'шероховатост', 'плоскостность', '0.005', '0.01', 'прецизион'],
+    kwKo: ['공차', '정밀도', '정확도', '표면조도', '평탄도', '0.005', '0.01'],
+    kwEs: ['tolerancia', 'precisión', 'precision', 'exactitud', 'acabado superficial', 'planitud', '0.005', '0.01'],
+    kwDe: ['toleranz', 'präzision', 'praezision', 'genauigkeit', 'oberflächengüte', 'oberflaechenguete', 'ebenheit', '0.005', '0.01'],
+    kwAr: ['تفاوت', 'دقة', 'تشطيب', 'استواء', '0.005', '0.01', 'دقيق'],
     en: {
       q: "What tolerances and accuracy can you hold?",
-      a: '• Dimensional tolerance: ±0.05mm standard, ±0.01mm precision\n• Positional tolerance: ±0.1mm standard, ±0.02mm precision\n• Surface finish: Ra 1.6µm standard, Ra 0.4µm precision\n• Grinding flatness: 0.005mm; Wire EDM: ±0.005mm\nGeneral tolerance per ISO 2768-m.',
+      a: '• Dimensional tolerance: ±0.05mm standard, ±0.01mm precision\n• Positional tolerance: ±0.1mm standard, ±0.02mm precision\n• Surface finish: Ra 1.6µm standard, Ra 0.4µm precision\n• Grinding flatness: 0.01mm; Wire EDM: ±0.01mm\nGeneral tolerance per ISO 2768-m.',
     },
     zh: {
       q: '你们的加工精度和公差能达到多少？',
-      a: '• 尺寸公差：标准 ±0.05mm，精密 ±0.01mm\n• 位置公差：标准 ±0.1mm，精密 ±0.02mm\n• 表面光洁度：标准 Ra 1.6µm，精密 Ra 0.4µm\n• 磨削平面度 0.005mm，线切割精度 ±0.005mm\n通用标准按 ISO 2768-m 执行。',
+      a: '• 尺寸公差：标准 ±0.05mm，精密 ±0.01mm\n• 位置公差：标准 ±0.1mm，精密 ±0.02mm\n• 表面光洁度：标准 Ra 1.6µm，精密 Ra 0.4µm\n• 磨削平面度 0.01mm，线切割精度 ±0.01mm\n通用标准按 ISO 2768-m 执行。',
     },
     ja: {
       q: 'どの程度の公差・精度を保証できますか？',
-      a: '• 寸法公差：標準±0.05mm、精密±0.01mm\n• 位置公差：標準±0.1mm、精密±0.02mm\n• 表面粗さ：標準Ra 1.6µm、精密Ra 0.4µm\n• 研削平面度0.005mm、ワイヤEDM±0.005mm\n一般公差はISO 2768-m準拠です。',
+      a: '• 寸法公差：標準±0.05mm、精密±0.01mm\n• 位置公差：標準±0.1mm、精密±0.02mm\n• 表面粗さ：標準Ra 1.6µm、精密Ra 0.4µm\n• 研削平面度0.01mm、ワイヤEDM±0.01mm\n一般公差はISO 2768-m準拠です。',
     },
     ru: {
       q: 'Какие допуски и точность вы обеспечиваете?',
-      a: '• Допуск на размер: стандарт ±0,05 мм, прецизионно ±0,01 мм\n• Допуск на положение: стандарт ±0,1 мм, прецизионно ±0,02 мм\n• Шероховатость поверхности: стандарт Ra 1,6 мкм, прецизионно Ra 0,4 мкм\n• Плоскостность при шлифовании 0,005 мм; Wire EDM ±0,005 мм\nОбщие допуски по ISO 2768-m.',
+      a: '• Допуск на размер: стандарт ±0,05 мм, прецизионно ±0,01 мм\n• Допуск на положение: стандарт ±0,1 мм, прецизионно ±0,02 мм\n• Шероховатость поверхности: стандарт Ra 1,6 мкм, прецизионно Ra 0,4 мкм\n• Плоскостность при шлифовании 0,01 мм; Wire EDM ±0,01 мм\nОбщие допуски по ISO 2768-m.',
     },
     ko: {
       q: '어느 정도의 공차와 정밀도를 보장하나요?',
-      a: '• 치수 공차: 표준 ±0.05mm, 정밀 ±0.01mm\n• 위치 공차: 표준 ±0.1mm, 정밀 ±0.02mm\n• 표면조도: 표준 Ra 1.6µm, 정밀 Ra 0.4µm\n• 연삭 평탄도 0.005mm, 와이어 EDM ±0.005mm\n일반 공차는 ISO 2768-m 기준입니다.',
+      a: '• 치수 공차: 표준 ±0.05mm, 정밀 ±0.01mm\n• 위치 공차: 표준 ±0.1mm, 정밀 ±0.02mm\n• 표면조도: 표준 Ra 1.6µm, 정밀 Ra 0.4µm\n• 연삭 평탄도 0.01mm, 와이어 EDM ±0.01mm\n일반 공차는 ISO 2768-m 기준입니다.',
     },
     es: {
       q: '¿Qué tolerancias y precisión pueden mantener?',
-      a: '• Tolerancia dimensional: estándar ±0,05 mm, precisión ±0,01 mm\n• Tolerancia de posición: estándar ±0,1 mm, precisión ±0,02 mm\n• Acabado superficial: estándar Ra 1,6 µm, precisión Ra 0,4 µm\n• Planitud de rectificado 0,005 mm; Wire EDM ±0,005 mm\nTolerancia general según ISO 2768-m.',
+      a: '• Tolerancia dimensional: estándar ±0,05 mm, precisión ±0,01 mm\n• Tolerancia de posición: estándar ±0,1 mm, precisión ±0,02 mm\n• Acabado superficial: estándar Ra 1,6 µm, precisión Ra 0,4 µm\n• Planitud de rectificado 0,01 mm; Wire EDM ±0,01 mm\nTolerancia general según ISO 2768-m.',
     },
     de: {
       q: 'Welche Toleranzen und Genauigkeit können Sie einhalten?',
-      a: '• Maßtoleranz: Standard ±0,05 mm, Präzision ±0,01 mm\n• Lagetoleranz: Standard ±0,1 mm, Präzision ±0,02 mm\n• Oberflächengüte: Standard Ra 1,6 µm, Präzision Ra 0,4 µm\n• Schleif-Ebenheit 0,005 mm; Drahterodieren ±0,005 mm\nAllgemeintoleranzen nach ISO 2768-m.',
+      a: '• Maßtoleranz: Standard ±0,05 mm, Präzision ±0,01 mm\n• Lagetoleranz: Standard ±0,1 mm, Präzision ±0,02 mm\n• Oberflächengüte: Standard Ra 1,6 µm, Präzision Ra 0,4 µm\n• Schleif-Ebenheit 0,01 mm; Drahterodieren ±0,01 mm\nAllgemeintoleranzen nach ISO 2768-m.',
     },
     ar: {
       q: 'ما هي التفاوتات والدقة التي يمكنكم تحقيقها؟',
-      a: '• تفاوت الأبعاد: قياسي ±0.05 مم، دقيق ±0.01 مم\n• تفاوت الموضع: قياسي ±0.1 مم، دقيق ±0.02 مم\n• تشطيب السطح: قياسي Ra 1.6 ميكرومتر، دقيق Ra 0.4 ميكرومتر\n• استواء الطحن 0.005 مم؛ Wire EDM ±0.005 مم\nالتفاوت العام وفق ISO 2768-m.',
+      a: '• تفاوت الأبعاد: قياسي ±0.05 مم، دقيق ±0.01 مم\n• تفاوت الموضع: قياسي ±0.1 مم، دقيق ±0.02 مم\n• تشطيب السطح: قياسي Ra 1.6 ميكرومتر، دقيق Ra 0.4 ميكرومتر\n• استواء الطحن 0.01 مم؛ Wire EDM ±0.01 مم\nالتفاوت العام وفق ISO 2768-m.',
     },
-    kwFr: ['tolérance', 'tolerance', 'tolérances', 'tolerances', 'précision', 'precision', 'exactitude', 'état de surface', 'etat de surface', 'planéité', 'planeite', 'rugosité', 'rugosite', '0.01', '0.005'],
+    kwFr: ['tolérance', 'tolerance', 'tolérances', 'tolerances', 'précision', 'precision', 'exactitude', 'état de surface', 'etat de surface', 'planéité', 'planeite', 'rugosité', 'rugosite', '0.005', '0.01'],
     fr: {
       q: 'Quelles tolérances et précision pouvez-vous garantir ?',
-      a: '• Tolérance dimensionnelle : ±0,05 mm standard, ±0,01 mm en précision\n• Tolérance de position : ±0,1 mm standard, ±0,02 mm en précision\n• État de surface : Ra 1,6 µm standard, Ra 0,4 µm en précision\n• Planéité de rectification 0,005 mm ; Wire EDM ±0,005 mm\nTolérances générales selon ISO 2768-m.',
+      a: '• Tolérance dimensionnelle : ±0,05 mm standard, ±0,01 mm en précision\n• Tolérance de position : ±0,1 mm standard, ±0,02 mm en précision\n• État de surface : Ra 1,6 µm standard, Ra 0,4 µm en précision\n• Planéité de rectification 0,01 mm ; Wire EDM ±0,01 mm\nTolérances générales selon ISO 2768-m.',
     },
   },
   {

@@ -130,7 +130,7 @@ So my definition of "building internal capability" looks like this:
 | Quoting lower | Quoting processes nobody else can quote |
 | Chasing single-part precision | Chasing batch consistency |
 
-**That last row matters most.** Holding ±0.005 mm on one part — plenty of shops can do that. Holding it across five thousand parts in a row is a different trade. The first comes from skill. The second comes from **a system**: process data, SPC, and material that can be traced back to the heat number on every batch.
+**That last row matters most.** Holding ±0.01 mm on one part — plenty of shops can do that. Holding it across five thousand parts in a row is a different trade. The first comes from skill. The second comes from **a system**: process data, SPC, and material that can be traced back to the heat number on every batch.
 
 **An agent can optimize a process. It cannot take responsibility for a batch's stability on your behalf.**
 

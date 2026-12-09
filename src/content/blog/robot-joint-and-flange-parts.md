@@ -94,7 +94,7 @@ Gear and shaft parts in steel, yes. Aluminum structural parts usually rely on th
 
 **How tight do tolerances really need to be?**
 
-Bearing fits and gear seats: genuinely tight, often ±0.005–0.01 mm on the critical feature. Brackets, covers and sensor mounts: usually ±0.05 mm is fine. The mistake is applying the first number to everything.
+Bearing fits and gear seats: genuinely tight, often ±0.01–0.01 mm on the critical feature. Brackets, covers and sensor mounts: usually ±0.05 mm is fine. The mistake is applying the first number to everything.
 
 **Can you hold concentricity between features on opposite sides of a part?**
 

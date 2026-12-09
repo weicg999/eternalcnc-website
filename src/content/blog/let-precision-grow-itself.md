@@ -55,7 +55,7 @@ That is where the datum from the last section earns its keep: hang coaxiality on
 
 ## 4. One setup: get coaxiality for free
 
-Once you know you need coaxiality, the beginner move is to tighten tolerances: 0.01, 0.005, 0.002, smaller and smaller, hoping tighter means more accurate.
+Once you know you need coaxiality, the beginner move is to tighten tolerances: 0.01, 0.01, 0.002, smaller and smaller, hoping tighter means more accurate.
 
 There is a cheaper and more reliable way that does not lean on tolerances at all: **one setup.**
 
