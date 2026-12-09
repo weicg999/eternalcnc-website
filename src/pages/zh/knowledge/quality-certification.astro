@@ -1,43 +1,101 @@
-﻿---
+---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
 const breadcrumbs = [
   { label: '知识库', href: '/zh/knowledge/' },
   { label: '质量认证' },
 ];
+
+const certificateSchema = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalCredential",
+  "name": "ISO 9001:2015 质量管理体系认证证书",
+  "credentialCategory": "certification",
+  "identifier": "49226Q00513R001",
+  "recognizedBy": {
+    "@type": "Organization",
+    "name": "艾尔弗国际认证（北京）有限公司"
+  },
+  "validFrom": "2026-12-08",
+  "validThrough": "2029-12-07",
+  "about": "五金零部件的加工及销售质量管理体系",
+  "url": "https://eternalcnc.com/zh/knowledge/quality-certification/"
+};
 ---
 
 <PageLayout
-  title="质量认证 – 鑫永恒"
-  description="鑫永恒质量认证体系：ISO 9001:2015认证状态、材料证书与合规流程，为您每一批零件提供可追溯的品质保障。"
+  title="质量认证 – ISO 9001:2015 已认证 | 鑫永恒"
+  description="鑫永恒已通过 ISO 9001:2015 质量管理体系认证（证书编号 49226Q00513R001，CNAS 认可），认证范围覆盖五金零部件的加工及销售，有效期至 2029 年 12 月 7 日。"
   breadcrumbs={breadcrumbs}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(certificateSchema)} />
+
   <section style="background-color: var(--bg-dark); background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h1 class="text-4xl md:text-5xl font-bold text-white mb-5">质量认证</h1>
-      <p class="text-lg max-w-3xl" style="color: var(--text-helper);">我们对质量标准的承诺与合规文件。</p>
+      <p class="text-lg max-w-3xl mb-6" style="color: var(--text-helper);">我们对质量标准的承诺与合规文件。</p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg" style="background-color: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <span class="text-sm font-semibold text-white">ISO 9001:2015 已认证 · 证书编号 49226Q00513R001 · 有效期至 2029 年 12 月 7 日</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16" style="background-color: var(--page-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">认证证书</p>
+          <h2 class="text-3xl font-bold mb-5" style="color: var(--brand-dark);">ISO 9001:2015 质量管理体系认证</h2>
+          <p class="mb-6 leading-relaxed" style="color: var(--text-body);">
+            我们的质量管理体系于 2026 年 12 月 8 日通过艾尔弗国际认证（北京）有限公司审核并获证。该机构为 CNAS 认可认证机构（认可注册号 CNAS C270-M），并为国际认可论坛（IAF）多边互认协议成员——证书在全部 IAF 成员经济体范围内获得承认。
+          </p>
+          <dl class="space-y-4 mb-8">
+            <div class="flex gap-4">
+              <dt class="text-sm w-28 flex-shrink-0" style="color: var(--text-muted);">证书编号</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">49226Q00513R001</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-28 flex-shrink-0" style="color: var(--text-muted);">认证标准</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">GB/T 19001-2016 / ISO 9001:2015</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-28 flex-shrink-0" style="color: var(--text-muted);">认证范围</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">五金零部件的加工及销售</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-28 flex-shrink-0" style="color: var(--text-muted);">认证机构</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">艾尔弗国际认证（北京）有限公司</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-28 flex-shrink-0" style="color: var(--text-muted);">有效期</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">2026 年 12 月 8 日 – 2029 年 12 月 7 日</dd>
+            </div>
+          </dl>
+          <div class="flex flex-wrap gap-3">
+            <a href="/downloads/ISO9001-49226Q00513R001.pdf" target="_blank" rel="noopener" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
+              下载证书（PDF）
+            </a>
+            <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
+              索取审核文件
+            </a>
+          </div>
+        </div>
+        <div>
+          <a href="/images/certificates/iso9001-2026-cn.webp" target="_blank" rel="noopener" class="block group">
+            <div class="rounded-xl overflow-hidden shadow-2xl transition-all duration-300 group-hover:-translate-y-1" style="background-color: #fff; border: 1px solid var(--border-color);">
+              <img src="/images/certificates/iso9001-2026-cn.webp" alt="鑫永恒（深圳）精密实业有限公司 ISO 9001:2015 质量管理体系认证证书，证书编号 49226Q00513R001，由艾尔弗国际认证（北京）有限公司颁发" width="1600" height="2144" loading="lazy" class="w-full h-auto block" />
+            </div>
+          </a>
+          <p class="text-xs text-center mt-3" style="color: var(--text-muted);">点击查看大图</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="py-16" style="background-color: var(--page-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl">
-        <!-- ISO 9001 -->
-        <div class="rounded-xl p-8 border border-gray-100 mb-8" style="background-color: var(--page-bg);">
-          <div class="flex items-start">
-            <div class="text-4xl mr-5">🏆</div>
-            <div>
-              <h2 class="text-2xl font-bold mb-3" style="color: var(--brand-dark);">ISO 9001:2015</h2>
-              <div class="inline-flex items-center px-3 py-1 bg-amber-100 text-amber-700 text-sm font-semibold rounded mb-4">
-                ⏳ 认证办理中
-              </div>
-              <p style="color: var(--text-body);">
-                我们的 ISO 9001:2015 质量管理体系认证目前正在办理中。我们正积极推进全面认证工作，生产和检验流程已按照 ISO 9001 原则运行，包括文件控制、过程验证、纠正措施和持续改进。
-              </p>
-            </div>
-          </div>
-        </div>
-
         <!-- 材料证书 -->
         <div class="rounded-xl p-8 border border-gray-100 mb-8" style="background-color: var(--page-bg);">
           <div class="flex items-start">
@@ -80,7 +138,7 @@ const breadcrumbs = [
   <section class="py-16" style="background-color: var(--bg-dark);">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-2xl font-bold text-white mb-4">需要认证文件？</h2>
-      <p class="mb-8" style="color: var(--text-helper);">联系我们，沟通您的具体合规需求。</p>
+      <p class="mb-8" style="color: var(--text-helper);">联系我们，获取完整证书、审核文件与检验报告样本。</p>
       <a href="/zh/contact/get-a-quote/" class="btn-primary">联系我们 →</a>
     </div>
   </section>

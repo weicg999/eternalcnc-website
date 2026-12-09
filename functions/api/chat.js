@@ -1203,7 +1203,7 @@ function buildRetryMessage(originalMessage, failureReason, userLang, retryCount,
   }
   if (failureReason === 'iso_certified_claim') {
     if (userLang === 'zh') {
-      parts.push('【事实校验：ISO 9001正在认证中，只能说"认证中"，绝对不能说已认证。】');
+      parts.push('【事实校验：ISO 9001:2015 已获认证（2026-12-08 发证），证书编号 49226Q00513R001，认证机构为艾尔弗国际认证（北京）有限公司（CNAS 认可 CNAS C270-M、IAF 多边互认），认证范围「五金零部件的加工及销售」，有效期至 2029-12-07。可以说已认证，不得再说"认证中"或"办理中"。】');
     } else {
       parts.push('【FACT CHECK: ISO 9001 certification is IN PROGRESS. Only say "in process" or "pending". NEVER say "certified".】');
     }

@@ -499,11 +499,11 @@ export const faqItems: FaqItem[] = [
     kwAr: ['جودة', 'فحص', 'قياس', 'cmm', 'تقرير', 'iso', 'شهادة', 'rohs', 'reach', 'تتبع', 'عيب'],
     en: {
       q: 'What is your quality control system?',
-      a: 'Full-process quality control:\n• First Article Inspection (FAI) on every batch\n• In-process sampling at multiple nodes\n• 100% final inspection of critical dimensions\n• In-house 2.5D vision measuring machine plus precision gauges for routine dimensions\n• Bridge-type CMM on request through an affiliated family-group inspection centre (not in-house standard equipment)\n• Material certificates, RoHS/REACH compliance, full traceability\nISO 9001:2015 certification in progress. PPAP/FAI documents available on request.',
+      a: 'Full-process quality control:\n• First Article Inspection (FAI) on every batch\n• In-process sampling at multiple nodes\n• 100% final inspection of critical dimensions\n• In-house 2.5D vision measuring machine plus precision gauges for routine dimensions\n• Bridge-type CMM on request through an affiliated family-group inspection centre (not in-house standard equipment)\n• Material certificates, RoHS/REACH compliance, full traceability\nISO 9001:2015 certified — Certificate No. 49226Q00513R001, issued by IAFI International Certification (Beijing) Co., Ltd. (CNAS C270-M, IAF MLA signatory), valid to 7 Dec 2029. PPAP/FAI documents available on request.',
     },
     zh: {
       q: '你们的质量控制体系是怎样的？',
-      a: '全过程品质管控：\n• 首件检验（FAI）：每批首件全尺寸检测\n• 过程检验：加工过程中多节点抽检\n• 终检：出厂前 100% 关键尺寸检验\n• 厂内 2.5D 影像测量仪 + 精密量具做常规尺寸检测\n• 桥式三坐标（CMM）按需由家族关联检测中心送检（非本公司标配设备）\n• 材质证明、RoHS/REACH 合规、完整可追溯\nISO 9001:2015 认证办理中，可按需提供 PPAP/FAI 文件。',
+      a: '全过程品质管控：\n• 首件检验（FAI）：每批首件全尺寸检测\n• 过程检验：加工过程中多节点抽检\n• 终检：出厂前 100% 关键尺寸检验\n• 厂内 2.5D 影像测量仪 + 精密量具做常规尺寸检测\n• 桥式三坐标（CMM）按需由家族关联检测中心送检（非本公司标配设备）\n• 材质证明、RoHS/REACH 合规、完整可追溯\n已通过 ISO 9001:2015 认证（证书编号 49226Q00513R001，艾尔弗国际认证颁发，CNAS 认可，有效期至 2029 年 12 月 7 日），可按需提供 PPAP/FAI 文件。',
     },
     ja: {
       q: '品質管理体制はどのようになっていますか？',
