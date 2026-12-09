@@ -47,7 +47,7 @@ export interface FaqItem {
 export const COMPANY = {
   email: 'sales@eternalcnc.com',
   phone: '+86 181 2398 3352',
-  name: 'Eternal CNC (Xinyongheng Precision Industrial Co., Ltd.)',
+  name: 'Eternal CNC (Xinyongheng Precision Industry Co., Ltd.)',
   nameZh: '鑫永恒（深圳）精密实业有限公司',
   location: 'Shenzhen, China',
   locationZh: '中国深圳（宝安区）',

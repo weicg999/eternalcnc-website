@@ -139,7 +139,7 @@ Get those two in the right order and the rest goes much more smoothly.
 
 ## About Eternal CNC
 
-**Xinyongheng (Shenzhen) Precision Industrial Co., Ltd.** machines and prototypes precision parts for robot joints, covering everything from a single prototype to low-volume production runs.
+**Xinyongheng (Shenzhen) Precision Industry Co., Ltd.** machines and prototypes precision parts for robot joints, covering everything from a single prototype to low-volume production runs.
 
 **Capability in brief:** Manufacturing since 2003, CNC precision machining since 2011, 30 CNC machines. Milling **±0.01 mm**, turning **±0.01 mm**. 5-axis machining centers, vertical machining centers up to 1,270 mm of travel, mill-turn and precision grinding. Aluminum, stainless steel, copper, titanium and engineering plastics. Mill-turn single-setup forming, thin-wall distortion control, precision grinding of carburising steels. EN 10204 3.1 material certificates available on request, with heat-number traceability end to end.
 

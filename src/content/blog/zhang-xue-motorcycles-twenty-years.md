@@ -211,7 +211,7 @@ Race results and standings: Xinhua, CCTV Sports, China News Service (6–7 Septe
 
 ## About Eternal CNC
 
-**Xinyongheng (Shenzhen) Precision Industrial Co., Ltd.** sits on the same supply chain. Manufacturing since 2003, CNC precision machining since 2011, 30 CNC machines, milling to **±0.01 mm** — our work is also about pushing parts from "we can make it" to "we can make it consistently".
+**Xinyongheng (Shenzhen) Precision Industry Co., Ltd.** sits on the same supply chain. Manufacturing since 2003, CNC precision machining since 2011, 30 CNC machines, milling to **±0.01 mm** — our work is also about pushing parts from "we can make it" to "we can make it consistently".
 
 In robotics, we machine and prototype precision parts for joint modules, reducer components, end effectors and sensor brackets, from single prototypes to low-volume production runs.
 
