@@ -20,10 +20,10 @@ const capabilities = [
     materials: 'Критические размеры проверяются на 100%',
   },
   {
-    title: 'Ход сертификации ISO 9001',
-    items: ['Руководство по качеству и процедурные документы завершены', 'Обучение внутренних аудиторов завершено', 'Пилотный прогон и внутренние аудиты в процессе', 'Целевое завершение сертификации: 2026'],
-    tolerance: 'Система сертификации финализируется',
-    materials: 'Сертификация ISO 9001 в процессе (2026)',
+    title: 'Сертифицировано по ISO 9001:2015',
+    items: ['Сертификат № 49226Q00513R001, выдан 8 декабря 2026 г.', 'Орган по сертификации — IAFI International Certification (Beijing) Co., Ltd.', 'Аккредитация CNAS (CNAS C270-M), участник IAF MLA — признание в странах-членах IAF', 'Область сертификации: обработка и продажа металлических комплектующих. Действителен до 7 декабря 2029 г.'],
+    tolerance: 'Система качества подтверждена третьей стороной',
+    materials: 'Сертификат и аудиторская документация — по запросу',
   },
   {
     title: 'Межоперационный контроль качества',
@@ -39,13 +39,31 @@ const standards = [
   { label: 'Непрерывное улучшение', desc: 'Улучшение качества — вечная цель; решения основаны на данных.' },
   { label: 'Вовлечение людей', desc: 'Качество — ответственность не только отдела ОТК, оно принадлежит каждому.' },
 ];
+
+const certificateSchema = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalCredential",
+  "name": "Сертификат системы менеджмента качества ISO 9001:2015",
+  "credentialCategory": "certification",
+  "identifier": "49226Q00513R001",
+  "recognizedBy": {
+    "@type": "Organization",
+    "name": "IAFI International Certification (Beijing) Co., Ltd."
+  },
+  "validFrom": "2026-12-08",
+  "validThrough": "2029-12-07",
+  "about": "Система менеджмента качества для обработки и продажи металлических комплектующих",
+  "url": "https://eternalcnc.com/ru/knowledge/quality/"
+};
 ---
 
 <BaseLayout
-  title="Система качества и сертификация | Контроль ЧПУ | Eternal CNC"
-  description="Система менеджмента качества Eternal CNC: сквозной контроль, прецизионное оборудование, подготовка ISO 9001 и межоперационный контроль деталей ЧПУ."
+  title="Система качества и сертификат ISO 9001:2015 | Eternal CNC"
+  description="Eternal CNC сертифицирована по ISO 9001:2015 (сертификат № 49226Q00513R001, аккредитация CNAS). Сквозной контроль качества, первичная приёмка, прослеживаемость каждой партии."
   breadcrumbs={breadcrumbs}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(certificateSchema)} />
+
   <!-- Hero -->
   <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,31 +71,80 @@ const standards = [
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
         Система качества и сертификация
       </h1>
-      <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Подготовка системы менеджмента качества ISO 9001 и рабочий процесс контроля качества
+      <p class="text-lg max-w-3xl leading-relaxed mb-6" style="color: var(--text-body);">
+        Система менеджмента качества, сертифицированная по ISO 9001:2015, сквозной контроль качества и контрольное оборудование, стоящее за каждой партией.
       </p>
-      <div class="flex flex-wrap gap-4 mt-8">
-        <a href="/ru/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
-          Связаться с нами
-        </a>
-        <a href="/ru/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
-          Запросить документацию
-        </a>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg" style="background-color: rgba(139,0,0,0.06); border: 1px solid rgba(139,0,0,0.15);">
+        <svg class="w-5 h-5" style="color: var(--brand-red);" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <span class="text-sm font-semibold" style="color: var(--brand-red);">Сертифицировано по ISO 9001:2015 · Сертификат № 49226Q00513R001 · Действителен до 07.12.2029</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificate -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Сертификат</p>
+          <h2 class="text-3xl font-bold mb-5" style="color: var(--brand-dark);">Система менеджмента качества ISO 9001:2015</h2>
+          <p class="mb-6 leading-relaxed" style="color: var(--text-body);">
+            Наша система менеджмента качества прошла аудит и была сертифицирована 8 декабря 2026 года органом IAFI International Certification (Beijing) Co., Ltd. — аккредитованным CNAS (CNAS C270-M) и являющимся участником Многостороннего соглашения о признании IAF. Сертификат признаётся во всех странах-членах IAF.
+          </p>
+          <dl class="space-y-4 mb-8">
+            <div class="flex gap-4">
+              <dt class="text-sm w-36 flex-shrink-0" style="color: var(--text-muted);">Номер сертификата</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">49226Q00513R001</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-36 flex-shrink-0" style="color: var(--text-muted);">Стандарт</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">GB/T 19001-2016 / ISO 9001:2015</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-36 flex-shrink-0" style="color: var(--text-muted);">Область</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">Обработка и продажа металлических комплектующих</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-36 flex-shrink-0" style="color: var(--text-muted);">Орган</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">IAFI International Certification (Beijing) Co., Ltd.</dd>
+            </div>
+            <div class="flex gap-4">
+              <dt class="text-sm w-36 flex-shrink-0" style="color: var(--text-muted);">Срок действия</dt>
+              <dd class="text-sm font-semibold" style="color: var(--brand-dark);">08.12.2026 — 07.12.2029</dd>
+            </div>
+          </dl>
+          <div class="flex flex-wrap gap-3">
+            <a href="/downloads/ISO9001-49226Q00513R001.pdf" target="_blank" rel="noopener" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
+              Скачать сертификат (PDF)
+            </a>
+            <a href="/ru/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium border border-[#8B0000] text-[#8B0000] rounded-md transition-all duration-300 hover:bg-[#8B0000] hover:text-white hover:shadow-md hover:-translate-y-0.5">
+              Запросить документы аудита
+            </a>
+          </div>
+        </div>
+        <div>
+          <a href="/images/certificates/iso9001-2026-en.webp" target="_blank" rel="noopener" class="block group">
+            <div class="rounded-xl overflow-hidden shadow-2xl transition-all duration-300 group-hover:-translate-y-1" style="background-color: #fff; border: 1px solid var(--border-color);">
+              <img src="/images/certificates/iso9001-2026-en.webp" alt="Сертификат ISO 9001:2015 № 49226Q00513R001, выданный Xinyongheng (Shenzhen) Precision Industrial Co., Ltd. органом IAFI International Certification (Beijing) Co., Ltd." width="1600" height="2144" loading="lazy" class="w-full h-auto block" />
+            </div>
+          </a>
+          <p class="text-xs text-center mt-3" style="color: var(--text-muted);">Нажмите, чтобы открыть в полном размере</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Capabilities -->
-  <section style="background-color: var(--page-bg); padding: 80px 0;">
+  <section style="background-color: var(--card-white); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Система качества</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Четыре модуля контроля качества</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        От построения системы до контроля процесса — комплексное обеспечение стабильного и надёжного качества продукции.
+        От сертифицированной системы до контроля процесса — комплексное обеспечение стабильного и надёжного качества продукции.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {capabilities.map((cap) => (
-          <div class="p-8 border rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
+          <div class="p-8 border rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
             <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
             <ul class="space-y-2 mb-6" style="color: var(--text-body);">
               {cap.items.map((item) => (
@@ -99,17 +166,17 @@ const standards = [
     </div>
   </section>
 
-  <!-- Quality -->
-  <section style="background-color: var(--card-white); padding: 80px 0;">
+  <!-- Quality Principles -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Принципы качества</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Принципы менеджмента качества</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Руководствуясь принципами менеджмента качества ISO 9001, мы непрерывно улучшаем качество продукции и услуг.
+        Принципы ISO 9001 в том виде, в котором мы применяем их на производстве.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {standards.map((std) => (
-          <div class="p-6 border rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--page-bg); border-color: var(--border-color);">
+          <div class="p-6 border rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
             <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{std.label}</h3>
             <p class="text-sm" style="color: var(--text-body);">{std.desc}</p>
           </div>
@@ -123,14 +190,14 @@ const standards = [
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-3xl font-bold text-white mb-5">Хотите узнать больше о контроле качества?</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        Свяжитесь с нами для полной документации по контролю качества и образцов отчётов проверки.
+        Свяжитесь с нами, чтобы получить сертификат, аудиторскую документацию и образцы отчётов проверки.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/ru/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
           Связаться с нами
         </a>
-        <a href="/ru/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white hover:text-[#8B0000] hover:shadow-md hover:-translate-y-0.5">
-          Запросить документацию
+        <a href="/downloads/ISO9001-49226Q00513R001.pdf" target="_blank" rel="noopener" class="inline-block px-8 py-3.5 text-sm font-semibold border border-white/30 text-white rounded-md transition-all duration-300 hover:bg-white hover:text-[#8B0000] hover:shadow-md hover:-translate-y-0.5">
+          Скачать сертификат
         </a>
       </div>
     </div>
