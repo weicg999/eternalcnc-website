@@ -1,6 +1,10 @@
 ﻿---
 import PageLayout from '../../layouts/PageLayout.astro';
 
+// 口径待升：以下 9 个案例页当前统一按「典型件 / Representative / Типовые」表述。
+// 若 OP 能提供脱敏单号 + 日期 + 数量，可逐页改回 Real 并附凭证，改一页记一页。
+// 5-axis / automotive / cnc / electronics / mass-production / medical / prototype / robotics / turning
+
 const breadcrumbs = [
   { label: 'Case Studies' },
 ];
@@ -63,7 +67,7 @@ const cases = [
 ];
 
 const highlights = [
-  { label: 'Real Project Reviews', desc: 'Every case comes from actual machining projects — covering drawing analysis, process selection, machining workflow, and final results.' },
+  { label: 'Representative Part Reviews', desc: 'Each case is a representative part family we quote regularly — covering drawing analysis, process selection, machining workflow, and the tolerances involved.' },
   { label: 'Full Process Transparency', desc: 'From raw material procurement to final inspection, every step is documented and traceable by clients.' },
   { label: 'Multi-Industry Coverage', desc: 'Cases spanning automotive, medical, electronics, robotics, and more — demonstrating cross-domain machining capability.' },
   { label: 'Continuous Improvement', desc: 'Post-project reviews after every order, continuously optimizing processes for better quality and efficiency.' },
@@ -71,8 +75,8 @@ const highlights = [
 ---
 
 <PageLayout
-  title="Case Studies | Real Machining Project Reviews | Eternal CNC"
-  description="CNC machining, turning, 5-axis, automotive, medical, electronics, robotics — real case studies from drawing to finished part."
+  title="Case Studies | Representative Machining Part Reviews | Eternal CNC"
+  description="CNC machining, turning, 5-axis, automotive, medical, electronics, robotics — representative case studies from drawing to finished part."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -80,10 +84,10 @@ const highlights = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Case Studies</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        Real Projects, Proven Capability
+        Representative Parts, Full Process
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Real machining project reviews — from drawing to finished part, the full workflow
+        Representative machining part reviews — from drawing to finished part, the full workflow
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -196,7 +200,7 @@ const highlights = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Why It Matters</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What Makes These Cases Worth Reviewing</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Every case is a complete record of a real project, helping you understand our machining capability before placing an order.
+        Each case is a representative part family we quote regularly, with the tolerances and processes involved — helping you understand our machining capability before placing an order.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {highlights.map((h) => (

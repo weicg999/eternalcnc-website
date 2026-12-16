@@ -1,6 +1,10 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
+// 口径待升：以下 9 个案例页当前统一按「典型件 / Representative / Типовые」表述。
+// 若 OP 能提供脱敏单号 + 日期 + 数量，可逐页改回 Real 并附凭证，改一页记一页。
+// 5-axis / automotive / cnc / electronics / mass-production / medical / prototype / robotics / turning
+
 const breadcrumbs = [
   { label: 'Кейсы' },
 ];
@@ -63,7 +67,7 @@ const cases = [
 ];
 
 const highlights = [
-  { label: 'Обзоры реальных проектов', desc: 'Каждый кейс взят из реального проекта обработки — от анализа чертежа и выбора процесса до маршрута обработки и финального результата.' },
+  { label: 'Обзоры типовых деталей', desc: 'Каждый кейс — типовая группа деталей, которую мы регулярно берём в работу: от анализа чертежа и выбора процесса до маршрута обработки и задействованных допусков.' },
   { label: 'Полная прозрачность процесса', desc: 'От закупки сырья до финального контроля — каждый этап задокументирован и доступен для отслеживания клиентом.' },
   { label: 'Охват нескольких отраслей', desc: 'Кейсы автомобилестроения, медицины, электроники, робототехники и других сфер — демонстрация межотраслевых возможностей обработки.' },
   { label: 'Постоянное улучшение', desc: 'Разбор каждого заказа после выполнения для непрерывной оптимизации процессов и повышения качества и эффективности.' },
@@ -80,10 +84,10 @@ const highlights = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">Примеры работ</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        Реальные проекты, подтверждённые возможности
+        Типовые детали, полный маршрут
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Обзоры реальных проектов обработки — от чертежа до готовой детали, полный маршрут изготовления
+        Обзоры типовых деталей обработки — от чертежа до готовой детали, полный маршрут изготовления
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/ru/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -196,7 +200,7 @@ const highlights = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Почему это важно</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Чем полезен разбор этих кейсов</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        Каждый кейс — полная запись реального проекта, помогающая оценить наши возможности до размещения заказа.
+        Каждый кейс — типовая группа деталей, которую мы регулярно берём в работу, с указанием допусков и процессов; это помогает оценить наши возможности до размещения заказа.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {highlights.map((h) => (

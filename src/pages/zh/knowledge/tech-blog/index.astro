@@ -14,7 +14,7 @@ const allPosts = (await getCollection('zhBlog', ({ data }) => !data.draft)).sort
 const CATEGORY_META: Record<string, { desc: string }> = {
   加工技巧: { desc: '刀具路径、装夹、深孔、高光面参数——来自一线的实战经验。' },
   选材指南: { desc: '什么零件该用什么料、怎么降本——帮您真正做出决策。' },
-  工艺案例: { desc: '真实项目、真实数据：我们怎么把工序、周期和成本降下来。' },
+  工艺案例: { desc: '典型案例、真实数据：我们怎么把工序、周期和成本降下来。' },
   行业洞察: { desc: '五轴普及、智能制造、新能源与机器人的新需求。' },
 };
 const categoryOrder = ['加工技巧', '选材指南', '工艺案例', '行业洞察'];
@@ -43,7 +43,7 @@ const CAT_STYLE: Record<string, string> = {
         CNC 加工技术博客
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        加工技巧、选材指南与工艺优化深度文章——由我们的工程师从真实项目中写出来。
+        加工技巧、选材指南与工艺优化深度文章——由我们的工程师从实际加工经验中写出来。
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">

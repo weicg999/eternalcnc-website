@@ -1,6 +1,10 @@
 ﻿---
 import PageLayout from '../../../layouts/PageLayout.astro';
 
+// 口径待升：以下 9 个案例页当前统一按「典型件 / Representative / Типовые」表述。
+// 若 OP 能提供脱敏单号 + 日期 + 数量，可逐页改回 Real 并附凭证，改一页记一页。
+// 5-axis / automotive / cnc / electronics / mass-production / medical / prototype / robotics / turning
+
 const breadcrumbs = [
   { label: '案例展示' },
 ];
@@ -63,7 +67,7 @@ const cases = [
 ];
 
 const highlights = [
-  { label: '真实项目复盘', desc: '每个案例均来自实际加工项目，涵盖图纸分析、工艺选择、加工过程及最终成果。' },
+  { label: '典型零件复盘', desc: '每个案例代表一类我们常接的零件，涵盖图纸分析、工艺选择、加工过程及涉及的公差。' },
   { label: '全流程透明', desc: '从原材料采购到最终检测，完整记录每个环节，客户可随时追溯。' },
   { label: '多行业覆盖', desc: '汽车、医疗、电子、机器人等多个行业案例，展示跨领域加工能力。' },
   { label: '持续改进', desc: '每个项目结束后进行复盘总结，持续优化工艺流程，提升品质与效率。' },
@@ -71,8 +75,8 @@ const highlights = [
 ---
 
 <PageLayout
-  title="案例展示 | 真实加工项目复盘 | Eternal CNC"
-  description="CNC加工、车削件、五轴加工、汽车零部件、医疗器械、电子零件、机器人零件等真实案例，从图纸到成品的全流程解析。"
+  title="案例展示 | 典型加工零件复盘 | Eternal CNC"
+  description="CNC加工、车削件、五轴加工、汽车零部件、医疗器械、电子零件、机器人零件等典型案例，从图纸到成品的全流程解析。"
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -80,10 +84,10 @@ const highlights = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-3" style="color: var(--brand-red);">案例展示</p>
       <h1 class="text-4xl md:text-5xl font-bold mb-5" style="color: var(--brand-dark);">
-        真实项目，实力见证
+        典型零件，完整流程
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        真实加工项目复盘，从图纸到成品的全流程解析
+        典型加工零件复盘，从图纸到成品的全流程解析
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -196,7 +200,7 @@ const highlights = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">案例特色</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">为什么值得参考</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        每个案例都是真实项目的完整记录，帮助您在下单前了解我们的加工水平。
+        每个案例代表一类我们常接的零件，含涉及的公差与工艺，帮助您在下单前了解我们的加工水平。
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {highlights.map((h) => (

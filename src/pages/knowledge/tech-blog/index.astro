@@ -15,7 +15,7 @@ const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 const CATEGORY_META: Record<string, { desc: string }> = {
   'Machining Tips': { desc: 'Tool paths, fixturing, deep-hole machining and high-gloss surface parameters — practical experience from the shop floor.' },
   'Material Selection': { desc: 'Which alloy or plastic for which job — comparisons that actually help you decide.' },
-  'Process Optimization': { desc: 'Real projects, real numbers: how we cut operations, cycle time and cost.' },
+  'Process Optimization': { desc: 'Typical cases, real numbers: how we cut operations, cycle time and cost.' },
   'Industry Insights': { desc: '5-axis adoption, smart manufacturing and what EV and robotics demand from precision machining.' },
 };
 const categoryOrder = ['Machining Tips', 'Material Selection', 'Process Optimization', 'Industry Insights'];
@@ -44,7 +44,7 @@ const CAT_STYLE: Record<string, string> = {
         CNC Machining Tech Blog
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        In-depth technical articles on machining tips, material selection, and process optimization — written by our engineers, from real projects.
+        In-depth technical articles on machining tips, material selection, and process optimization — written by our engineers, from actual machining experience.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">

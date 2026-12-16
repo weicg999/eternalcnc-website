@@ -15,7 +15,7 @@ const allPosts = (await getCollection('ruBlog', ({ data }) => !data.draft)).sort
 const CATEGORY_META: Record<string, { desc: string }> = {
   'Machining Tips': { desc: 'Траектории инструмента, оснастка, глубокое сверление и параметры высокоглянцевой поверхности — практика прямо с цехового пола.' },
   'Material Selection': { desc: 'Какой сплав или пластик для какой задачи — сравнения, которые реально помогают выбрать.' },
-  'Process Optimization': { desc: 'Реальные проекты, реальные цифры: как мы сокращаем операции, время цикла и затраты.' },
+  'Process Optimization': { desc: 'Типовые кейсы, реальные цифры: как мы сокращаем операции, время цикла и затраты.' },
   'Industry Insights': { desc: 'Внедрение 5-осевой обработки, умное производство и что электромобили и робототехника требуют от прецизионной обработки.' },
 };
 const categoryOrder = ['Machining Tips', 'Material Selection', 'Process Optimization', 'Industry Insights'];
@@ -59,7 +59,7 @@ const CAT_STYLE: Record<string, string> = {
         Технический блог по ЧПУ обработке
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Глубокие технические статьи о приёмах обработки, выборе материалов и оптимизации процессов — написаны нашими инженерами на основе реальных проектов.
+        Глубокие технические статьи о приёмах обработки, выборе материалов и оптимизации процессов — написаны нашими инженерами на основе реального опыта обработки.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/ru/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
