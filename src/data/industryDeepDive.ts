@@ -114,7 +114,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       partsHeading: 'Typical parts, materials and tolerances',
       parts: [
         { part: 'Surgical drill guides', material: 'Titanium Ti-6Al-4V', tolerance: '±0.01 mm', note: 'Guide bores held to drawing datum' },
-        { part: 'Endoscope alignment fixtures', material: 'Stainless 316L', tolerance: '±0.01 mm', note: 'Datum faces ground for repeat setups' },
+        { part: 'Endoscope alignment fixtures', material: 'Stainless 316L', tolerance: '±0.01 mm', note: 'Datum faces flat-machined for repeat setups' },
         { part: 'Blood analyzer enclosures', material: 'Aluminum 6061-T6', tolerance: '±0.01 mm', note: 'Interface hole patterns matched' },
         { part: 'Ultrasound probe bodies', material: 'Stainless 316L / 6061-T6', tolerance: '±0.01 mm', note: 'Contoured surfaces 5-axis finished' },
         { part: 'Assembly fixture plates', material: 'Aluminum 6061-T6 + PEEK', tolerance: '±0.01 mm', note: 'Dowel-hole grids positioned ±0.01 mm' },
@@ -154,7 +154,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       partsHeading: '典型零件、材料与公差',
       parts: [
         { part: '手术钻导', material: 'Ti-6Al-4V 钛合金', tolerance: '±0.01 mm', note: '导向孔按图纸基准保证' },
-        { part: '内窥镜定位夹具', material: '316L 不锈钢', tolerance: '±0.01 mm', note: '基准面磨削，重复装夹稳定' },
+        { part: '内窥镜定位夹具', material: '316L 不锈钢', tolerance: '±0.01 mm', note: '基准面加工平整，重复装夹稳定' },
         { part: '血液分析仪外壳', material: '6061-T6 铝', tolerance: '±0.01 mm', note: '接口孔位与总成匹配' },
         { part: '超声探头壳体', material: '316L / 6061-T6', tolerance: '±0.01 mm', note: '曲面五轴精加工' },
         { part: '装配夹具板', material: '6061-T6 铝 + PEEK', tolerance: '±0.01 mm', note: '销孔网格定位 ±0.01 mm' },
@@ -300,7 +300,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaHeading: 'Robotics quality specifics',
       qaItems: [
         { label: 'Repeatability across batches', desc: 'Parts tested across multiple batches for ±0.01 mm repeatability; quality data available for critical dimensions.' },
-        { label: 'Bearing surfaces', desc: 'Bearing seats finished to Ra 0.4–0.8; mating surfaces matched for fit and motion.' },
+        { label: 'Bearing surfaces', desc: 'Bearing seats finished to Ra 0.8; finer requires subcontracted grinding. Mating surfaces matched for fit and motion.' },
         { label: 'Stress relief before final cuts', desc: 'Stress-relief treatment before final machining keeps critical dimensions stable after heat treatment.' },
         { label: 'Heat-treatment records', desc: 'Gear and shaft heat treatment documented with hardness test results, traceable per batch.' },
       ],
@@ -340,7 +340,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaHeading: '机器人行业质检要点',
       qaItems: [
         { label: '跨批次重复性', desc: '多批次验证 ±0.01 mm 重复性；关键尺寸质量数据可查。' },
-        { label: '轴承配合面', desc: '轴承位精加工至 Ra 0.4–0.8；配合面按运动副要求配做。' },
+        { label: '轴承配合面', desc: '轴承位精加工至 Ra 0.8，更优需磨削（外协）；配合面按运动副要求配做。' },
         { label: '精加工前去应力', desc: '最终尺寸前做去应力处理，热处理后关键尺寸保持稳定。' },
         { label: '热处理记录', desc: '齿轮与轴类热处理附硬度检测结果，按批次可追溯。' },
       ],
@@ -442,12 +442,12 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       eyebrow: 'Typical Parts & Tolerances',
       heading: 'What We Machine for Energy Teams',
       quickAnswer:
-        'Valve bodies, pump casings and flanges in stainless 316/316L, duplex 2205 and carbon steel — seal surfaces to Ra 0.8, gasket faces ground flat, ±0.01–0.025 mm — from single repair pieces to low-volume batches.',
+        'Valve bodies, pump casings and flanges in stainless 316/316L, duplex 2205 and carbon steel — seal surfaces to Ra 0.8, gasket faces flat (ground finish subcontracted), ±0.01–0.025 mm — from single repair pieces to low-volume batches.',
       partsHeading: 'Typical parts, materials and tolerances',
       parts: [
         { part: 'Valve bodies (prototype / repair)', material: 'Stainless 316 / 316L', tolerance: '±0.01 mm', note: 'Seal surfaces finished to Ra 0.8' },
         { part: 'Pump casings', material: 'Stainless 304/316, Duplex 2205', tolerance: '±0.01 mm', note: 'Impeller chambers to close clearance' },
-        { part: 'Flanges (ASME B16.5 pattern)', material: 'Carbon steel / stainless', tolerance: '±0.025 mm', note: 'Gasket faces ground flat' },
+        { part: 'Flanges (ASME B16.5 pattern)', material: 'Carbon steel / stainless', tolerance: '±0.025 mm', note: 'Gasket faces flat (ground finish subcontracted)' },
         { part: 'Shaft sleeves & wear parts', material: '17-4PH / 4340', tolerance: '±0.01 mm', note: 'Surface hardness per spec' },
         { part: 'Turbine mounting brackets', material: 'Steel 4340 / 7075-T6', tolerance: '±0.05 mm', note: 'Large-format machining' },
         { part: 'Leak-test fixture plates', material: 'Stainless 316', tolerance: '±0.01 mm', note: 'Seal grooves machined to profile' },
@@ -466,7 +466,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaHeading: 'Energy quality specifics',
       qaItems: [
         { label: 'Seal-surface finish', desc: 'Seal and seating surfaces finished to Ra 0.8 where specified; profilometer readings for critical surfaces on request.' },
-        { label: 'Gasket-face flatness', desc: 'Flange gasket faces ground flat; face finish per drawing callout.' },
+        { label: 'Gasket-face flatness', desc: 'Flange gasket faces machined flat (ground finish subcontracted); face finish per drawing callout.' },
         { label: 'Material certificates', desc: 'Mill certificates for 316/316L, duplex and carbon-steel stock supplied with regular orders.' },
         { label: 'Repair & small lots', desc: 'Single repair pieces and small batches quoted with the same 2-hour turnaround; pressure or leak testing arranged per agreement.' },
       ],
@@ -482,12 +482,12 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       eyebrow: '典型零件与公差',
       heading: '我们为能源行业加工什么',
       quickAnswer:
-        '阀体、泵壳与法兰：316/316L 不锈钢、2205 双相钢、碳钢——密封面 Ra 0.8、垫圈面磨平，公差 ±0.01–0.025 mm，从单件维修件到小批量都接。',
+        '阀体、泵壳与法兰：316/316L 不锈钢、2205 双相钢、碳钢——密封面 Ra 0.8、垫圈面平整（磨削外协），公差 ±0.01–0.025 mm，从单件维修件到小批量都接。',
       partsHeading: '典型零件、材料与公差',
       parts: [
         { part: '阀体（打样 / 维修）', material: '316 / 316L 不锈钢', tolerance: '±0.01 mm', note: '密封面精加工至 Ra 0.8' },
         { part: '泵壳', material: '304/316、2205 双相钢', tolerance: '±0.01 mm', note: '叶轮腔小间隙控制' },
-        { part: '法兰（ASME B16.5 型式）', material: '碳钢 / 不锈钢', tolerance: '±0.025 mm', note: '垫圈面磨削平整' },
+        { part: '法兰（ASME B16.5 型式）', material: '碳钢 / 不锈钢', tolerance: '±0.025 mm', note: '垫圈面平整（磨削外协）' },
         { part: '轴套与耐磨件', material: '17-4PH / 4340', tolerance: '±0.01 mm', note: '表面硬度按规范' },
         { part: '涡轮机安装支架', material: '4340 钢 / 7075-T6', tolerance: '±0.05 mm', note: '大件加工能力' },
         { part: '试漏治具板', material: '316 不锈钢', tolerance: '±0.01 mm', note: '密封槽按轮廓加工' },
@@ -506,7 +506,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaHeading: '能源行业质检要点',
       qaItems: [
         { label: '密封面粗糙度', desc: '密封与阀座面按规范精加工至 Ra 0.8；关键面可按需提供粗糙仪读数。' },
-        { label: '垫圈面平面度', desc: '法兰垫圈面磨削平整，面粗糙度按图纸标注执行。' },
+        { label: '垫圈面平面度', desc: '法兰垫圈面加工平整（磨削外协），面粗糙度按图纸标注执行。' },
         { label: '材质证书', desc: '316/316L、双相钢与碳钢常规订单随附炉号材质证书。' },
         { label: '维修件与小批', desc: '单件维修与小批量同样 2 小时报价；压力/泄漏试验按协议安排。' },
       ],
