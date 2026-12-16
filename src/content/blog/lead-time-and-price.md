@@ -156,7 +156,7 @@ What are you paying for? You're paying for lead time being managed as a chain ra
 
 - **DFM review at the quote stage**, so machinability problems get caught before production — **not firefought afterwards**
 - Material bought by grade and by batch, traceable to the heat number — **so "waiting for stock" never becomes the black hole**
-- In-house 5-axis, mill-turn and precision grinding — **critical operations aren't outsourced**, so the cycle is ours to control
+- In-house 5-axis and mill-turn — **the critical cutting operations aren't outsourced**, so the cycle is ours to control. Grinding and wire EDM go to qualified subcontractors and are re-inspected on our floor.
 - Stable surface-finishing partners with backups — **the least controllable link locked down in advance**
 - First-article reports and dimensional data travelling with the parts — **so you know when they arrive whether the batch is usable**
 

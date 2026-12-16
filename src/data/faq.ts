@@ -67,40 +67,40 @@ export const faqItems: FaqItem[] = [
     kwAr: ['خدمات', 'تصنيع', 'تفريز', 'خراطة', 'طحن', 'تفريغ', '5 محاور', 'cnc', 'تقدمون'],
     en: {
       q: 'What CNC services do you provide?',
-      a: 'We provide full CNC precision machining:\n• CNC milling — 3/4/5-axis, up to 1200×600×500mm, ±0.01mm\n• CNC turning — up to Ø500mm\n• Precision grinding — flatness 0.01mm, Ra 0.2µm mirror finish\n• Wire EDM — ±0.01mm, up to 400mm cut height\nPlus free DFM analysis, surface treatment and full quality inspection. We focus on non-standard custom machining — from a single piece to volume production.',
+      a: 'We provide full CNC precision machining:\n• CNC milling — 3/4/5-axis, up to 1200×600×500mm, ±0.01mm\n• CNC turning — up to Ø500mm\n• Precision grinding (subcontracted, re-inspected in-house) — flatness 0.01mm, Ra 0.2µm mirror finish\n• Wire EDM (subcontracted, re-inspected in-house) — ±0.01mm, up to 400mm cut height\nPlus free DFM analysis, surface treatment and full quality inspection. We focus on non-standard custom machining — from a single piece to volume production.',
     },
     zh: {
       q: '你们提供哪些 CNC 加工服务？',
-      a: '我们提供完整的 CNC 精密加工：\n• CNC 铣削 — 3/4/5 轴联动，最大 1200×600×500mm，精度 ±0.01mm\n• CNC 车削 — 最大直径 Ø500mm\n• 精密磨削 — 平面度 0.01mm，Ra 0.2µm 镜面\n• 线切割（Wire EDM）— 精度 ±0.01mm，最大切高 400mm\n另提供免费 DFM 分析、表面处理与全尺寸质量检测。我们专注非标定制，1 件起做，打样到量产都接。',
+      a: '我们提供完整的 CNC 精密加工：\n• CNC 铣削 — 3/4/5 轴联动，最大 1200×600×500mm，精度 ±0.01mm\n• CNC 车削 — 最大直径 Ø500mm\n• 精密磨削（外协，厂内复检）— 平面度 0.01mm，Ra 0.2µm 镜面\n• 线切割（Wire EDM，外协，厂内复检）— 精度 ±0.01mm，最大切高 400mm\n另提供免费 DFM 分析、表面处理与全尺寸质量检测。我们专注非标定制，1 件起做，打样到量产都接。',
     },
     ja: {
       q: 'どのようなCNC加工サービスを提供していますか？',
-      a: 'フルラインのCNC精密加工を提供しています：\n• CNCフライス加工 — 3/4/5軸、最大1200×600×500mm、±0.01mm\n• CNC旋盤加工 — 最大Ø500mm\n• 精密研削 — 平面度0.01mm、Ra 0.2µm鏡面仕上げ\n• ワイヤ放電加工（ワイヤEDM）— ±0.01mm、最大切高400mm\nさらに無料のDFM解析、表面処理、全寸法品質検査もご提供します。非標準のカスタム加工を専門とし、1個から量産まで対応します。',
+      a: 'フルラインのCNC精密加工を提供しています：\n• CNCフライス加工 — 3/4/5軸、最大1200×600×500mm、±0.01mm\n• CNC旋盤加工 — 最大Ø500mm\n• 精密研削（外注、社内再検査）— 平面度0.01mm、Ra 0.2µm鏡面仕上げ\n• ワイヤ放電加工（ワイヤEDM、外注、社内再検査）— ±0.01mm、最大切高400mm\nさらに無料のDFM解析、表面処理、全寸法品質検査もご提供します。非標準のカスタム加工を専門とし、1個から量産まで対応します。',
     },
     ru: {
       q: 'Какие услуги ЧПУ-обработки вы предоставляете?',
-      a: 'Мы предоставляем полный спектр прецизионной ЧПУ-обработки:\n• Фрезерная обработка — 3/4/5-осевая, до 1200×600×500 мм, ±0,01 мм\n• Токарная обработка — до Ø500 мм\n• Прецизионное шлифование — плоскостность 0,01 мм, зеркальная поверхность Ra 0,2 мкм\n• Проволочная электроэрозионная обработка (Wire EDM) — ±0,01 мм, высота реза до 400 мм\nТакже бесплатный DFM-анализ, обработка поверхности и полный контроль размеров. Мы специализируемся на нестандартной обработке по индивидуальным заказам — от одной детали до серии.',
+      a: 'Мы предоставляем полный спектр прецизионной ЧПУ-обработки:\n• Фрезерная обработка — 3/4/5-осевая, до 1200×600×500 мм, ±0,01 мм\n• Токарная обработка — до Ø500 мм\n• Прецизионное шлифование (субподряд, перепроверка у нас) — плоскостность 0,01 мм, зеркальная поверхность Ra 0,2 мкм\n• Проволочная электроэрозионная обработка (Wire EDM, субподряд, перепроверка у нас) — ±0,01 мм, высота реза до 400 мм\nТакже бесплатный DFM-анализ, обработка поверхности и полный контроль размеров. Мы специализируемся на нестандартной обработке по индивидуальным заказам — от одной детали до серии.',
     },
     ko: {
       q: '어떤 CNC 가공 서비스를 제공하나요?',
-      a: '완전한 CNC 정밀 가공을 제공합니다:\n• CNC 밀링 — 3/4/5축, 최대 1200×600×500mm, ±0.01mm\n• CNC 선반 — 최대 Ø500mm\n• 정밀 연삭 — 평탄도 0.01mm, Ra 0.2µm 경면\n• 와이어컷 방전가공(Wire EDM) — ±0.01mm, 최대 절단 높이 400mm\n또한 무료 DFM 분석, 표면 처리, 전체 치수 품질 검사를 제공합니다. 비표준 맞춤 가공 전문으로, 1개부터 양산까지 대응합니다.',
+      a: '완전한 CNC 정밀 가공을 제공합니다:\n• CNC 밀링 — 3/4/5축, 최대 1200×600×500mm, ±0.01mm\n• CNC 선반 — 최대 Ø500mm\n• 정밀 연삭(외주, 당사 재검사) — 평탄도 0.01mm, Ra 0.2µm 경면\n• 와이어컷 방전가공(Wire EDM, 외주, 당사 재검사) — ±0.01mm, 최대 절단 높이 400mm\n또한 무료 DFM 분석, 표면 처리, 전체 치수 품질 검사를 제공합니다. 비표준 맞춤 가공 전문으로, 1개부터 양산까지 대응합니다.',
     },
     es: {
       q: '¿Qué servicios de mecanizado CNC ofrecen?',
-      a: 'Ofrecemos mecanizado CNC de precisión completo:\n• Fresado CNC — 3/4/5 ejes, hasta 1200×600×500 mm, ±0,01 mm\n• Torneado CNC — hasta Ø500 mm\n• Rectificado de precisión — planitud 0,01 mm, acabado espejo Ra 0,2 µm\n• Electroerosión por hilo (Wire EDM) — ±0,01 mm, altura de corte hasta 400 mm\nAdemás, análisis DFM gratuito, tratamiento de superficies e inspección de calidad completa. Nos especializamos en mecanizado personalizado no estándar: desde una pieza hasta producción en serie.',
+      a: 'Ofrecemos mecanizado CNC de precisión completo:\n• Fresado CNC — 3/4/5 ejes, hasta 1200×600×500 mm, ±0,01 mm\n• Torneado CNC — hasta Ø500 mm\n• Rectificado de precisión (subcontratado, reinspeccionado en planta) — planitud 0,01 mm, acabado espejo Ra 0,2 µm\n• Electroerosión por hilo (Wire EDM, subcontratado, reinspeccionado en planta) — ±0,01 mm, altura de corte hasta 400 mm\nAdemás, análisis DFM gratuito, tratamiento de superficies e inspección de calidad completa. Nos especializamos en mecanizado personalizado no estándar: desde una pieza hasta producción en serie.',
     },
     de: {
       q: 'Welche CNC-Dienstleistungen bieten Sie an?',
-      a: 'Wir bieten vollständige CNC-Präzisionsbearbeitung:\n• CNC-Fräsen — 3/4/5-Achsen, bis 1200×600×500 mm, ±0,01 mm\n• CNC-Drehen — bis Ø500 mm\n• Präzisionsschleifen — Ebenheit 0,01 mm, Spiegeloberfläche Ra 0,2 µm\n• Drahterodieren (Wire EDM) — ±0,01 mm, Schnitthöhe bis 400 mm\nZusätzlich kostenlose DFM-Analyse, Oberflächenbehandlung und vollständige Qualitätsprüfung. Wir sind auf nicht standardisierte Auftragsfertigung spezialisiert — vom Einzelstück bis zur Serie.',
+      a: 'Wir bieten vollständige CNC-Präzisionsbearbeitung:\n• CNC-Fräsen — 3/4/5-Achsen, bis 1200×600×500 mm, ±0,01 mm\n• CNC-Drehen — bis Ø500 mm\n• Präzisionsschleifen (Fremdfertigung, Nachprüfung bei uns) — Ebenheit 0,01 mm, Spiegeloberfläche Ra 0,2 µm\n• Drahterodieren (Wire EDM, Fremdfertigung, Nachprüfung bei uns) — ±0,01 mm, Schnitthöhe bis 400 mm\nZusätzlich kostenlose DFM-Analyse, Oberflächenbehandlung und vollständige Qualitätsprüfung. Wir sind auf nicht standardisierte Auftragsfertigung spezialisiert — vom Einzelstück bis zur Serie.',
     },
     ar: {
       q: 'ما هي خدمات التصنيع باستخدام الحاسب الآلي (CNC) التي تقدمونها؟',
-      a: 'نقدم تصنيعاً دقيقاً كاملاً باستخدام الحاسب الآلي:\n• تفريز CNC — 3/4/5 محاور، حتى 1200×600×500 مم، ±0.01 مم\n• خراطة CNC — حتى Ø500 مم\n• طحن دقيق — استواء 0.01 مم، سطح مرآة Ra 0.2 ميكرومتر\n• التفريغ الكهربائي بالسلك (Wire EDM) — ±0.01 مم، ارتفاع قطع حتى 400 مم\nبالإضافة إلى تحليل DFM مجاني، ومعالجة الأسطح، وفحص الجودة الكامل. نتخصص في التصنيع المخصص غير القياسي — من قطعة واحدة إلى الإنتاج الكمي.',
+      a: 'نقدم تصنيعاً دقيقاً كاملاً باستخدام الحاسب الآلي:\n• تفريز CNC — 3/4/5 محاور، حتى 1200×600×500 مم، ±0.01 مم\n• خراطة CNC — حتى Ø500 مم\n• طحن دقيق (تصنيع خارجي، إعادة فحص لدينا) — استواء 0.01 مم، سطح مرآة Ra 0.2 ميكرومتر\n• التفريغ الكهربائي بالسلك (Wire EDM، تصنيع خارجي، إعادة فحص لدينا) — ±0.01 مم، ارتفاع قطع حتى 400 مم\nبالإضافة إلى تحليل DFM مجاني، ومعالجة الأسطح، وفحص الجودة الكامل. نتخصص في التصنيع المخصص غير القياسي — من قطعة واحدة إلى الإنتاج الكمي.',
     },
     kwFr: ['service', 'services', 'usinage', 'fraisage', 'tournage', 'rectification', 'edm', 'électroérosion', 'electroerosion', '5 axes', 'cnc'],
     fr: {
       q: 'Quels services d\u2019usinage CNC proposez-vous ?',
-      a: 'Nous proposons un usinage CNC de précision complet :\n• Fraisage CNC — 3/4/5 axes, jusqu\u2019à 1200×600×500 mm, ±0,01 mm\n• Tournage CNC — jusqu\u2019à Ø500 mm\n• Rectification de précision — planéité 0,01 mm, fini miroir Ra 0,2 µm\n• Électroérosion par fil (Wire EDM) — ±0,01 mm, hauteur de coupe jusqu\u2019à 400 mm\nPlus une analyse DFM gratuite, des traitements de surface et un contrôle qualité complet. Nous sommes spécialisés dans l’usinage sur mesure non standard — de la pièce unique à la série.',
+      a: 'Nous proposons un usinage CNC de précision complet :\n• Fraisage CNC — 3/4/5 axes, jusqu\u2019à 1200×600×500 mm, ±0,01 mm\n• Tournage CNC — jusqu\u2019à Ø500 mm\n• Rectification de précision (sous-traitée, recontrôlée chez nous) — planéité 0,01 mm, fini miroir Ra 0,2 µm\n• Électroérosion par fil (Wire EDM, sous-traitée, recontrôlée chez nous) — ±0,01 mm, hauteur de coupe jusqu\u2019à 400 mm\nPlus une analyse DFM gratuite, des traitements de surface et un contrôle qualité complet. Nous sommes spécialisés dans l’usinage sur mesure non standard — de la pièce unique à la série.',
     },
   },
   {
