@@ -34,7 +34,10 @@ const {
   categoryLabels = {},
 } = Astro.props;
 
-const all = collection === 'zhBlog' ? await getCollection('zhBlog') : await getCollection('blog');
+// 2026-12-16 修复：原写法只区分 zhBlog，ruBlog 会掉进 blog（英文）分支，
+// 于是俄语行业页渲染的是英文文章，却拼上 /ru/ 前缀 —— 三语 slug 一一对应时看不出问题，
+// 一旦某篇只有英文，俄语页就产生指向不存在页面的死链。改为直接按传入 collection 取。
+const all = await getCollection(collection);
 const live = all
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
