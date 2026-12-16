@@ -163,40 +163,40 @@ export const faqItems: FaqItem[] = [
     kwAr: ['تفاوت', 'دقة', 'تشطيب', 'استواء', '0.005', '0.01', 'دقيق'],
     en: {
       q: "What tolerances and accuracy can you hold?",
-      a: '• Dimensional tolerance: ±0.05mm standard, ±0.01mm precision\n• Positional tolerance: ±0.1mm standard, ±0.02mm precision\n• Surface finish: Ra 1.6µm standard, Ra 0.4µm precision\n• Grinding flatness: 0.01mm; Wire EDM: ±0.01mm\nGeneral tolerance per ISO 2768-m.',
+      a: '• Dimensional tolerance: ±0.05mm standard, ±0.01mm precision\n• Positional tolerance: ±0.1mm standard, ±0.02mm precision\n• Surface finish: Ra 0.8–3.2µm; Ra 0.8µm must be specified at RFQ (it changes the price)\n• Grinding, wire EDM and Ra 0.4µm or finer: not offered\nGeneral tolerance per ISO 2768-m.',
     },
     zh: {
       q: '你们的加工精度和公差能达到多少？',
-      a: '• 尺寸公差：标准 ±0.05mm，精密 ±0.01mm\n• 位置公差：标准 ±0.1mm，精密 ±0.02mm\n• 表面光洁度：标准 Ra 1.6µm，精密 Ra 0.4µm\n• 磨削平面度 0.01mm，线切割精度 ±0.01mm\n通用标准按 ISO 2768-m 执行。',
+      a: '• 尺寸公差：标准 ±0.05mm，精密 ±0.01mm\n• 位置公差：标准 ±0.1mm，精密 ±0.02mm\n• 表面粗糙度：Ra 0.8–3.2µm，Ra0.8 需在询价时指定（影响报价）\n• 磨削、线切割、Ra0.4µm 及更优：不在我司能力范围\n通用公差按 ISO 2768-m 执行。',
     },
     ja: {
       q: 'どの程度の公差・精度を保証できますか？',
-      a: '• 寸法公差：標準±0.05mm、精密±0.01mm\n• 位置公差：標準±0.1mm、精密±0.02mm\n• 表面粗さ：標準Ra 1.6µm、精密Ra 0.4µm\n• 研削平面度0.01mm、ワイヤEDM±0.01mm\n一般公差はISO 2768-m準拠です。',
+      a: '• 寸法公差：標準±0.05mm、精密±0.01mm\n• 位置公差：標準±0.1mm、精密±0.02mm\n• 表面粗さ：Ra 0.8–3.2µm。Ra0.8µm は御見積時にご指定ください（価格に影響します）\n• 研削・ワイヤEDM・Ra0.4µm 以下：当社の対応範囲外です\n一般公差はISO 2768-m準拠です。',
     },
     ru: {
       q: 'Какие допуски и точность вы обеспечиваете?',
-      a: '• Допуск на размер: стандарт ±0,05 мм, прецизионно ±0,01 мм\n• Допуск на положение: стандарт ±0,1 мм, прецизионно ±0,02 мм\n• Шероховатость поверхности: стандарт Ra 1,6 мкм, прецизионно Ra 0,4 мкм\n• Плоскостность при шлифовании 0,01 мм; Wire EDM ±0,01 мм\nОбщие допуски по ISO 2768-m.',
+      a: '• Допуск на размер: стандарт ±0,05 мм, прецизионно ±0,01 мм\n• Допуск на положение: стандарт ±0,1 мм, прецизионно ±0,02 мм\n• Шероховатость: Ra 0,8–3,2 мкм; Ra 0,8 мкм указывается при запросе (влияет на цену)\n• Шлифование, электроэрозионная резка и Ra 0,4 мкм и точнее: не выполняем\nОбщие допуски по ISO 2768-m.',
     },
     ko: {
       q: '어느 정도의 공차와 정밀도를 보장하나요?',
-      a: '• 치수 공차: 표준 ±0.05mm, 정밀 ±0.01mm\n• 위치 공차: 표준 ±0.1mm, 정밀 ±0.02mm\n• 표면조도: 표준 Ra 1.6µm, 정밀 Ra 0.4µm\n• 연삭 평탄도 0.01mm, 와이어 EDM ±0.01mm\n일반 공차는 ISO 2768-m 기준입니다.',
+      a: '• 치수 공차: 표준 ±0.05mm, 정밀 ±0.01mm\n• 위치 공차: 표준 ±0.1mm, 정밀 ±0.02mm\n• 표면조도: Ra 0.8–3.2µm, Ra0.8µm는 견적 시 지정 필요(가격에 영향)\n• 연삭, 와이어 EDM, Ra0.4µm 이하: 당사 대응 범위 아님\n일반 공차는 ISO 2768-m 기준입니다.',
     },
     es: {
       q: '¿Qué tolerancias y precisión pueden mantener?',
-      a: '• Tolerancia dimensional: estándar ±0,05 mm, precisión ±0,01 mm\n• Tolerancia de posición: estándar ±0,1 mm, precisión ±0,02 mm\n• Acabado superficial: estándar Ra 1,6 µm, precisión Ra 0,4 µm\n• Planitud de rectificado 0,01 mm; Wire EDM ±0,01 mm\nTolerancia general según ISO 2768-m.',
+      a: '• Tolerancia dimensional: estándar ±0,05 mm, precisión ±0,01 mm\n• Tolerancia de posición: estándar ±0,1 mm, precisión ±0,02 mm\n• Acabado superficial: Ra 0,8–3,2 µm; Ra 0,8 µm debe indicarse en la solicitud (afecta al precio)\n• Rectificado, electroerosión por hilo y Ra 0,4 µm o mejor: no disponibles\nTolerancia general según ISO 2768-m.',
     },
     de: {
       q: 'Welche Toleranzen und Genauigkeit können Sie einhalten?',
-      a: '• Maßtoleranz: Standard ±0,05 mm, Präzision ±0,01 mm\n• Lagetoleranz: Standard ±0,1 mm, Präzision ±0,02 mm\n• Oberflächengüte: Standard Ra 1,6 µm, Präzision Ra 0,4 µm\n• Schleif-Ebenheit 0,01 mm; Drahterodieren ±0,01 mm\nAllgemeintoleranzen nach ISO 2768-m.',
+      a: '• Maßtoleranz: Standard ±0,05 mm, Präzision ±0,01 mm\n• Lagetoleranz: Standard ±0,1 mm, Präzision ±0,02 mm\n• Oberflächengüte: Ra 0,8–3,2 µm; Ra 0,8 µm bei Anfrage angeben (beeinflusst den Preis)\n• Schleifen, Drahterodieren und Ra 0,4 µm oder feiner: nicht im Leistungsumfang\nAllgemeintoleranzen nach ISO 2768-m.',
     },
     ar: {
       q: 'ما هي التفاوتات والدقة التي يمكنكم تحقيقها؟',
-      a: '• تفاوت الأبعاد: قياسي ±0.05 مم، دقيق ±0.01 مم\n• تفاوت الموضع: قياسي ±0.1 مم، دقيق ±0.02 مم\n• تشطيب السطح: قياسي Ra 1.6 ميكرومتر، دقيق Ra 0.4 ميكرومتر\n• استواء الطحن 0.01 مم؛ Wire EDM ±0.01 مم\nالتفاوت العام وفق ISO 2768-m.',
+      a: '• تفاوت الأبعاد: قياسي ±0.05 مم، دقيق ±0.01 مم\n• تفاوت الموضع: قياسي ±0.1 مم، دقيق ±0.02 مم\n• خشونة السطح: Ra 0.8–3.2 ميكرومتر، ويجب تحديد Ra 0.8 ميكرومتر عند طلب العرض (يؤثر على السعر)\n• التجليخ والقطع بالسلك و Ra 0.4 ميكرومتر أو أفضل: خارج نطاق خدماتنا\nالتفاوت العام وفق ISO 2768-m.',
     },
     kwFr: ['tolérance', 'tolerance', 'tolérances', 'tolerances', 'précision', 'precision', 'exactitude', 'état de surface', 'etat de surface', 'planéité', 'planeite', 'rugosité', 'rugosite', '0.005', '0.01'],
     fr: {
       q: 'Quelles tolérances et précision pouvez-vous garantir ?',
-      a: '• Tolérance dimensionnelle : ±0,05 mm standard, ±0,01 mm en précision\n• Tolérance de position : ±0,1 mm standard, ±0,02 mm en précision\n• État de surface : Ra 1,6 µm standard, Ra 0,4 µm en précision\n• Planéité de rectification 0,01 mm ; Wire EDM ±0,01 mm\nTolérances générales selon ISO 2768-m.',
+      a: '• Tolérance dimensionnelle : ±0,05 mm standard, ±0,01 mm en précision\n• Tolérance de position : ±0,1 mm standard, ±0,02 mm en précision\n• État de surface : Ra 0,8–3,2 µm ; Ra 0,8 µm à préciser lors de la demande (impacte le prix)\n• Rectification, découpe fil et Ra 0,4 µm ou mieux : non proposés\nTolérances générales selon ISO 2768-m.',
     },
   },
   {
