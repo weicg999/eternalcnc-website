@@ -81,7 +81,7 @@ const leadTimes = [
   { stage: 'Prototype — rush', time: '3–5 days', note: 'Simplified fixture, priority machine allocation' },
   { stage: 'Standard sample', time: '7 days', note: 'Full routing with first-article inspection' },
   { stage: 'Small batch (10–50 pcs)', time: '10–15 days', note: 'Dedicated quality plan, sampling inspection' },
-  { stage: 'Mass production (50+ pcs)', time: '15–30 days', note: 'Stable output, PPAP documentation available' },
+  { stage: 'Mass production (50+ pcs)', time: 'Firm date in quotation', note: 'Depends on quantity, material and surface finish; stable output, PPAP documentation available' },
 ];
 
 const materialGroups = [
@@ -125,7 +125,7 @@ const faq = [
   },
   {
     q: 'What tolerance can you hold?',
-    a: 'General tolerances follow ISO 2768-m. On critical features — bearing seats, mating faces, ground surfaces — we hold ±0.01 mm, with true position to ⌀0.02 mm. Surface finish down to Ra 0.4 µm is reached by subcontracted grinding, re-inspected in-house before shipment.',
+    a: 'General tolerances follow ISO 2768-m. On critical features — bearing seats, mating faces, ground surfaces — we hold ±0.01 mm, with true position to ⌀0.02 mm. Surface finish as machined is Ra 0.8–3.2 µm. Finer than Ra 0.8 µm needs grinding, which is not our in-house process — we decline that range rather than quote a number we cannot hold.',
   },
   {
     q: 'Can you machine from a 3D model only, without a 2D drawing?',
@@ -471,7 +471,7 @@ const steps = [
         </div>
         <div>
           <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Tolerance and finish</h3>
-          <p>A ±0.1 mm part and a ±0.01 mm part are not the same job. The tight one needs slower passes, more setups and more inspection — typically 40–60% more machine time. Add Ra 0.4 µm and it needs grinding after machining — a subcontracted second process on a second machine.</p>
+          <p>A ±0.1 mm part and a ±0.01 mm part are not the same job. The tight one needs slower passes, more setups and more inspection — typically 40–60% more machine time. Add a finish finer than Ra 0.8 µm and it leaves our process — that range needs grinding, which we do not offer.</p>
         </div>
         <div>
           <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Volume</h3>

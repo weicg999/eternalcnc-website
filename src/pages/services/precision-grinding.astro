@@ -10,40 +10,40 @@ const capabilities = [
   {
     title: 'Surface Grinding',
     items: ['Flat die plates', 'Mold inserts', 'Gauge blocks', 'Parallel plates'],
-    tolerance: '±0.01mm',
+    tolerance: 'Confirmed at quotation',
     materials: 'Tool Steel D2/H13, Stainless 440C, Ceramic substrates',
   },
   {
     title: 'Cylindrical Grinding',
     items: ['Precision shafts', 'Punches & die pins', 'Hydraulic rods', 'Spindle journals'],
-    tolerance: '±0.01mm',
+    tolerance: 'Confirmed at quotation',
     materials: 'Steel 4140/4340, Stainless 304/316, Tungsten Carbide',
   },
   {
     title: 'Internal Grinding',
     items: ['Bore finishing', 'Hydraulic cylinder bores', 'Bearing seats', 'Nozzle orifices'],
-    tolerance: '±0.01mm',
+    tolerance: 'Confirmed at quotation',
     materials: 'Steel H13/S136, Stainless 303, Aluminum 7075',
   },
   {
     title: 'Centerless Grinding',
     items: ['High-volume pins', 'Needle rollers', 'Piston pins', 'Guide rods'],
-    tolerance: '±0.01mm',
+    tolerance: 'Confirmed at quotation',
     materials: 'Bearing Steel 52100, Steel 1045, Stainless 303',
   },
 ];
 
 const standards = [
-  { label: 'Surface Roughness', desc: 'Ra 0.1-0.4μm achievable. Measured by profilometer on every critical surface.' },
-  { label: 'Roundness & Flatness', desc: 'Roundness ≤0.001mm, flatness ≤0.002mm. Verified by roundness tester and optical flat.' },
+  { label: 'Surface Roughness', desc: 'Surface finish confirmed at quotation. Measured by profilometer on every critical surface.' },
+  { label: 'Roundness & Flatness', desc: 'Roundness and flatness confirmed at quotation. Verified by roundness tester and optical flat.' },
   { label: 'Material Integrity', desc: 'No thermal damage guaranteed. Nital etch inspection available for hardened steels.' },
   { label: 'Dimensional Report', desc: "Full inspection reports (FAI) and CMM data (from our group's shared metrology center on request) available for each batch. Strictly follows ISO 2768-m tolerances and AQL 2.5 sampling to ensure critical dimensions are precise and traceable." },
 ];
 ---
 
 <PageLayout
-  title="Precision Grinding Services | Sub-Micron Finishing | Eternal CNC"
-  description="Surface, cylindrical, internal, and centerless grinding — by qualified subcontractors, re-inspected in-house. Sub-micron precision for tooling, shafts, and high-wear components."
+  title="Precision Grinding Services | Eternal CNC"
+  description="Surface, cylindrical, internal, and centerless grinding — by qualified subcontractors, re-inspected in-house. Tolerance confirmed at quotation."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -54,7 +54,7 @@ const standards = [
         Precision Grinding
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Surface, cylindrical, internal, and centerless grinding — sub-micron precision machining.
+        Surface, cylindrical, internal, and centerless grinding — arranged through our qualified subcontractor network, with incoming inspection on our own floor.
       </p>
       <p class="mt-6 text-sm leading-relaxed max-w-3xl" style="color: var(--text-muted);">
         Precision grinding is carried out by qualified subcontractors, not on our standard in-house equipment. Every part is re-inspected on our floor before it ships, so the accountability stays with us even when the process does not.
@@ -76,7 +76,7 @@ const standards = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capabilities</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">By Grinding Process</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We offer four grinding processes for sub-micron precision finishing.
+        We offer four grinding processes, arranged through qualified subcontractors.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {capabilities.map((cap) => (

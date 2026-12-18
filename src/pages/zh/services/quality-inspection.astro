@@ -6,30 +6,22 @@ const breadcrumbs = [
   { label: '质量检测' },
 ];
 
-const capabilities = [
+// 三层检测路径 —— 与 EN 版 boundaries 结构对齐
+// 裁定：03_技术/质检页能力卡处置_20261217.md（CG 2026-12-17）
+// 原「能力卡」逐项罗列检测项目，与同页 limits「没有 CT 和 X 光」「没有自有金相实验室」自相矛盾；
+// 且列得越满越容易被第 8 项问倒。改为说清「在哪做」——任何检测项都能进这个答案，不用改页面。
+const boundaries = [
   {
-    title: '尺寸检测',
-    items: ['三坐标测量（按需）', '影像测量', '高度规测量', '螺纹检测'],
-    tolerance: '±0.001mm',
-    materials: '各类金属及塑料件',
+    title: '在我们自己的车间',
+    desc: '2.5D 影像仪和精密量具。绝大多数尺寸、孔径、轮廓、平面度在这里完成，随单必检。',
   },
   {
-    title: '表面检测',
-    items: ['粗糙度检测', '硬度测试', '镀层测厚', '膜厚检测'],
-    tolerance: 'Ra 0.025μm 分辨率',
-    materials: '各类表面',
+    title: '在集团共享计量中心',
+    desc: '桥式三坐标（CMM）。关键尺寸和形位公差按需送检，会增加运输和排期时间——报价时把这段时间算进去。',
   },
   {
-    title: '材料检测',
-    items: ['成分分析', '金相检测', '拉伸试验', '冲击试验'],
-    tolerance: '按标准',
-    materials: '金属及合金',
-  },
-  {
-    title: '无损检测',
-    items: ['超声波检测', 'X射线检测', '磁粉检测', '渗透检测'],
-    tolerance: '按标准',
-    materials: '各类金属材料',
+    title: '在第三方认可实验室',
+    desc: '材质成分、金相、盐雾。按单单独报价，成本明说，不埋在总价里。',
   },
 ];
 
@@ -39,11 +31,43 @@ const standards = [
   { label: 'AQL抽样', desc: '按照 ISO 2859-1（AQL 2.5）标准进行检验。关键尺寸可进行 100% 检验。' },
   { label: '可追溯性', desc: '支持全批次/单件追溯。每个零件或批次均可追溯到其批次、机器、操作员和检验数据。' },
 ];
+
+// 6 条能力边界 —— 与 EN 版 limits 一一对应
+// 文案定稿：03_技术/质检页边界声明三语_20261217.md（CG 2026-12-17）
+// 翻译原则写死在该文件第 4 节：不软化、不加解释、证书号一字不改。
+// 这几条的作用是挡住不该接的单，措辞软一点就挡不住了。
+const limits = [
+  {
+    title: '我们没有自有三坐标',
+    desc: '三维检测在集团共享计量中心完成。这意味着 CMM 报告会给你的订单增加运输和排期时间。如果你的项目要求当天出 CMM 结果，我们不是合适的供应商——这一点我们宁可现在就说。',
+  },
+  {
+    title: '不承诺亚微米级',
+    desc: '关键特征我们保证 ±0.01mm，一般公差按 ISO 2768-m。我们不报 ±0.001mm，也不接需要这个精度的图纸。在铣床上承诺这个精度的厂，要么测量方式跟我们不一样，要么赌你不去验。',
+  },
+  {
+    title: '没有 CT 扫描和 X 光',
+    desc: '内部空洞、裂纹、封闭腔体，我们这里检不了。如果你的零件在这意义上是安全件，它需要我们没有的无损检测手段——而告诉你他能做的供应商，卖给你的是一份报告，不是一次测量。',
+  },
+  {
+    title: '没有自有金相实验室',
+    desc: '我们不做自己的金相和成分分析。材料验证通过认可的第三方实验室完成，按单单独报价——这样成本是明说的，不是埋在总价里的。',
+  },
+  {
+    title: '只有 ISO 9001:2015',
+    desc: '我们持有 ISO 9001:2015 认证——证书号 49226Q00513R001，有效期至 2029-12-07。我们目前不是 AS9100、IATF 16949、ISO 13485 或 NADCAP 认证企业，也不会为了拿下航空、汽车或医疗项目而暗示我们具备这些认证。',
+  },
+  {
+    title: '只检图纸上标了的',
+    desc: '我们按你的图纸和报价时约定的检验计划检验。图纸上没标公差的特征，我们不检——不是我们跳过了，是没有依据可检。如果有尺寸漏标而这处重要，请在报价前标出来。',
+  },
+];
+
 ---
 
 <PageLayout
-  title="质量检测服务 | 三坐标测量·无损检测 | Eternal CNC"
-  description="专业质量检测服务，三坐标测量可按需提供（集团共享计量中心，非本厂标配），本厂配备影像测量仪等设备，提供尺寸检测、材料检测、无损检测等全项检测。"
+  title="质量检测服务 | 尺寸检测·材料验证 | Eternal CNC"
+  description="质量检测：本厂 2.5D 影像测量与精密量具随单必检，桥式三坐标在集团共享计量中心，材质、金相与盐雾走认可的第三方实验室。六条能力边界明说。"
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -54,7 +78,7 @@ const standards = [
         质量检测
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        三坐标测量可按需提供（集团共享计量中心）、无损检测、材料分析，全流程质量保障。
+        本厂 2.5D 影像测量与精密量具随单必检 · 桥式三坐标在集团共享计量中心 · 材质、金相与盐雾走认可的第三方实验室。
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -67,33 +91,19 @@ const standards = [
     </div>
   </section>
 
-  <!-- Capabilities -->
+  <!-- Boundaries -->
   <section style="background-color: var(--page-bg); padding: 80px 0;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">服务分类</p>
-      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">质量检测服务</h2>
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">检测路径</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">检测在哪里完成</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        我们提供全方位的技术支持与加工服务，确保每个环节都达到最高标准。
+        不是所有检测都在同一个地方做。说清在哪做，比罗列能做哪几种更有用——你问任何一项，答案都在下面三层里。
       </p>
-      <div class="grid md:grid-cols-2 gap-6">
-        {capabilities.map((cap) => (
+      <div class="grid md:grid-cols-3 gap-6">
+        {boundaries.map((b) => (
           <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{cap.title}</h3>
-            <ul class="space-y-2 mb-6" style="color: var(--text-body);">
-              {cap.items.map((item) => (
-                <li class="text-sm flex items-start">
-                  <span class="mr-2" style="color: var(--brand-red);">—</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div class="pt-4 border-t" style="border-color: var(--border-color);">
-              <p class="text-xs mb-1" style="color: var(--text-muted);">精密公差</p>
-              <p class="text-sm font-semibold" style="color: var(--brand-dark);">{cap.tolerance}</p>
-              <p class="text-[11px] mt-1.5 leading-snug" style="color: var(--text-muted);">需精加工与检测工序保障，具体以图纸评审为准</p>
-              <p class="text-xs mt-2 mb-1" style="color: var(--text-muted);">常用材料</p>
-              <p class="text-sm" style="color: var(--text-body);">{cap.materials}</p>
-            </div>
+            <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{b.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{b.desc}</p>
           </div>
         ))}
       </div>
@@ -106,7 +116,7 @@ const standards = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">质量管控</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">质量检测服务标准</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        每项服务均按严格标准执行，确保客户获得最佳体验。
+        校准、报告、抽样、追溯——四条都写清了依据，也写清了哪些由外协完成。
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {standards.map((std) => (
@@ -122,12 +132,31 @@ const standards = [
     </div>
   </section>
 
+  <!-- Limits -->
+  <section style="background-color: var(--page-bg); padding: 80px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">能力边界</p>
+      <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">我们不检什么</h2>
+      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        六条边界，明说。每一条都让某个客户白花过时间，通常是因为供应商没说。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6">
+        {limits.map((l) => (
+          <div class="p-6 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
+            <h3 class="font-semibold mb-2" style="color: var(--brand-dark);">{l.title}</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-body);">{l.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section style="background-color: var(--brand-dark); padding: 80px 0;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold text-white mb-5">需要独立检测服务？</h2>
+      <h2 class="text-3xl font-bold text-white mb-5">检测要求，报价前说清楚</h2>
       <p class="text-lg mb-8" style="color: rgba(255,255,255,0.7);">
-        无论是否为本司加工件，均可提供专业检测服务及完整报告。
+        图纸上标了的公差，我们按约定检验计划检；需要 CMM 或第三方实验室的，运输和排期时间一起算进交期。
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-8 py-3.5 text-sm font-semibold bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">

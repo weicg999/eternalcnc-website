@@ -143,6 +143,6 @@ Get those two in the right order and the rest goes much more smoothly.
 
 **Capability in brief:** Manufacturing since 2003, CNC precision machining since 2011, 30 CNC machines. Milling **±0.01 mm**, turning **±0.01 mm**. 5-axis machining centers, vertical machining centers up to 1,270 mm of travel, mill-turn. Precision grinding and wire EDM are subcontracted and re-inspected in-house. Aluminum, stainless steel, copper, titanium and engineering plastics. Mill-turn single-setup forming, thin-wall distortion control, precision grinding of carburising steels. EN 10204 3.1 material certificates available on request, with heat-number traceability end to end.
 
-If you have a part that's giving you trouble, send it over. Our engineers run a DFM review first and **come back with a quote within 2 hours**. Prototypes in 3–7 days, production in 15–30 days, no minimum order quantity.
+If you have a part that's giving you trouble, send it over. Our engineers run a DFM review first and **come back with a quote within 2 hours**. Prototypes in 3–7 days, standard orders in 7–10 business days; for larger volumes we give a firm date in the quotation, no minimum order quantity.
 
 [Send a drawing, get a quote in 2 hours](/contact/get-a-quote/)

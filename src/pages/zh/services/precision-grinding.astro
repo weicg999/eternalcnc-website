@@ -10,40 +10,40 @@ const capabilities = [
   {
     title: '平面磨削',
     items: ['精密平面', '模具镶件', '量块', '垫板'],
-    tolerance: '±0.01mm',
+    tolerance: '报价时确认',
     materials: '模具钢、工具钢、硬质合金',
   },
   {
     title: '外圆磨削',
     items: ['精密轴类', '芯轴', '导柱', '辊筒'],
-    tolerance: '±0.01mm',
+    tolerance: '报价时确认',
     materials: '轴承钢 GCr15、模具钢、不锈钢',
   },
   {
     title: '内圆磨削',
     items: ['精密孔', '衬套内孔', '液压缸体', '模具型腔'],
-    tolerance: '±0.01mm',
+    tolerance: '报价时确认',
     materials: '淬火钢、硬质合金、陶瓷',
   },
   {
     title: '无心磨削',
     items: ['精密销轴', '小直径轴', '批量圆柱件', '针阀芯'],
-    tolerance: '±0.01mm',
+    tolerance: '报价时确认',
     materials: '各类钢材、黄铜、铝合金',
   },
 ];
 
 const standards = [
-  { label: '平面度控制', desc: '平面度 ≤0.002mm/100mm，满足精密装配及密封面需求。' },
-  { label: '圆柱度控制', desc: '圆度 ≤0.001mm，圆柱度 ≤0.002mm，达到光学级精度。' },
-  { label: '表面粗糙度', desc: '磨削（外协）可达 Ra 0.1-0.4μm，由轮廓仪逐件检测。' },
+  { label: '平面度控制', desc: '平面度在报价时确认，满足精密装配及密封面需求。' },
+  { label: '圆柱度控制', desc: '圆度与圆柱度在报价时确认，满足光学级装配需求。' },
+  { label: '表面粗糙度', desc: '表面粗糙度在报价时确认，由轮廓仪逐件检测。' },
   { label: '尺寸报告', desc: '可提供每批次全尺寸检验报告（FAI）及 CMM 数据（由集团共享计量中心按需出具）。严格执行 ISO 2768-m 公差标准及 AQL 2.5 抽检规范，确保关键尺寸精准可追溯。' },
 ];
 ---
 
 <PageLayout
   title="精密磨削加工 | 平面磨·外圆磨·内圆磨 | Eternal CNC"
-  description="精密磨削服务（外协，厂内复检），支持平面、外圆、内圆与无心磨削加工，以亚微米级精度满足严苛的表面质量与公差要求。"
+  description="精密磨削服务（外协，厂内复检），支持平面、外圆、内圆与无心磨削加工，公差在报价时确认。"
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -54,7 +54,7 @@ const standards = [
         精密磨削
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        平面磨、外圆磨、内圆磨、无心磨，亚微米级精度加工。
+        平面磨、外圆磨、内圆磨、无心磨，外协加工，进厂后由我们逐件复检。
       </p>
       <p class="mt-6 text-sm leading-relaxed max-w-3xl" style="color: var(--text-muted);">
         精密磨削由甄选外协厂商完成，非本厂标准自有设备。所有零件交付前均经厂内 2.5D 影像测量仪与精密量具复核，责任始终由我们承担。

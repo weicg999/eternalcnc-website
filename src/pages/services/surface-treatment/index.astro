@@ -189,11 +189,11 @@ const faqSchema = JSON.stringify({
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Processes</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">What we specify, and what each one costs you in tolerance</h2>
-      <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
-        Thickness ranges are typical for the process, not a fixed menu. The last column is where the surprises live.
+      <p id="thk-note" class="mb-10 max-w-3xl" style="color: var(--text-muted);">
+        Thickness ranges are typical for the process, not a fixed menu, and not the tolerance we hold on your drawing — thickness and its tolerance are agreed per purchase order. The last column is where the surprises live.
       </p>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm border" style="border-color: var(--border-color);">
+        <table aria-describedby="thk-note" class="w-full text-sm border" style="border-color: var(--border-color);">
           <thead>
             <tr style="background-color: var(--page-bg); color: var(--text-muted); border-bottom: 1px solid var(--border-color);">
               <th class="text-left px-4 py-3 font-semibold">Finish</th>

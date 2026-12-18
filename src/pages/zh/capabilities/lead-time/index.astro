@@ -6,7 +6,7 @@ import { serviceSchema } from '../../../../data/serviceSchema';
 // provider 用 @id 引用 BaseLayout 输出的 Organization，两者连成同一实体。
 const svc = serviceSchema({
   name: 'CNC 加工交期说明',
-  description: 'Eternal CNC 加工交期：打样 3-7 天，量产 15-30 天，支持加急服务。全程透明排产，准时交付率 98.5%。',
+  description: 'Eternal CNC 加工交期：常规件打样最快 3 个工作日起，完整样品 7 个工作日起。批量订单交期取决于数量、材料与表面处理——我们在报价单上给一个确定日期，并守住这个日期。',
   serviceType: '快速打样与小批量生产',
   url: new URL('/zh/capabilities/lead-time/', Astro.site).href,
   lang: 'zh',
@@ -27,20 +27,20 @@ const capabilities = [
   },
   {
     title: '小批量交期',
-    items: ['50-200 件 10-15 个工作日', '200-500 件 15-20 个工作日', '含首件确认 + 批量加工'],
+    items: ['50-500 件：按数量、材料与表面处理核算，报价单给确定日期', '含首件确认 + 批量加工'],
     tolerance: '全程过程质量管控',
     materials: '可按需分批交货',
   },
   {
     title: '量产交期',
-    items: ['500-2000 件 20-30 个工作日', '2000 件以上月度滚动交货', '安全库存备货服务'],
+    items: ['500-2000 件：按数量、材料与表面处理核算，报价单给确定日期', '2000 件以上月度滚动交货', '安全库存备货服务'],
     tolerance: '产能自动排程系统',
     materials: '签订长期供货协议可优先排产',
   },
   {
     title: '加急服务',
-    items: ['2 小时快速报价', '加急打样最快 48 小时交付', '紧急订单专线响应'],
-    tolerance: '加急费视复杂度另计',
+    items: ['2 小时快速报价', '加急：在标准交期基础上压缩，需先确认排产档期', '加急费：48 小时档 +50%，72 小时档 +30%，以确认能接为准'],
+    tolerance: '按加急档位计价',
     materials: '需提前沟通确认产能',
   },
 ];
@@ -49,13 +49,13 @@ const standards = [
   { label: '订单评审', desc: '收到图纸后 2 小时内完成工艺评审及报价。' },
   { label: '排产透明', desc: '订单确认后提供详细排产计划，客户可随时查看进度。' },
   { label: '异常预警', desc: '如遇设备故障或材料延迟，第一时间通知客户并调整交期。' },
-  { label: '准时交付', desc: '近三年订单准时交付率 98.5%。' },
+  { label: '按期交付', desc: '以报价单上确认的日期为交付依据，如有变更提前告知并重新确认。' },
 ];
 ---
 
 <PageLayout
-  title="CNC加工交期说明 | 打样3-7天·量产15-30天 | Eternal CNC"
-  description="Eternal CNC 加工交期：打样 3-7 天，量产 15-30 天，支持加急服务。全程透明排产，准时交付率 98.5%。"
+  title="CNC加工交期说明 | 打样最快3个工作日起·完整样品7个工作日起 | Eternal CNC"
+  description="Eternal CNC 加工交期：常规件打样最快 3 个工作日起，完整样品 7 个工作日起。批量订单交期取决于数量、材料与表面处理——我们在报价单上给一个确定日期，并守住这个日期。"
   schema={svc}
   breadcrumbs={breadcrumbs}
 >
@@ -67,7 +67,7 @@ const standards = [
         交期说明
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        打样 3-7 天 / 量产 15-30 天 / 急单可协商
+        常规件打样最快 3 个工作日起 / 完整样品 7 个工作日起 / 批量交期以报价单确认日期为准
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -86,7 +86,7 @@ const standards = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">加工能力</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">各类订单交期参考</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        从打样到量产，不同批量对应标准交期，加急订单可协商。
+        从打样到量产，不同批量对应标准交期，加急订单可协商。以下为典型区间——具体零件以报价单上确认的日期为准，我们按那个日期交付。
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {capabilities.map((cap) => (

@@ -297,24 +297,6 @@ const pageLang = Astro.url.pathname.startsWith('/zh') ? 'zh' : (Astro.url.pathna
       noMatch: '这个问题我暂时没有现成答案，请直接邮件联系工程师 ' + COMPANY.email + '，工作日通常 2 小时内回复。',
       noMatchTitle: '联系工程师',
     },
-    ja: {
-      title: 'Eternal CNC',
-      status: 'オンライン · 通常2時間以内に返信',
-      placeholder: 'ご質問を入力してください…',
-      welcome: 'こんにちは！Eternal CNCのアシスタントです。加工サービス、材料、公差、納期、見積もりについてご案内します。何かお手伝いできることはありますか？',
-      chips: ['見積もりを依頼', '対応材料は？', '公差精度は？', '納期は？'],
-      noMatch: 'こちらの質問には即答できる回答がありません。エンジニア ' + COMPANY.email + ' までメールでお問い合わせください。平日は通常2時間以内に返信します。',
-      noMatchTitle: 'エンジニアに相談',
-    },
-    ko: {
-      title: 'Eternal CNC',
-      status: '온라인 · 보통 2시간 내 답변',
-      placeholder: '질문을 입력하세요…',
-      welcome: '안녕하세요! Eternal CNC 어시스턴트입니다. 가공 서비스, 재료, 공차, 납기, 견적에 대해 안내해 드립니다. 무엇을 도와드릴까요?',
-      chips: ['견적 요청', '가공 재료는?', '공차 정밀도?', '납기는?'],
-      noMatch: '이 질문에 대한 답변을 바로 찾지 못했습니다. 엔지니어 ' + COMPANY.email + ' 로 이메일 주시면 보통 2시간 내에 답변드립니다.',
-      noMatchTitle: '엔지니어에게 문의',
-    },
     ru: {
       title: 'Eternal CNC',
       status: 'Онлайн · обычно отвечаем в течение 2 часов',
@@ -323,42 +305,6 @@ const pageLang = Astro.url.pathname.startsWith('/zh') ? 'zh' : (Astro.url.pathna
       chips: ['Запросить расчёт', 'Какие материалы?', 'Допуски?', 'Сроки?'],
       noMatch: 'Готового ответа не нашёл. Напишите нашим инженерам: ' + COMPANY.email + ' — обычно отвечаем в течение 2 рабочих часов.',
       noMatchTitle: 'Связаться с инженером',
-    },
-    es: {
-      title: 'Eternal CNC',
-      status: 'En línea · solemos responder en 2 horas',
-      placeholder: 'Escriba su pregunta…',
-      welcome: '¡Hola! Soy el asistente de Eternal CNC. Puedo responder preguntas sobre nuestros servicios, materiales, tolerancias, plazos y presupuestos. ¿En qué puedo ayudarle?',
-      chips: ['Solicitar presupuesto', '¿Qué materiales?', '¿Tolerancias?', '¿Plazos?'],
-      noMatch: 'No tengo una respuesta inmediata. Escriba a nuestros ingenieros: ' + COMPANY.email + ' — solemos responder en 2 horas laborables.',
-      noMatchTitle: 'Hablar con un ingeniero',
-    },
-    de: {
-      title: 'Eternal CNC',
-      status: 'Online · antworten meist innerhalb von 2 Stunden',
-      placeholder: 'Geben Sie Ihre Frage ein…',
-      welcome: 'Hallo! Ich bin der Assistent von Eternal CNC. Ich beantworte Fragen zu unseren Leistungen, Materialien, Toleranzen, Lieferzeiten und Angeboten. Wie kann ich helfen?',
-      chips: ['Angebot anfordern', 'Materialien?', 'Toleranzen?', 'Lieferzeit?'],
-      noMatch: 'Dazu habe ich keine fertige Antwort. Schreiben Sie unseren Ingenieuren: ' + COMPANY.email + ' — Antwort meist innerhalb von 2 Stunden.',
-      noMatchTitle: 'Ingenieur kontaktieren',
-    },
-    fr: {
-      title: 'Eternal CNC',
-      status: 'En ligne · réponse généralement sous 2 heures',
-      placeholder: 'Saisissez votre question…',
-      welcome: 'Bonjour ! Je suis l\u2019assistant d\u2019Eternal CNC. Je réponds à vos questions sur nos services, matériaux, tolérances, délais et devis. Comment puis-je vous aider ?',
-      chips: ['Demander un devis', 'Quels matériaux ?', 'Tolérances ?', 'Délais ?'],
-      noMatch: 'Je n\u2019ai pas de réponse toute prête. Écrivez à nos ingénieurs : ' + COMPANY.email + ' — réponse généralement sous 2 heures ouvrées.',
-      noMatchTitle: 'Contacter un ingénieur',
-    },
-    ar: {
-      title: 'Eternal CNC',
-      status: 'متصل · نرد عادة خلال ساعتين',
-      placeholder: 'اكتب سؤالك…',
-      welcome: 'مرحباً! أنا مساعد Eternal CNC. يمكنني الإجابة عن أسئلتك حول خدماتنا وموادنا وتفاوتاتنا ومدد التسليم وعروض الأسعار. كيف يمكنني مساعدتك؟',
-      chips: ['طلب عرض سعر', 'ما المواد؟', 'التفاوتات؟', 'مدة التسليم؟'],
-      noMatch: 'لم أجد إجابة جاهزة لذلك. يرجى مراسلة مهندسينا: ' + COMPANY.email + ' — نرد عادة خلال ساعتي عمل.',
-      noMatchTitle: 'التحدث مع مهندس',
     },
   };
 
@@ -710,15 +656,9 @@ const pageLang = Astro.url.pathname.startsWith('/zh') ? 'zh' : (Astro.url.pathna
     { code: '', label: 'Auto · 自动检测' },
     { code: 'zh', label: '中文' },
     { code: 'en', label: 'English' },
-    { code: 'ja', label: '日本語' },
-    { code: 'ko', label: '한국어' },
     { code: 'ru', label: 'Русский' },
-    { code: 'es', label: 'Español' },
-    { code: 'de', label: 'Deutsch' },
-    { code: 'fr', label: 'Français' },
-    { code: 'ar', label: 'العربية' },
   ];
-  const LANG_SHORT = { zh: '中', en: 'EN', ja: '日', ko: '한', ru: 'РУ', es: 'ES', de: 'DE', fr: 'FR', ar: 'ع' };
+  const LANG_SHORT = { zh: '中', en: 'EN', ru: 'РУ' };
   const langMenu = document.getElementById('faq-chat-lang-menu');
 
   function applyLang() {
@@ -932,23 +872,17 @@ const pageLang = Astro.url.pathname.startsWith('/zh') ? 'zh' : (Astro.url.pathna
       };
       add(it.kw, t);
       add(it.kwZh, raw);
-      add(it.kwJa, raw);
       add(it.kwRu, raw);
-      add(it.kwKo, raw);
-      add(it.kwEs, raw);
-      add(it.kwDe, raw);
-      add(it.kwAr, raw);
-      add(it.kwFr, raw);
       if (score > bestScore) { bestScore = score; best = it; }
     }
     return bestScore > 0 ? best : null;
   }
 
   // 检测用户消息语言：客户用什么语言问，就用什么语言答（不跟随页面语言）。
-  // 本地 FAQ 有 zh/en/ja/ru/ko/es/de/fr/ar 九版答案；其余语种命中 FAQ 走模型翻译，模型路径把多语种码传给后端。
+  // 本地 FAQ 只有 zh/en/ru 三版答案（2026-12-17 删六语）；其余语种命中 FAQ 走模型翻译，模型路径把多语种码传给后端。
   function detectUserLang(text) {
     const t = text || '';
-    // 日语优先：含假名即判 ja（日语常混用汉字，若先判汉字会把"材料を加工"误判成中文）
+    // 日语优先：含假名即判 ja（日语常混用汉字，若先判汉字会把含假名的句子误判成中文）
     if (/[\u3040-\u309f\u30a0-\u30ff]/.test(t)) return 'ja';
     if (/[\u4e00-\u9fff\u3400-\u4dbf]/.test(t)) return 'zh';
     if (/[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/.test(t)) return 'ko';
@@ -970,7 +904,8 @@ const pageLang = Astro.url.pathname.startsWith('/zh') ? 'zh' : (Astro.url.pathna
   }
   const LANG_BCP47 = { zh: 'zh-CN', ja: 'ja', ko: 'ko', hi: 'hi', th: 'th', ar: 'ar', he: 'he', el: 'el', ru: 'ru', es: 'es', de: 'de', fr: 'fr', en: 'en' };
   // 有本地 FAQ 答案的语言：语种码 -> faq 字段名（命中且该语言有答案即本地秒答，其余走模型翻译）
-  const LOCAL_LANGS = { zh: 'zh', en: 'en', ja: 'ja', ru: 'ru', ko: 'ko', es: 'es', de: 'de', fr: 'fr', ar: 'ar' };
+  // 2026-12-17 删日/韩/西/德/阿/法六语：本地只留 zh/en/ru，其余语种命中 FAQ 自动走模型翻译
+  const LOCAL_LANGS = { zh: 'zh', en: 'en', ru: 'ru' };
 
   function pushBotPlaceholder() {
     const row = document.createElement('div');
