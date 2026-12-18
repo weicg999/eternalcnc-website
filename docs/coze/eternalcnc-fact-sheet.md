@@ -127,7 +127,7 @@
 
 **English:**
 - In-house daily inspection: 2.5D vision measuring machine + precision gauges (calipers, micrometers, thread gauges).
-- CMM inspection: available on-demand via our group's shared metrology center, at additional cost (not an in-house standard machine).
+- CMM inspection: available on-demand via an accredited third-party laboratory, at additional cost (not an in-house standard machine).
 - First-article inspection + sampling per AQL 2.5.
 - Material certificates per EN 10204 3.1 available on request (not shipped with every order).
 - Dimensional reports available on request.

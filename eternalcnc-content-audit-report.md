@@ -13,15 +13,15 @@
 
 | 原句 (Original) | 问题类型 | 风险说明 | 修改后英文 (Optimized) | 是否需人工确认 | 位置 |
 |---|---|---|---|---|---|
-| "...operated by an affiliated family-group company..." (通篇多句) | 归属误导 | 铁律指定统一表述为 "group's shared metrology center"，"affiliated family-group company" 属违规措辞 | "operated as our group's shared metrology center..." | 否 | equipment/hexagon-inspector-classic.astro (行5,13,46,47,202,218) |
-| "via our affiliated family-group inspection center" | 归属误导 | 同上 | "via our group's shared metrology center, on request" | 否 | services/quality-inspection.astro (行46,57) |
-| "sent to an affiliated family-group company's Hexagon CMM" | 归属误导 | 同上 | "sent to our group's shared metrology center (Hexagon CMM) on request" | 否 | equipment/taikan-tv1270s.astro (行47,135-136) |
-| "affiliated family-group company's Hexagon INSPECTOR CLASSIC CMM" | 归属误导 | 同上 | "our group's shared metrology center (Hexagon INSPECTOR CLASSIC CMM)" | 否 | equipment/sunrise-dmu400-5axis.astro (行172) |
-| "coordinate measurement arranged at an affiliated family-group inspection center on request" | 归属误导 | 同上 | "arranged at our group's shared metrology center on request" | 否 | capabilities/size-range/index.astro (行40) |
-| "CMM-verified via affiliated inspection center angular measurement" | 归属误导 | 措辞不统一 + 机翻腔 | "Angular features CMM-verified at our group's shared metrology center on request" | 否 | capabilities/tolerance/index.astro (行18) |
-| "CMM verification (via affiliated group)" / "via affiliated group on request" | 归属误导 | 措辞不统一（affiliated group 非铁律指定词） | "CMM verification (group's shared metrology center)" | 否 | capabilities/tolerance/index.astro (行37,57); capabilities/size-range/index.astro (行31); cases/5-axis/index.astro (行37) |
-| "CMM-verified via affiliated inspection center" (标题含残留 "Quality" 笔误) | 归属误导 + 术语错误 | 标题 "CMM-verified via affiliated inspection center Quality" 中 "Quality" 是残留笔误 | 标题改 "CMM Verification via Group Metrology Center"；正文改 "at our group's shared metrology center" | 否 | equipment/taikan-tv1270s.astro (行135-136) |
-| "key dimensions verified on our Hexagon Optiv 2.5D CMM" / "cross-checked on Hexagon Optiv CMM" | 术语错误 | 厂内自有仅 2.5D 影像仪，**不是桥式 CMM**，称 "our ... CMM" 混淆设备且暗示厂内自有 CMM | "verified on our in-house 2.5D vision measuring system; full CMM arranged at our group's shared metrology center on request" | 是（确认厂内设备确为 2.5D 影像仪） | equipment/taikan-t700se.astro (行47,131) |
+| "...operated by an affiliated family-group company..." (通篇多句) | 归属误导 | 铁律指定统一表述为 "an accredited third-party laboratory"，"affiliated family-group company" 属违规措辞 | "operated as an accredited third-party laboratory..." | 否 | equipment/hexagon-inspector-classic.astro (行5,13,46,47,202,218) |
+| "via our affiliated family-group inspection center" | 归属误导 | 同上 | "via an accredited third-party laboratory, on request" | 否 | services/quality-inspection.astro (行46,57) |
+| "sent to an affiliated family-group company's Hexagon CMM" | 归属误导 | 同上 | "sent to an accredited third-party laboratory (Hexagon CMM) on request" | 否 | equipment/taikan-tv1270s.astro (行47,135-136) |
+| "affiliated family-group company's Hexagon INSPECTOR CLASSIC CMM" | 归属误导 | 同上 | "an accredited third-party laboratory (Hexagon INSPECTOR CLASSIC CMM)" | 否 | equipment/sunrise-dmu400-5axis.astro (行172) |
+| "coordinate measurement arranged at an affiliated family-group inspection center on request" | 归属误导 | 同上 | "arranged at an accredited third-party laboratory on request" | 否 | capabilities/size-range/index.astro (行40) |
+| "CMM-verified via affiliated inspection center angular measurement" | 归属误导 | 措辞不统一 + 机翻腔 | "Angular features CMM-verified at an accredited third-party laboratory on request" | 否 | capabilities/tolerance/index.astro (行18) |
+| "CMM verification (via affiliated group)" / "via affiliated group on request" | 归属误导 | 措辞不统一（affiliated group 非铁律指定词） | "CMM verification (an accredited third-party laboratory)" | 否 | capabilities/tolerance/index.astro (行37,57); capabilities/size-range/index.astro (行31); cases/5-axis/index.astro (行37) |
+| "CMM-verified via affiliated inspection center" (标题含残留 "Quality" 笔误) | 归属误导 + 术语错误 | 标题 "CMM-verified via affiliated inspection center Quality" 中 "Quality" 是残留笔误 | 标题改 "CMM Verification via Accredited Third-Party Laboratory"；正文改 "at an accredited third-party laboratory" | 否 | equipment/taikan-tv1270s.astro (行135-136) |
+| "key dimensions verified on our Hexagon Optiv 2.5D CMM" / "cross-checked on Hexagon Optiv CMM" | 术语错误 | 厂内自有仅 2.5D 影像仪，**不是桥式 CMM**，称 "our ... CMM" 混淆设备且暗示厂内自有 CMM | "verified on our in-house 2.5D vision measuring system; full CMM arranged at an accredited third-party laboratory on request" | 是（确认厂内设备确为 2.5D 影像仪） | equipment/taikan-t700se.astro (行47,131) |
 
 ### 表 2｜虚假/过度承诺（报告与精度）
 
@@ -31,7 +31,7 @@
 | "inspection reports shipped with every order" (两处) | 过度承诺 | 同上 | "inspection reports available on request" | 否 | capabilities/index.astro (行44); components/CapabilitiesSection.astro (行33) |
 | "Every order ships with a dimensional inspection report. Key characteristics measured and documented." | 过度承诺 | 同上 | "First-article and key-dimension reports available on request; critical characteristics measured and documented." | 否 | capabilities/tolerance/index.astro (行39) |
 | "Full SPC process control with inspection reports shipped with every order." | 过度承诺 | 同上 + 暗示每单全 SPC | "SPC and inspection reports available on request for key characteristics." | 是（ISO 9001 进度确认） | capabilities/index.astro (行44) |
-| "±0.001mm" (CMM Measurement 精度字段) | 虚假/精度夸大 | 铁律1 指定对外口径 ±0.002 mm，与 ±0.001 冲突 | "±0.002 mm (group's shared metrology center, on request)" | 是（与计量中心确认实际口径） | services/quality-inspection.astro (行13) |
+| "±0.001mm" (CMM Measurement 精度字段) | 虚假/精度夸大 | 铁律1 指定对外口径 ±0.002 mm，与 ±0.001 冲突 | "±0.002 mm (an accredited third-party laboratory, on request)" | 是（与计量中心确认实际口径） | services/quality-inspection.astro (行13) |
 | "Zero cumulative error achieved" / "Single-setup, zero cumulative error" (两处) | 过度承诺 | 铁律5 禁止绝对化表述 | "Single-setup 5-face machining minimizes cumulative error." | 否 | cases/5-axis/index.astro (行30,46,57) |
 | "Every dimension verified." | 过度承诺 | 暗示每单全检全报告 | "key dimensions verified and reported on request" | 否 | cases/5-axis/index.astro (行39) |
 | "100% inspection for aerospace parts..." | 过度承诺 | 除非确属航天件且确有流程，否则无依据承诺 | "For qualified aerospace-spec parts, 100% inspection of critical dimensions ... (on request)." | 是（确认是否真实承接航天件） | cases/5-axis/index.astro (行40) |
@@ -83,10 +83,10 @@
 
 ## 二、整体风格一致性建议（5 条）
 
-1. **CMM 归因全局统一为 "our group's shared metrology center"**：全站存在 "affiliated family-group company / affiliated inspection center / affiliated group" 三种变体，必须在执行时一次性替换为铁律指定表述，避免口径不一被识破。
+1. **CMM 归因全局统一为 "an accredited third-party laboratory"**：全站存在 "affiliated family-group company / affiliated inspection center / affiliated group" 三种变体，必须在执行时一次性替换为铁律指定表述，避免口径不一被识破。
 2. **报告承诺统一降级为 "available on request"**：凡 "shipped/provided with every order / every dimension verified" 一律改为 on request；SPC/GD&T 全报告仅按协议提供，不默认承诺。
 3. **标准写法强制带参数**：ISO 2768 必带等级（建议统一默认 ISO 2768-m）、AQL 必带数值（AQL 2.5）、公差必用 ± 符号并带具体数字。
-4. **精度口径统一**：对外 CMM 精度统一 "±0.002 mm on request"，厂内 2.5D 影像仪不称 CMM，避免 "our CMM" 与 "group's shared metrology center" 自相矛盾。
+4. **精度口径统一**：对外 CMM 精度统一 "±0.002 mm on request"，厂内 2.5D 影像仪不称 CMM，避免 "our CMM" 与 "an accredited third-party laboratory" 自相矛盾。
 5. **去除绝对化表述**：删除 "zero cumulative error / 100% inspection / tighter tolerances / precision aerospace" 等无依据或需资质背书的绝对化用词，改用 "minimizes / on request / qualified" 等审慎表述。
 
 ---
@@ -107,7 +107,7 @@
 
 ## 四、中文页面同步排查（待办）
 
-中文页面（src/pages/zh/**）存在与英文对应的同类问题：2011 缺 T3、6061/7075 缺状态、CMM 称 "关联检测中心/家族企业" 需统一为 "集团共享计量中心"、GA4 占位符、表单缺隐私政策链接等。建议明天验收英文整改时，同步按相同铁律过一遍中文页面。关键中文文件：zh/capabilities/*、zh/services/quality-inspection、zh/services/material-selection、zh/pages 下的表单与 CookieConsent 对应文案。
+中文页面（src/pages/zh/**）存在与英文对应的同类问题：2011 缺 T3、6061/7075 缺状态、CMM 称 "关联检测中心/家族企业" 需统一为 "第三方认可实验室"、GA4 占位符、表单缺隐私政策链接等。建议明天验收英文整改时，同步按相同铁律过一遍中文页面。关键中文文件：zh/capabilities/*、zh/services/quality-inspection、zh/services/material-selection、zh/pages 下的表单与 CookieConsent 对应文案。
 
 ---
 
@@ -118,7 +118,7 @@
 ### 盯点 1：CMM 归属句
 | ✅ 放行 | ❌ 打回 |
 |---|---|
-| our group's shared metrology center | in-house CMM / our own CMM |
+| an accredited third-party laboratory | in-house CMM / our own CMM |
 | backed by our group's metrology resources | family-group company / affiliated inspection center |
 | CMM-verified on request | family-group（任何变体）|
 
@@ -182,7 +182,7 @@
 | `100% inspection` | 4 | 其中 3 处已带 "available for critical" 限定（合规）；仅 `cases/5-axis:40`、`industries/aerospace:40` 的 "every shipment / for aerospace parts" 需改 |
 | `precision aerospace` | 1 | 改 high-precision machining |
 | `G-XXXXXXXXXX` | 2 | 上线前替换真实 ID |
-| `affiliated`（含中文页）| 37 | 英文页违规变体改 `group's shared metrology center`；中文页"家族关联企业"建议同步统一但非硬阻断 |
+| `affiliated`（含中文页）| 37 | 英文页违规变体改 `an accredited third-party laboratory`；中文页"家族关联企业"建议同步统一但非硬阻断 |
 
 ### ⚠️ 指南修正提示（对你原指南的两处盲区）
 1. **2011 搜 `2011 — free` 搜不到**：真实写法是 `Aluminum 2011`（cnc-turning/cnc-machining）与 `grade: '2011'`（material-selection，对象字段）。明天应搜 `Aluminum 2011` 和 `'2011'`。

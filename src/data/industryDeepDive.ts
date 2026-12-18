@@ -1,5 +1,5 @@
 // 行业页深挖内容数据（2026-10-24）
-// 铁律约束：报告类承诺一律 on request / per agreement；CMM 只写"集团共享计量中心按需"；
+// 铁律约束：报告类承诺一律 on request / per agreement；CMM 只写"第三方认可实验室按需"；
 // 不宣称任何认证（ISO 13485 / IATF 16949 / AS9100 均不提）；材料带状态；公差带数字。
 // 素材来源：各行业页已发布的 capabilities 卡片与 cases 页已公开的规格，禁止新增未核实数字。
 
@@ -52,12 +52,12 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaItems: [
         { label: 'PPAP-style documentation', desc: 'Dimension reports, FAI and material certificates compiled per agreement — documentation packages follow your design-control requirements.' },
         { label: 'Batch traceability', desc: 'Every regular order ships with a key-dimension inspection report and material certificate; lot records link parts to material batches.' },
-        { label: 'Shaft & spline inspection', desc: 'Splines checked with go/no-go gauges; shaft runout measured on centers. CMM verification available at our group shared metrology center on request.' },
+        { label: 'Shaft & spline inspection', desc: 'Splines checked with go/no-go gauges; shaft runout measured on centers. CMM verification available at an accredited third-party laboratory on request.' },
         { label: 'Reorder consistency', desc: 'Fixtures and programs are retained for repeat orders, so batch-to-batch variation stays within the original tolerance band.' },
       ],
       faqHeading: 'Automotive machining FAQ',
       faq: [
-        { q: 'Do you provide PPAP documentation?', a: 'We are not IATF 16949 certified. We provide PPAP-style documentation packages — dimensional reports, FAI, material certificates and CMM data from our group shared metrology center — compiled per agreement.' },
+        { q: 'Do you provide PPAP documentation?', a: 'We are not IATF 16949 certified. We provide PPAP-style documentation packages — dimensional reports, FAI, material certificates and CMM data from an accredited third-party laboratory — compiled per agreement.' },
         { q: 'What is the minimum order quantity?', a: 'MOQ is 1 piece. Prototype lots of 10–50 pieces and low-volume production runs are both routine.' },
         { q: 'Can you machine splines and gear shafts?', a: 'Yes — gear hobbing followed by CNC finishing, with spline profiles verified against go/no-go gauges.' },
         { q: 'How fast can I get a quote?', a: 'Standard drawings are quoted within 2 hours; complex parts within 1 working day. Prototypes ship 3–5 days after drawing confirmation.' },
@@ -92,12 +92,12 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       qaItems: [
         { label: 'PPAP 风格文档', desc: '尺寸报告、FAI、材质证书按协议汇编——文档包按你的设计管控要求输出。' },
         { label: '批次追溯', desc: '常规订单随附关键尺寸检验报告与材质证书；批次记录把零件与来料批次对应。' },
-        { label: '轴类与花键检验', desc: '花键通止规检验、轴跳动顶尖检测；按需可在集团共享计量中心做 CMM 复核。' },
+        { label: '轴类与花键检验', desc: '花键通止规检验、轴跳动顶尖检测；按需可在第三方认可实验室做 CMM 复核。' },
         { label: '返单一致性', desc: '返单保留原夹具与程序，批次间波动控制在原公差带内。' },
       ],
       faqHeading: '汽车零件加工常见问题',
       faq: [
-        { q: '能提供 PPAP 文件吗？', a: '我们未做 IATF 16949 认证，但可按协议提供 PPAP 风格文档包：尺寸报告、FAI、材质证书，以及集团共享计量中心的 CMM 数据。' },
+        { q: '能提供 PPAP 文件吗？', a: '我们未做 IATF 16949 认证，但可按协议提供 PPAP 风格文档包：尺寸报告、FAI、材质证书，以及第三方认可实验室的 CMM 数据。' },
         { q: '起订量是多少？', a: '1 件起订。10–50 件的打样批和低批量生产都是常规业务。' },
         { q: '能加工花键和齿轮轴吗？', a: '可以——滚齿加 CNC 精加工，花键用通止规验证。' },
         { q: '报价要多久？', a: '常规图纸 2 小时内报价，复杂件 1 个工作日内。打样板在图纸确认后 3–5 天发货。' },
@@ -295,7 +295,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
         'Process: 5-axis milling from solid billet, single setup',
         'Critical tolerance: bearing seat concentricity ±0.01 mm',
         'Finish: hard anodized',
-        'Verification: CMM at our group shared metrology center on request',
+        'Verification: CMM at an accredited third-party laboratory on request',
       ],
       qaHeading: 'Robotics quality specifics',
       qaItems: [
@@ -306,7 +306,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       ],
       faqHeading: 'Robotics machining FAQ',
       faq: [
-        { q: 'Can you hold ±0.01 mm concentricity on bearing seats?', a: 'Yes, on properly datum-ed drawings — bearing seats are machined in a single setup, and critical features can be CMM-verified at our group shared metrology center on request.' },
+        { q: 'Can you hold ±0.01 mm concentricity on bearing seats?', a: 'Yes, on properly datum-ed drawings — bearing seats are machined in a single setup, and critical features can be CMM-verified at an accredited third-party laboratory on request.' },
         { q: 'Do you support lightweight pocketed designs?', a: 'Yes — pocketed 6061-T6 / 7075-T6 structures for high-speed arms are regular work; DFM feedback flags wall and pocket limits before quoting.' },
         { q: 'Can you supply small reducer-part lots?', a: 'From 1 piece. Planet carriers and housings are quoted from single prototypes to hundreds per batch.' },
         { q: 'How is batch-to-batch consistency kept?', a: 'Fixtures, programs and stress-relief routing are retained per part number so repeat lots land inside the original tolerance band.' },
@@ -335,7 +335,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
         '工艺：五轴从坯料整体铣削，一次装夹',
         '关键公差：轴承位同轴度 ±0.01 mm',
         '表面处理：硬质阳极氧化',
-        '验证：按需在集团共享计量中心 CMM 检测',
+        '验证：按需在第三方认可实验室 CMM 检测',
       ],
       qaHeading: '机器人行业质检要点',
       qaItems: [
@@ -346,7 +346,7 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
       ],
       faqHeading: '机器人零件加工常见问题',
       faq: [
-        { q: '轴承位同轴度 ±0.01 mm 能保证吗？', a: '图纸基准合理即可——轴承位一次装夹加工，关键特征按需在集团共享计量中心做 CMM 验证。' },
+        { q: '轴承位同轴度 ±0.01 mm 能保证吗？', a: '图纸基准合理即可——轴承位一次装夹加工，关键特征按需在第三方认可实验室做 CMM 验证。' },
         { q: '支持轻量化掏腔设计吗？', a: '支持——6061-T6 / 7075-T6 高速臂轻量化结构是常规业务，报价前 DFM 反馈会指出壁厚与掏腔极限。' },
         { q: '减速器零件小批量接吗？', a: '1 件起接，行星架与壳体从单件打样到数百件一批都报价。' },
         { q: '批次一致性怎么保证？', a: '每个件号保留夹具、程序与去应力路线，返单落在原公差带内。' },
@@ -385,13 +385,13 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
         { label: 'Exotic-material practice', desc: 'Titanium, 17-4PH and Inconel 718 machined with dedicated speeds/feeds and rigid clamping to keep tolerances stable.' },
         { label: 'Stiffness-to-weight review', desc: 'DFM feedback on pocketing and wall limits before quoting — weight targets discussed with the drawing in hand.' },
         { label: 'Stress relief', desc: 'Stress-relief treatment before final machining for frame and bracket parts to stabilize critical dimensions.' },
-        { label: 'Documentation per agreement', desc: 'Material certificates on regular orders; FAI, batch records and CMM data from our group shared metrology center per agreement.' },
+        { label: 'Documentation per agreement', desc: 'Material certificates on regular orders; FAI, batch records and CMM data from an accredited third-party laboratory per agreement.' },
       ],
       faqHeading: 'Communications & satellite machining FAQ',
       faq: [
         { q: 'Do you machine Inconel 718 and titanium?', a: 'Yes — both are quoted regularly for structural brackets and fittings; feasibility is confirmed per drawing within 2 hours.' },
         { q: 'Do you take 1–10 piece prototype runs?', a: 'Yes — low-volume, high-mix is exactly our model; MOQ is 1 piece.' },
-        { q: 'What documentation can you provide?', a: 'Material certificates on regular orders; FAI, batch traceability records and CMM verification at our group shared metrology center per agreement.' },
+        { q: 'What documentation can you provide?', a: 'Material certificates on regular orders; FAI, batch traceability records and CMM verification at an accredited third-party laboratory per agreement.' },
         { q: 'Lead time for prototype hardware?', a: '3–5 days after drawing confirmation for aluminum parts; exotic materials are confirmed at quoting.' },
       ],
     },
@@ -425,13 +425,13 @@ export const industryDeepDive: Record<string, DeepDiveEntry> = {
         { label: '难材加工工艺', desc: '钛合金、17-4PH、Inconel 718 用专用切削参数与刚性装夹，公差稳定。' },
         { label: '刚度重量比评审', desc: '报价前对掏腔与壁厚做 DFM 反馈——拿着图纸谈重量指标。' },
         { label: '去应力', desc: '框架与支架类精加工前去应力，稳定关键尺寸。' },
-        { label: '文档按协议', desc: '常规订单附材质证书；FAI、批次记录与集团共享计量中心 CMM 数据按协议提供。' },
+        { label: '文档按协议', desc: '常规订单附材质证书；FAI、批次记录与第三方认可实验室 CMM 数据按协议提供。' },
       ],
       faqHeading: '通信/卫星零件加工常见问题',
       faq: [
         { q: '能加工 Inconel 718 和钛合金吗？', a: '可以——结构支架与接头常报这两种材料；具体图纸 2 小时内确认可行性。' },
         { q: '1–10 件的项目打样接吗？', a: '接——低批量多品种正是我们的模式，1 件起订。' },
-        { q: '能提供什么文档？', a: '常规订单附材质证书；FAI、批次追溯与集团共享计量中心的 CMM 验证按协议提供。' },
+        { q: '能提供什么文档？', a: '常规订单附材质证书；FAI、批次追溯与第三方认可实验室的 CMM 验证按协议提供。' },
         { q: '打样交期多久？', a: '铝件图纸确认后 3–5 天；难材在报价时确认。' },
       ],
     },

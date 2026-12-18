@@ -25,10 +25,11 @@ const deliverables = [
   {
     title: 'CMM verification',
     when: 'On request, ±0.002 mm',
-    desc: `CMM-verified to ±0.002 mm on request, backed by our group's shared metrology center. It is a scheduled service rather than a machine on our floor, so it belongs in the plan at RFQ — not in a conversation the day before shipment.`,
+    desc: `CMM-verified to ±0.002 mm on request, backed by an accredited third-party laboratory (quoted per order, incl. transport and scheduling). It is a scheduled service rather than a machine on our floor, so it belongs in the plan at RFQ — not in a conversation the day before shipment.`,
   },
 ];
 
+// 2026-12-18 B decision (boss silent, 09:00 deadline): group metrology center unavailable -> middle layer merged into the accredited third-party laboratory; three layers become two.
 const boundaries = [
   {
     where: 'On our floor',
@@ -37,23 +38,17 @@ const boundaries = [
     detail: `One 2.5D optical measuring system, plus calipers, micrometers and go/no-go gauges. Every part is checked against its critical dimensions before packing. Where a feature matters, we inspect 100% of that feature rather than sampling it.`,
   },
   {
-    where: "Our group's shared metrology center",
-    what: 'Bridge CMM',
-    covers: 'GD&T, true position to ⌀0.02 mm, form and orientation on complex parts',
-    detail: `True 3D verification — datums, true position, perpendicularity, concentricity — is performed at our group's shared metrology center. Parts travel there and back with the order; the report ships with them.`,
-  },
-  {
-    where: 'Accredited third party',
-    what: 'Material, hardness, coating',
-    covers: 'Alloy composition, hardness (HRC/HB/HV), coating thickness, salt spray',
-    detail: `Composition, hardness and coating thickness are verified by an accredited laboratory when your drawing or quality plan requires it. We arrange it, carry the result into the documentation pack, and quote it per job.`,
+    where: 'Accredited third-party laboratory',
+    what: 'Bridge CMM · material · hardness · coating',
+    covers: 'GD&T, true position to ⌀0.02 mm, alloy composition, hardness (HRC/HB/HV), coating thickness, salt spray',
+    detail: `True 3D verification — datums, true position, perpendicularity, concentricity — plus composition, hardness and coating checks are performed by an accredited third-party laboratory. Quoted per order, including transport and scheduling. Parts travel there and back with the order; the report ships with them.`,
   },
 ];
 
 const limits = [
   {
     title: 'No CMM in our own building',
-    desc: `Three-dimensional verification happens at our group's shared metrology center. That means a CMM report adds transit and scheduling time to your order. If your program requires same-day CMM turnaround, we are not the right shop and we would rather say so now.`,
+    desc: `Three-dimensional verification happens at an accredited third-party laboratory. That means a CMM report adds transit and scheduling time to your order. If your program requires same-day CMM turnaround, we are not the right shop and we would rather say so now.`,
   },
   {
     title: 'No sub-micron claims',
@@ -87,7 +82,7 @@ const plan = [
   {
     n: '02',
     title: 'We agree the inspection plan',
-    desc: `The quote comes back with the inspection method attached: what is checked on the floor, what needs the 2.5D system, what goes to the metrology center, and what that adds in time and cost.`,
+    desc: `The quote comes back with the inspection method attached: what is checked on the floor, what needs the 2.5D system, what goes to the accredited third-party laboratory, and what that adds in time and cost.`,
     owner: 'Us',
   },
   {
@@ -114,7 +109,7 @@ const numbers = [
   { item: 'Certification', value: 'ISO 9001:2015 — 49226Q00513R001, valid to 2029-12-07' },
   { item: 'General tolerance', value: 'ISO 2768-m' },
   { item: 'Critical features', value: '±0.01 mm' },
-  { item: 'CMM verification', value: '±0.002 mm on request, via group metrology center' },
+  { item: 'CMM verification', value: '±0.002 mm on request, via accredited third-party laboratory' },
   { item: 'Sampling standard', value: 'ISO 2859-1, AQL 2.5' },
   { item: 'In-house measuring equipment', value: '1 × 2.5D optical system + precision gauges' },
   { item: 'Machining capacity', value: '30 CNC machining centers' },
@@ -124,7 +119,7 @@ const numbers = [
 const faq = [
   {
     q: 'Do you have a CMM in your factory?',
-    a: `No. Three-dimensional verification is done at our group's shared metrology center, on request, verified to ±0.002 mm. What we run in-house is a 2.5D optical measuring system plus precision gauges — which covers most prismatic parts, hole positions and profiles. We would rather tell you this than let you assume a CMM is standing next to the machines.`,
+    a: `No. Three-dimensional verification is done at an accredited third-party laboratory, on request, verified to ±0.002 mm. What we run in-house is a 2.5D optical measuring system plus precision gauges — which covers most prismatic parts, hole positions and profiles. We would rather tell you this than let you assume a CMM is standing next to the machines.`,
   },
   {
     q: 'What is included in a normal order without asking?',
@@ -144,7 +139,7 @@ const faq = [
   },
   {
     q: 'Can you inspect parts you did not machine?',
-    a: `Occasionally, as a separate service, if the geometry suits our 2.5D system and the volume is sensible. It is quoted as inspection time rather than as a machining job. For full 3D verification of parts from another supplier, the metrology center route applies.`,
+    a: `Occasionally, as a separate service, if the geometry suits our 2.5D system and the volume is sensible. It is quoted as inspection time rather than as a machining job. For full 3D verification of parts from another supplier, the accredited third-party laboratory route applies.`,
   },
   {
     q: 'What paperwork comes with an export shipment?',
@@ -169,7 +164,7 @@ const faqSchema = JSON.stringify({
 
 <PageLayout
   title="Quality Inspection Services | CMM Reports & FAI | Eternal CNC"
-  description="CMM measurement available on request via our group metrology center, with full dimensional reports delivered per agreement for critical parts."
+  description="CMM measurement available on request via an accredited third-party laboratory, with full dimensional reports delivered per agreement for critical parts."
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -180,7 +175,7 @@ const faqSchema = JSON.stringify({
         Parts that assemble, with the paper to prove it
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        Measured dimensions, a documented inspection plan, and a clear line between what we verify on our floor and what goes to a metrology center — decided at quote, not discovered at shipment.
+        Measured dimensions, a documented inspection plan, and a clear line between what we verify on our floor and what goes to an accredited third-party laboratory — decided at quote, not discovered at shipment.
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -229,12 +224,12 @@ const faqSchema = JSON.stringify({
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capability boundary</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">Where each measurement actually happens</h2>
       <p class="mb-10 max-w-3xl" style="color: var(--text-muted);">
-        Three different places, three different turnaround times. Knowing which is which is the difference between a plan that holds and a shipment that slips.
+        Two different places, two different turnaround times. Knowing which is which is the difference between a plan that holds and a shipment that slips.
       </p>
-      <div class="grid lg:grid-cols-3 gap-6">
+      <div class="grid lg:grid-cols-2 gap-6">
         {boundaries.map((b, i) => (
           <div class="p-7 border rounded-lg" style="background-color: var(--card-white); border-color: var(--border-color);">
-            <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">{i === 0 ? 'In-house' : i === 1 ? 'On request' : 'Third party'}</p>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">{i === 0 ? 'In-house' : 'Third party'}</p>
             <h3 class="text-lg font-bold mb-2" style="color: var(--brand-dark);">{b.where}</h3>
             <p class="text-sm font-medium mb-4" style="color: var(--text-body);">{b.what}</p>
             <p class="text-sm leading-relaxed mb-4" style="color: var(--text-body);">{b.detail}</p>

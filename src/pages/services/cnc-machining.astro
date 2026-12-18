@@ -80,7 +80,7 @@ const leadTimes = [
   { stage: 'Quotation', time: 'Within 2 hours', note: 'During Shenzhen business hours (GMT+8)' },
   { stage: 'Prototype — rush', time: '3–5 days', note: 'Simplified fixture, priority machine allocation' },
   { stage: 'Standard sample', time: '7 days', note: 'Full routing with first-article inspection' },
-  { stage: 'Small batch (10–50 pcs)', time: '10–15 days', note: 'Dedicated quality plan, sampling inspection' },
+  { stage: 'Small batch (10–50 pcs)', time: 'Firm date in quotation', note: 'Dedicated quality plan, sampling inspection' },
   { stage: 'Mass production (50+ pcs)', time: 'Firm date in quotation', note: 'Depends on quantity, material and surface finish; stable output, PPAP documentation available' },
 ];
 
@@ -165,7 +165,7 @@ const faqSchema = JSON.stringify({
 
 const standards = [
   { label: 'Surface Finish Control', desc: 'Roughness measured by profilometer. Anodizing, passivation, plating and painting available through vetted partners under our QC.' },
-  { label: 'Dimensional Inspection', desc: "First-article and sampling use CMM verification (via our group's shared metrology center on request), compliant with ISO 2768-m and AQL 2.5 sampling standards." },
+  { label: 'Dimensional Inspection', desc: "First-article and sampling use CMM verification (via an accredited third-party laboratory on request), compliant with ISO 2768-m and AQL 2.5 sampling standards." },
   { label: 'Material Traceability', desc: 'EN 10204 3.1 material certificates available on request; full batch traceability maintained.' },
   { label: 'Quality Documentation', desc: 'PPAP, FAI reports, and full inspection records available for production orders.' },
 ];
@@ -229,7 +229,7 @@ const steps = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">Capabilities</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">By Machining Process</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        We machine parts across six core processes. Critical dimensions are checked in-house with precision gauges and 2.5D optical inspection; complete CMM measurement is available via our group's shared metrology center on request.
+        We machine parts across six core processes. Critical dimensions are checked in-house with precision gauges and 2.5D optical inspection; complete CMM measurement is available via an accredited third-party laboratory on request.
       </p>
       <div class="grid md:grid-cols-2 gap-6">
         {capabilities.map((cap) => (
@@ -471,7 +471,7 @@ const steps = [
         </div>
         <div>
           <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Tolerance and finish</h3>
-          <p>A ±0.1 mm part and a ±0.01 mm part are not the same job. The tight one needs slower passes, more setups and more inspection — typically 40–60% more machine time. Add a finish finer than Ra 0.8 µm and it leaves our process — that range needs grinding, which we do not offer.</p>
+          <p>A ±0.1 mm part and a ±0.01 mm part are not the same job. The tight one needs slower passes, more setups and more inspection — typically 40–60% more machine time. Ra 0.8 µm is a precision finish — specify it at RFQ, it affects machining time. Finer than that is outside our scope; it needs grinding, which we do not offer.</p>
         </div>
         <div>
           <h3 class="font-semibold mb-1.5" style="color: var(--brand-dark);">Volume</h3>

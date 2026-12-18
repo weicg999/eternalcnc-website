@@ -10,18 +10,15 @@ const breadcrumbs = [
 // 裁定：03_技术/质检页能力卡处置_20261217.md（CG 2026-12-17）
 // 原「能力卡」逐项罗列检测项目，与同页 limits「没有 CT 和 X 光」「没有自有金相实验室」自相矛盾；
 // 且列得越满越容易被第 8 项问倒。改为说清「在哪做」——任何检测项都能进这个答案，不用改页面。
+// 2026-12-18 按 B 处置（老板未答，09:00 死线）：集团共享计量中心不可用 → 原中间层并入第三方认可实验室，三层改两层。
 const boundaries = [
   {
     title: '在我们自己的车间',
     desc: '2.5D 影像仪和精密量具。绝大多数尺寸、孔径、轮廓、平面度在这里完成，随单必检。',
   },
   {
-    title: '在集团共享计量中心',
-    desc: '桥式三坐标（CMM）。关键尺寸和形位公差按需送检，会增加运输和排期时间——报价时把这段时间算进去。',
-  },
-  {
     title: '在第三方认可实验室',
-    desc: '材质成分、金相、盐雾。按单单独报价，成本明说，不埋在总价里。',
+    desc: '桥式三坐标（CMM）、材质成分、金相、盐雾。按单报价，含运输和排期；成本明说，不埋在总价里。',
   },
 ];
 
@@ -39,7 +36,7 @@ const standards = [
 const limits = [
   {
     title: '我们没有自有三坐标',
-    desc: '三维检测在集团共享计量中心完成。这意味着 CMM 报告会给你的订单增加运输和排期时间。如果你的项目要求当天出 CMM 结果，我们不是合适的供应商——这一点我们宁可现在就说。',
+    desc: '三维检测在第三方认可实验室完成。这意味着 CMM 报告会给你的订单增加运输和排期时间。如果你的项目要求当天出 CMM 结果，我们不是合适的供应商——这一点我们宁可现在就说。',
   },
   {
     title: '不承诺亚微米级',
@@ -67,7 +64,7 @@ const limits = [
 
 <PageLayout
   title="质量检测服务 | 尺寸检测·材料验证 | Eternal CNC"
-  description="质量检测：本厂 2.5D 影像测量与精密量具随单必检，桥式三坐标在集团共享计量中心，材质、金相与盐雾走认可的第三方实验室。六条能力边界明说。"
+  description="质量检测：本厂 2.5D 影像测量与精密量具随单必检；桥式三坐标与材质、金相、盐雾走第三方认可实验室（按单报价，含运输和排期）。六条能力边界明说。"
   breadcrumbs={breadcrumbs}
 >
   <!-- Hero -->
@@ -78,7 +75,7 @@ const limits = [
         质量检测
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        本厂 2.5D 影像测量与精密量具随单必检 · 桥式三坐标在集团共享计量中心 · 材质、金相与盐雾走认可的第三方实验室。
+        本厂 2.5D 影像测量与精密量具随单必检 · 桥式三坐标与材质、金相、盐雾走第三方认可实验室（按单报价，含运输和排期）。
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">
@@ -97,9 +94,9 @@ const limits = [
       <p class="text-sm font-semibold uppercase tracking-wider mb-2" style="color: var(--brand-red);">检测路径</p>
       <h2 class="text-3xl font-bold mb-4" style="color: var(--brand-dark);">检测在哪里完成</h2>
       <p class="mb-12 max-w-2xl" style="color: var(--text-muted);">
-        不是所有检测都在同一个地方做。说清在哪做，比罗列能做哪几种更有用——你问任何一项，答案都在下面三层里。
+        不是所有检测都在同一个地方做。说清在哪做，比罗列能做哪几种更有用——你问任何一项，答案都在下面两层里。
       </p>
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-2 gap-6">
         {boundaries.map((b) => (
           <div class="p-8 border rounded-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#8B0000]/30" style="background-color: var(--card-white); border-color: var(--border-color);">
             <h3 class="text-lg font-bold mb-4" style="color: var(--brand-dark);">{b.title}</h3>
@@ -127,7 +124,7 @@ const limits = [
         ))}
       </div>
       <p class="mt-8 text-xs leading-relaxed" style="color: #9CA3AF;">
-        <strong style="color: var(--text-muted);">外协工艺说明：</strong>部分特种工艺（如线切割、磨削、表面处理）由甄选外协厂商完成，非本厂标准自有设备。所有零件交付前均经厂内 2.5D 影像测量仪与精密量具复核。CMM 全尺寸验证（ISO 2768-m）可按需通过集团共享计量中心提供。
+        <strong style="color: var(--text-muted);">外协工艺说明：</strong>部分特种工艺（如线切割、磨削、表面处理）由甄选外协厂商完成，非本厂标准自有设备。所有零件交付前均经厂内 2.5D 影像测量仪与精密量具复核。CMM 全尺寸验证（ISO 2768-m）可按需通过第三方认可实验室提供（按单报价，含运输和排期）。
       </p>
     </div>
   </section>

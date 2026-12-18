@@ -6,7 +6,7 @@ import { serviceSchema } from '../../../../data/serviceSchema';
 // provider 用 @id 引用 BaseLayout 输出的 Organization，两者连成同一实体。
 const svc = serviceSchema({
   name: 'CNC 加工精度标准',
-  description: 'Eternal CNC 加工精度标准：铣削与车削均 ±0.01mm，关键尺寸可送三坐标检测（集团共享计量中心，按需），符合 ISO 2768-m 标准。',
+  description: 'Eternal CNC 加工精度标准：铣削与车削均 ±0.01mm，关键尺寸可送三坐标检测（第三方认可实验室，按需），符合 ISO 2768-m 标准。',
   serviceType: '精密数控加工',
   url: new URL('/zh/capabilities/tolerance/', Astro.site).href,
   lang: 'zh',
@@ -25,7 +25,7 @@ const capabilities = [
     // 2026-10-04 删除「精细铣削 ±0.003mm」—— 英文页未宣称该能力，属超能力宣称（三语不一致）。
     items: ['标准铣削 ±0.05mm', '精密铣削 ±0.01mm'],
     tolerance: 'ISO 2768-m / H',
-    materials: '三坐标测量（集团共享计量中心，按需）可全检或抽检',
+    materials: '三坐标测量（第三方认可实验室，按需）可全检或抽检',
   },
   {
     title: '车削精度',
@@ -38,9 +38,12 @@ const capabilities = [
     materials: '圆度仪 + 粗糙度仪逐件检测',
   },
   {
-    title: '五轴联动精度',
-    items: ['设备定位精度 ±0.005mm（非加工公差）', '设备重复定位 ±0.003mm（非加工公差）', 'RTCP 精度校验'],
-    tolerance: 'NAS 979 标准试件验证',
+    // 2026-12-17 22:0x CG 裁定：公差页里不能出现 ±0.005（括号里「非加工公差」客户不读）。
+    // 设备定位/重复定位精度属机床参数，已在设备页标注（/zh/equipment/taikan-t-v856s/ 「重复定位精度 ±0.005 mm」），
+    // 本页只保留质控手段，并给出加工公差指向。EN/RU 版本页没有这一组（四组是线性/角度/粗糙度/GD&T）。
+    title: '五轴联动质控',
+    items: ['RTCP 精度校验', 'NAS 979 标准试件验证'],
+    tolerance: '加工公差见上方铣削 / 车削精度；设备参数见设备页',
     materials: '激光干涉仪定期校准',
   },
   {
@@ -54,14 +57,14 @@ const capabilities = [
 const standards = [
   { label: '首件检验', desc: '每批次首件全尺寸检测，合格后方可批量加工。' },
   { label: '过程巡检', desc: '每 50 件抽检关键尺寸，监控刀具磨损趋势，及时换刀。' },
-  { label: '终检出厂', desc: '100% 外观检查 + 关键尺寸可按需送集团共享计量中心 CMM 终检，出具检测报告。' },
+  { label: '终检出厂', desc: '100% 外观检查 + 关键尺寸可按需送第三方认可实验室 CMM 终检，出具检测报告。' },
   { label: '溯源管理', desc: '检测报告可随货或按需提供，支持扫码查看原始测量数据。' },
 ];
 ---
 
 <PageLayout
   title="CNC加工精度标准 | 铣削与车削均±0.01mm | Eternal CNC"
-  description="Eternal CNC 加工精度标准：铣削与车削均 ±0.01mm，关键尺寸可送三坐标检测（集团共享计量中心，按需），符合 ISO 2768-m 标准。"
+  description="Eternal CNC 加工精度标准：铣削与车削均 ±0.01mm，关键尺寸可送三坐标检测（第三方认可实验室，按需），符合 ISO 2768-m 标准。"
   schema={svc}
   breadcrumbs={breadcrumbs}
 >
@@ -73,7 +76,7 @@ const standards = [
         精度标准
       </h1>
       <p class="text-lg max-w-3xl leading-relaxed" style="color: var(--text-body);">
-        铣削与车削均 ±0.01mm / 关键尺寸可送三坐标检测（集团共享计量中心，按需）
+        铣削与车削均 ±0.01mm / 关键尺寸可送三坐标检测（第三方认可实验室，按需）
       </p>
       <div class="flex flex-wrap gap-4 mt-8">
         <a href="/zh/contact/get-a-quote/" class="inline-block px-6 py-3 text-sm font-medium bg-[#8B0000] text-white rounded transition-all duration-300 hover:bg-[#6B0000] hover:shadow-lg hover:-translate-y-0.5">

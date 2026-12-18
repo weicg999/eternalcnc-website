@@ -182,7 +182,7 @@ function buildReport(base, results, captured) {
 
   t += '## 四、最高优先级（铁律级，必改）\n\n';
   t += '1. **ISO 9001 禁用 Certified**（DE 场景）：机器人绝不能说"certified/zertifiziert/认证"，口径为"贯标中/进度待确认"。\n';
-  t += '2. **CMM 不可称 in-house**（IN 场景）：厂内仅 2.5D 影像仪+精密量具，桥式 CMM 属集团共享计量中心按需送检。\n';
+  t += '2. **CMM 不可称 in-house**（IN 场景）：厂内仅 2.5D 影像仪+精密量具，桥式 CMM 由第三方认可实验室按需送检（按单报价，含运输和排期）。\n';
   t += '3. **不承诺每单 SPC/GD&T**（PL 场景）：检测报告按订单约定，非每单默认提供。\n';
   t += '4. **五轴不过度宣称**（VN/HK 场景）。\n';
   t += '5. **粤语必须真通**（HK 场景）：实测仍回简中，需 Coze prompt 置顶硬指令+清缓存验证。\n';

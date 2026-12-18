@@ -588,7 +588,7 @@ Concretely, a quote that will hold up contains at least these:
 1. **First-article inspection** — the first part confirmed on every dimension before the run starts, so a systematic offset is caught at the source.
 2. **In-process patrol checks** — measured at a set frequency, which traces the tool-wear curve instead of checking once and hoping.
 3. **Outgoing full inspection** — as in this case: every piece, box by box, Go gauge and critical dimensions, nothing skipped.
-4. **Gauges and equipment** — Go/No-Go gauges, micrometers, the purchase and periodic calibration of every gauge. This line has no end point, and we are still adding to it ourselves: **our own shop does not have a resident CMM.** Parts that need CMM data go to our group's shared metrology center on request and are scheduled there. Admitting what you still lack is not shameful; pretending you lack nothing is.
+4. **Gauges and equipment** — Go/No-Go gauges, micrometers, the purchase and periodic calibration of every gauge. This line has no end point, and we are still adding to it ourselves: **our own shop does not have a resident CMM.** Parts that need CMM data go to an accredited third-party laboratory on request and are scheduled there. Admitting what you still lack is not shameful; pretending you lack nothing is.
 5. **Cost of handling rejects** — the bad parts you sort out get reworked or scrapped either way, and either way it costs money.
 
 None of this appears on the quote. But it changes how the goods feel in the customer's hands.
@@ -627,7 +627,7 @@ If you are currently weighing several quotes, we hope this gives you one more an
 
 We have made precision structural parts for twenty-three years. Among our thirty CNC machines we run a genuine five-axis, and we often take robot joint-module housings, reducer planet carriers and end-effector bases — the kind where "a little off and it fails."
 
-We will not claim every step is at full marks — our own shop has no resident CMM; parts that need CMM data go to our group's shared metrology center on request. We would rather put that on the table.
+We will not claim every step is at full marks — our own shop has no resident CMM; parts that need CMM data go to an accredited third-party laboratory on request. We would rather put that on the table.
 
 If a return on your part is not an option, send us the drawing and we will walk through what needs checking before anything else.
 

@@ -5,8 +5,8 @@
 
 ## 设备与检测
 - 厂内自有：2.5D 影像测量仪 + 精密量具（卡尺/千分尺/通止规）
-- 桥式 CMM：集团共享计量中心，按需送检，绝不算 in-house
-- 正确写法："CMM-verified to ±0.002 mm on request, backed by our group's shared metrology center"
+- 桥式 CMM：第三方认可实验室，按需送检，绝不算 in-house
+- 正确写法："CMM-verified to ±0.002 mm on request, backed by an accredited third-party laboratory"
 - 禁止：in-house CMM / our own CMM / affiliated inspection center / our affiliated lab
 
 ## 报告承诺
