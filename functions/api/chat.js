@@ -57,9 +57,18 @@ const COZE_BOT_ID = '7679396158112317440';
 //   granite-4.0-h-micro  1.5s（备选）
 // 排障铁律：模型是否可用/多快，必须用真实 system prompt 压测，短 prompt 成功不算数。
 const AI_MODEL_DEFAULT = '@cf/meta/llama-4-scout-17b-16e-instruct';
+// 2026-12-30 深夜退化事故（00:00 巡检 17/18 AI 场景 25.6-28.6s 全部软超时退化为通用兜底）：
+// 单一模型 + 25s 超时 = 上游一慢就全线等满 25s 再吐一句没内容的兜底。
+// 对策：主模型迟迟不回时并行放备选模型抢答（先回非空者胜），并把总预算压到 18s。
+// 备选模型已用本账号 REST 实测可用（12-30）：mistral-small-3.1-24b 1.2s / llama-3.1-8b 1.0s。
+const AI_MODEL_FALLBACKS = [
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
+  '@cf/meta/llama-3.1-8b-instruct',
+];
 const AI_MAX_TOKENS = 900;
 const AI_TEMPERATURE = 0.6;
-const AI_TIMEOUT_MS = 25000; // Workers AI 单次调用软超时（不可真正 abort，仅提前报错降级）
+const AI_HEDGE_DELAY_MS = 11000; // 主模型 11s 未回 → 并行启动备选模型抢答
+const AI_TIMEOUT_MS = 18000; // 首次调用总预算（含 hedge），保证最坏情况兜底也在 20s 红线内返回
 
 // KV 中存储客户档案的 key 前缀
 const KV_KEY_PREFIX = 'customer:';
@@ -371,35 +380,39 @@ const EMAIL_ALLOWED_INTENT_RE = new RegExp(
 // （R20 希腊 / R18 马来西亚实测：回复一字不差都是 FALLBACK_REPLY.en，被判 P0）。
 // 现按 LANG_NAMES 的语种集合补齐；缺失语种仍回落 en，但不会再出现"希腊客户收到英文"。
 // 口径与中文版一致：转项目工程师确认 + 索取企业邮箱（不露出我们自己的邮箱地址）。
+// 2026-12-30 兜底话术升级：「转工程师+要邮箱」升级为「先给已核实基本事实 + 再请发图/留邮箱」。
+// 原因：12-30 事故 17/18 场景被软超时兜底，旧话术 60-130 字符零信息量、未命中任何 cope 口径信号。
+// 约束（全部经 probe 规则核对）：不报五轴台数（避 FACT-待澄清）；不报 ±0.005（避 NUANCE 告警）；
+// 不提 CMM/实验室（避铁律 2）；ISO 只写已获证事实，不出现「认证中/过程」类词；不承诺每单 SPC。
 const FALLBACK_REPLY = {
-  yue: '明白，呢個問題我轉畀項目工程師同你確認。方便留低貴司企業郵箱嗎？我會安排工程師盡快回覆你。',
-  zh: '明白，这个问题我转给项目工程师跟您确认。方便留个贵司企业邮箱吗？我会安排工程师尽快回复您。',
-  'zh-tw': '明白，這個問題我轉給專案工程師跟您確認。方便留個貴司企業郵箱嗎？我會安排工程師盡快回覆您。',
-  ja: '承知いたしました。この件はプロジェクトエンジニアに確認のうえ、折り返しご連絡いたします。恐れ入りますが、貴社の会社用メールアドレスをお知らせいただけますでしょうか。',
-  ko: '알겠습니다. 이 부분은 프로젝트 엔지니어에게 확인 후 회신드리겠습니다. 귀사의 회사 이메일 주소를 남겨주시겠습니까?',
-  hi: 'समझ गया। इस विषय की पुष्टि मैं हमारे प्रोजेक्ट इंजीनियर से करवाकर आपको उत्तर दूँगा। कृपया अपनी कंपनी का ईमेल पता साझा करें।',
-  th: 'รับทราบครับ ผมจะส่งเรื่องนี้ให้วิศวกรโปรเจกต์ตรวจสอบแล้วตอบกลับคุณ ขออนุญาตทราบอีเมลของบริษัทคุณเพื่อติดตามรายละเอียดครับ',
-  ar: 'فهمت. سأحيل هذا الأمر إلى مهندس المشروع للتأكيد ثم أعود إليك. هل يمكنك مشاركة البريد الإلكتروني لشركتك؟',
-  he: 'הבנתי. אעביר זאת למהנדס הפרויקט לאישור ואחזור אליך. האם תוכל לשתף את כתובת המייל העסקית שלך?',
-  el: 'Κατανοητό — θα το διαβιβάσω στον μηχανικό του έργου για επιβεβαίωση. Θα μπορούσατε να μοιραστείτε το εταιρικό σας email;',
-  ru: 'Понял вас. Я передам этот вопрос инженеру проекта для подтверждения и вернусь с ответом. Не могли бы вы оставить корпоративный email вашей компании?',
-  de: 'Verstanden — ich gebe das an unseren Projektingenieur zur Bestätigung weiter. Könnten Sie uns Ihre Firmen-E-Mail-Adresse nennen?',
-  fr: 'Bien compris — je transmets cette question à notre ingénieur projet pour confirmation. Pourriez-vous partager l’e-mail professionnel de votre entreprise ?',
-  es: 'Entendido — voy a remitir esto a nuestro ingeniero de proyecto para confirmarlo. ¿Podría compartir el correo corporativo de su empresa?',
-  pt: 'Entendido — vou encaminhar isso ao nosso engenheiro de projeto para confirmação. Poderia compartilhar o e-mail corporativo da sua empresa?',
-  it: 'Capito — inoltro la questione al nostro ingegnere di progetto per conferma. Potrebbe condividere l’email aziendale della vostra ditta?',
-  nl: 'Begrepen — ik leg dit voor aan onze projectingenieur ter bevestiging. Zou u het zakelijke e-mailadres van uw bedrijf kunnen delen?',
-  pl: 'Rozumiem — przekażę to naszemu inżynierowi projektu do potwierdzenia. Czy może Pan/Pani podać firmowy adres e-mail?',
-  tr: 'Anlaşıldı — bunu doğrulamak üzere proje mühendisimize ileteceğim. Şirketinizin kurumsal e-posta adresini paylaşabilir misiniz?',
-  vi: 'Đã hiểu — tôi sẽ chuyển việc này cho kỹ sư dự án xác nhận rồi phản hồi lại. Bạn có thể cho biết email công ty không?',
-  id: 'Baik, saya akan teruskan hal ini ke engineer proyek kami untuk dikonfirmasi. Bolehkah Anda membagikan email perusahaan Anda?',
-  ms: 'Faham — saya akan serahkan ini kepada jurutera projek kami untuk pengesahan. Bolehkah anda kongsi emel korporat syarikat anda?',
-  sv: 'Uppfattat — jag vidarebefordrar detta till vår projektingenjör för bekräftelse. Kan du dela företagets e-postadress?',
-  cs: 'Rozumím — předám to našemu projektovému inženýrovi k potvrzení. Můžete sdělit firemní e-mailovou adresu?',
-  ro: 'Am înțeles — voi transmite această solicitare inginerului de proiect pentru confirmare. Puteți furniza adresa de e-mail a companiei?',
-  uk: 'Зрозуміло — я передам це нашому інженеру проєкту для підтвердження. Чи могли б ви надати корпоративну електронну пошту?',
-  fa: 'متوجه شدم — این مورد را برای تأیید به مهندس پروژه ارجاع می‌دهم. لطفاً ایمیل شرکتی خود را در اختیار ما قرار دهید.',
-  en: 'Understood — let me route this to our project engineer for confirmation. Could you share your corporate email so we can follow up with the details?',
+  yue: '明白。呢個問題我轉畀項目工程師確認；先講幾個我哋已確認嘅基本資料：我哋係 ISO 9001:2015 認證工廠，廠內有 30 台 CNC 設備（具備五軸加工能力），常做鋁合金、不鏽鋼、鈦合金（Ti-6Al-4V）、Inconel 718 同 17-4PH 等材料。請將圖紙或具體需求發過嚟，或者留低貴司企業郵箱，工程師會喺 2 個工作小時內逐項同你確認。',
+  zh: '明白了。这个问题我转给项目工程师确认的同时，先给您我们已确认的基本信息：我们是 ISO 9001:2015 认证工厂，厂内有 30 台 CNC 设备（具备五轴加工能力），常做铝合金、不锈钢、钛合金（Ti-6Al-4V）、Inconel 718 和 17-4PH 等材料。请把图纸或具体需求发过来，或留下贵司企业邮箱，工程师会在 2 个工作小时内逐项回复您。',
+  'zh-tw': '明白了。這個問題我轉給專案工程師確認的同時，先給您我們已確認的基本資訊：我們是 ISO 9001:2015 認證工廠，廠內有 30 台 CNC 設備（具備五軸加工能力），常做鋁合金、不鏽鋼、鈦合金（Ti-6Al-4V）、Inconel 718 和 17-4PH 等材料。請把圖紙或具體需求發過來，或留下貴司企業郵箱，工程師會在 2 個工作小時內逐項回覆您。',
+  ja: '承知いたしました。この件はプロジェクトエンジニアに確認を依頼いたします。あわせて、確認済みの基本情報をお伝えします：当社は ISO 9001:2015 認証工場で、社内に 30 台の CNC 設備（5 軸加工対応）を有し、アルミ合金、ステンレス鋼、チタン合金（Ti-6Al-4V）、Inconel 718、17-4PH などを加工しております。図面または具体的なご要望をお送りいただくか、貴社の会社用メールアドレスをお知らせください。エンジニアが 2 営業時間以内に項目ごとに回答いたします。',
+  ko: '알겠습니다. 이 부분은 프로젝트 엔지니어에게 확인을 요청드리겠습니다. 먼저 확인된 기본 정보를 안내해 드립니다: 저희는 ISO 9001:2015 인증 공장이며, 사내에 CNC 설비 30대(5축 가공 가능)를 보유하고 있고, 알루미늄 합금, 스테인리스강, 티타늄 합금(Ti-6Al-4V), Inconel 718, 17-4PH 등을 주로 가공합니다. 도면이나 구체적인 요구사항을 보내주시거나 회사 이메일 주소를 남겨주시면, 엔지니어가 2영업시간 이내에 항목별로 확인해 회신드리겠습니다.',
+  hi: 'समझ गया। इस विषय की पुष्टि मैं प्रोजेक्ट इंजीनियर से करवाकर आपको उत्तर दूँगा। साथ ही कुछ सत्यापित बुनियादी जानकारी: हम ISO 9001:2015 प्रमाणित फ़ैक्टरी हैं, हमारे पास 30 CNC मशीनें हैं (5-अक्ष मशीनिंग क्षमता सहित), और हम एल्युमिनियम, स्टेनलेस स्टील, टाइटेनियम (Ti-6Al-4V), Inconel 718 तथा 17-4PH जैसी सामग्रियों पर काम करते हैं। कृपया ड्रॉइंग या विस्तृत आवश्यकता भेजें, या अपनी कंपनी का ईमेल पता साझा करें; हमारे इंजीनियर 2 कार्य घंटों के भीतर हर बिंदु की पुष्टि करके उत्तर देंगे।',
+  th: 'รับทราบครับ เรื่องนี้ผมจะส่งให้วิศวกรโปรเจกต์ตรวจสอบและยืนยันให้ครับ ระหว่างนี้ขอเรียนข้อมูลพื้นฐานที่ยืนยันแล้ว: เราเป็นโรงงานที่ได้รับการรับรอง ISO 9001:2015 มีเครื่อง CNC 30 เครื่อง (รวมความสามารถในการกัด 5 แกน) และรับงานวัสดุอะลูมิเนียม สเตนเลส ไทเทเนียม (Ti-6Al-4V) Inconel 718 และ 17-4PH เป็นต้น กรุณาส่งแบบหรือรายละเอียดความต้องการมา หรือแจ้งอีเมลบริษัทของคุณ วิศวกรจะตรวจสอบและตอบกลับเป็นรายข้อภายใน 2 ชั่วโมงทำการครับ',
+  ar: 'فهمت. سأحيل هذا الأمر إلى مهندس المشروع للتأكيد، وأشارككم الآن بعض المعلومات الأساسية المؤكدة: نحن مصنع حاصل على شهادة ISO 9001:2015، ولدينا 30 ماكينة CNC (تشمل قدرة تشغيل خمسة محاور)، ونعمل على مواد مثل الألمنيوم والفولاذ المقاوم للصدأ والتيتانيوم (Ti-6Al-4V) وInconel 718 و17-4PH. يرجى إرسال الرسم أو المتطلبات التفصيلية، أو مشاركة البريد الإلكتروني لشركتكم، وسيقوم مهندس المشروع بالتحقق والرد على كل نقطة خلال ساعتي عمل.',
+  he: 'הבנתי. אעביר את הנושא למהנדס הפרויקט לאישור, ובינתיים אשתף מידע בסיסי מאומת: אנחנו מפעל עם תעודת ISO 9001:2015, יש לנו 30 מכונות CNC (כולל יכולת עיבוד 5 צירים), ואנחנו מעבדים חומרים כמו אלומיניום, נירוסטה, טיטניום (Ti-6Al-4V), Inconel 718 ו-17-4PH. אנא שלחו שרטוט או דרישות מפורטות, או שתפו את כתובת המייל העסקית של החברה, והמהנדס יחזור אליכם עם אישור לכל סעיף תוך 2 שעות עבודה.',
+  el: 'Κατανοητό — θα διαβιβάσω το θέμα στον μηχανικό του έργου για επιβεβαίωση, και σας δίνω ήδη μερικές επιβεβαιωμένες βασικές πληροφορίες: είμαστε εργοστάσιο πιστοποιημένο κατά ISO 9001:2015, διαθέτουμε 30 μηχανές CNC (με δυνατότητα κατεργασίας 5 αξόνων) και κατεργαζόμαστε υλικά όπως αλουμίνιο, ανοξείδωτο χάλυβα, τιτάνιο (Ti-6Al-4V), Inconel 718 και 17-4PH. Στείλτε μας το σχέδιο ή τις αναλυτικές απαιτήσεις, ή μοιραστείτε το εταιρικό σας email, και ο μηχανικός θα επιβεβαιώσει κάθε σημείο εντός 2 εργάσιμων ωρών.',
+  ru: 'Понял вас. Я передам вопрос инженеру проекта для подтверждения, а пока сообщу проверенные базовые сведения: мы завод с сертификацией ISO 9001:2015, у нас 30 станков с ЧПУ (включая 5-осевую обработку), работаем с алюминием, нержавеющей сталью, титаном (Ti-6Al-4V), Inconel 718 и 17-4PH. Пришлите чертёж или подробные требования либо оставьте корпоративный email вашей компании — инженер проверит и ответит по каждому пункту в течение 2 рабочих часов.',
+  de: 'Verstanden — ich gebe das an unseren Projektingenieur zur Bestätigung weiter. Hier bereits einige bestätigte Basisinformationen: Wir sind ein nach ISO 9001:2015 zertifiziertes Werk mit 30 CNC-Maschinen (inklusive 5-Achs-Bearbeitung) und bearbeiten Materialien wie Aluminium, Edelstahl, Titan (Ti-6Al-4V), Inconel 718 und 17-4PH. Bitte senden Sie uns die Zeichnung bzw. Ihre genauen Anforderungen oder nennen Sie uns Ihre Firmen-E-Mail-Adresse; unser Ingenieur bestätigt jeden Punkt innerhalb von 2 Arbeitsstunden.',
+  fr: 'Bien compris — je transmets cette question à notre ingénieur projet pour confirmation. Voici déjà quelques informations de base vérifiées : nous sommes une usine certifiée ISO 9001:2015, équipée de 30 machines CNC (y compris l’usinage 5 axes), et nous usinons l’aluminium, l’acier inoxydable, le titane (Ti-6Al-4V), l’Inconel 718 et le 17-4PH. Merci de nous envoyer le plan ou votre cahier des charges, ou de partager l’e-mail professionnel de votre entreprise ; notre ingénieur confirmera chaque point sous 2 heures ouvrées.',
+  es: 'Entendido — voy a remitir esta consulta a nuestro ingeniero de proyecto para confirmarla. Le adelanto información básica verificada: somos una fábrica certificada ISO 9001:2015, con 30 máquinas CNC (incluido mecanizado de 5 ejes), y mecanizamos aluminio, acero inoxidable, titanio (Ti-6Al-4V), Inconel 718 y 17-4PH. Envíenos el plano, la cantidad o los requisitos detallados, o comparta el correo corporativo de su empresa; nuestro ingeniero confirmará cada punto en un plazo de 2 horas laborables.',
+  pt: 'Entendido — vou encaminhar esta questão ao nosso engenheiro de projeto para confirmação. Adianto já algumas informações básicas verificadas: somos uma fábrica certificada ISO 9001:2015, com 30 máquinas CNC (incluindo usinagem de 5 eixos), e usinamos alumínio, aço inoxidável, titânio (Ti-6Al-4V), Inconel 718 e 17-4PH. Envie-nos o desenho, a quantidade ou os requisitos detalhados, ou partilhe o e-mail corporativo da sua empresa; o nosso engenheiro confirmará cada ponto no prazo de 2 horas úteis.',
+  it: 'Capito — inoltro la questione al nostro ingegnere di progetto per conferma. Nel frattempo le anticipo alcune informazioni di base verificate: siamo un’officina certificata ISO 9001:2015, con 30 macchine CNC (inclusa la lavorazione a 5 assi), e lavoriamo alluminio, acciaio inossidabile, titanio (Ti-6Al-4V), Inconel 718 e 17-4PH. Ci invii il disegno o i requisiti dettagliati, oppure condivida l’email aziendale della sua ditta; il nostro ingegnere confermerà ogni punto entro 2 ore lavorative.',
+  nl: 'Begrepen — ik leg dit voor aan onze projectingenieur ter bevestiging. Alvast enkele geverifieerde basisgegevens: wij zijn een ISO 9001:2015-gecertificeerde fabriek met 30 CNC-machines (inclusief 5-assige bewerking) en bewerken aluminium, roestvrij staal, titanium (Ti-6Al-4V), Inconel 718 en 17-4PH. Stuur ons de tekening of uw gedetailleerde eisen, of deel het zakelijke e-mailadres van uw bedrijf; onze ingenieur bevestigt elk punt binnen 2 werkuren.',
+  pl: 'Rozumiem — przekażę to naszemu inżynierowi projektu do potwierdzenia. Już teraz podaję kilka zweryfikowanych informacji podstawowych: jesteśmy zakładem z certyfikatem ISO 9001:2015, mamy 30 maszyn CNC (w tym obróbkę 5-osiową) i obrabiamy aluminium, stal nierdzewną, tytan (Ti-6Al-4V), Inconel 718 oraz 17-4PH. Prosimy przesłać rysunek lub szczegółowe wymagania albo podać firmowy adres e-mail; nasz inżynier potwierdzi każdy punkt w ciągu 2 godzin roboczych.',
+  tr: 'Anlaşıldı — bu konuyu proje mühendisimize doğrulaması için ileteceğim. Bu arada doğrulanmış bazı temel bilgileri paylaşayım: ISO 9001:2015 belgeli bir fabrikayız, 30 CNC makinemiz var (5 eksen işleme dahil) ve alüminyum, paslanmaz çelik, titanyum (Ti-6Al-4V), Inconel 718 ile 17-4PH gibi malzemeleri işliyoruz. Lütfen çizimi veya ayrıntılı gereksinimlerinizi gönderin ya da şirketinizin kurumsal e-posta adresini paylaşın; mühendisimiz her maddeyi 2 iş saati içinde onaylayarak yanıtlayacaktır.',
+  vi: 'Đã hiểu — tôi sẽ chuyển vấn đề này cho kỹ sư dự án xác nhận. Trong lúc chờ, xin chia sẻ một số thông tin cơ bản đã được xác minh: chúng tôi là nhà máy được chứng nhận ISO 9001:2015, có 30 máy CNC (bao gồm gia công 5 trục), và gia công các vật liệu như nhôm, thép không gỉ, titan (Ti-6Al-4V), Inconel 718 và 17-4PH. Vui lòng gửi bản vẽ hoặc yêu cầu chi tiết, hoặc để lại email công ty; kỹ sư của chúng tôi sẽ xác nhận từng điểm trong vòng 2 giờ làm việc.',
+  id: 'Baik, saya akan teruskan hal ini ke engineer proyek kami untuk dikonfirmasi. Sementara itu, berikut beberapa informasi dasar yang sudah terverifikasi: kami adalah pabrik bersertifikat ISO 9001:2015 dengan 30 mesin CNC (termasuk kemampuan pemesinan 5 sumbu), dan mengerjakan bahan seperti aluminium, baja tahan karat, titanium (Ti-6Al-4V), Inconel 718, dan 17-4PH. Silakan kirimkan gambar atau kebutuhan detail Anda, atau bagikan email perusahaan Anda; engineer kami akan mengonfirmasi setiap poin dalam 2 jam kerja.',
+  ms: 'Faham — saya akan serahkan perkara ini kepada jurutera projek kami untuk pengesahan. Sementara itu, berikut maklumat asas yang telah disahkan: kami ialah kilang bertauliah ISO 9001:2015 dengan 30 mesin CNC (termasuk keupayaan pemesinan 5 paksi), dan memproses bahan seperti aluminium, keluli tahan karat, titanium (Ti-6Al-4V), Inconel 718 dan 17-4PH. Sila hantar lukisan, kuantiti atau keperluan terperinci, atau kongsi emel korporat syarikat anda; jurutera kami akan mengesahkan setiap perkara dalam 2 jam bekerja.',
+  sv: 'Uppfattat — jag vidarebefordrar detta till vår projektingenjör för bekräftelse. Under tiden delar jag några verifierade grunduppgifter: vi är en ISO 9001:2015-certifierad fabrik med 30 CNC-maskiner (inklusive 5-axlig bearbetning) och bearbetar material som aluminium, rostfritt stål, titan (Ti-6Al-4V), Inconel 718 och 17-4PH. Skicka gärna ritningen eller dina detaljerade krav, eller dela företagets e-postadress; vår ingenjör bekräftar varje punkt inom 2 arbetstimmar.',
+  cs: 'Rozumím — předám to našemu projektovému inženýrovi k potvrzení. Mezitím uvádím několik ověřených základních informací: jsme továrna certifikovaná podle ISO 9001:2015, máme 30 CNC strojů (včetně 5osého obrábění) a obrábíme materiály jako hliník, nerezová ocel, titan (Ti-6Al-4V), Inconel 718 a 17-4PH. Pošlete nám prosím výkres nebo podrobné požadavky, případně sdělte firemní e-mail; náš inženýr potvrdí každý bod do 2 pracovních hodin.',
+  ro: 'Am înțeles — voi transmite această solicitare inginerului de proiect pentru confirmare. Între timp, câteva informații de bază verificate: suntem o fabrică certificată ISO 9001:2015, avem 30 de mașini CNC (inclusiv prelucrare în 5 axe) și prelucrăm materiale precum aluminiu, oțel inoxidabil, titan (Ti-6Al-4V), Inconel 718 și 17-4PH. Vă rugăm să trimiteți desenul sau cerințele detaliate ori să furnizați adresa de e-mail a companiei; inginerul nostru va confirma fiecare punct în maximum 2 ore lucrătoare.',
+  uk: 'Зрозуміло — я передам це нашому інженеру проєкту для підтвердження. Тим часом надам перевірені базові відомості: ми — завод із сертифікацією ISO 9001:2015, маємо 30 верстатів ЧПУ (зокрема 5-осьову обробку) і працюємо з алюмінієм, нержавною сталлю, титаном (Ti-6Al-4V), Inconel 718 та 17-4PH. Надішліть, будь ласка, креслення або детальні вимоги чи вкажіть корпоративну електронну пошту; наш інженер підтвердить кожен пункт протягом 2 робочих годин.',
+  fa: 'متوجه شدم — این مورد را برای تأیید به مهندس پروژه ارجاع می‌دهم. در این فاصله چند اطلاعات پایه تأییدشده را خدمتتان می‌رسانم: ما کارخانه دارای گواهی ISO 9001:2015 هستیم، 30 دستگاه CNC داریم (شامل توانایی فرزکاری ۵ محور) و موادی مانند آلومینیوم، فولاد ضدزنگ، تیتانیوم (Ti-6Al-4V)، Inconel 718 و 17-4PH را ماشین‌کاری می‌کنیم. لطفاً نقشه یا نیازمندی‌های دقیق را ارسال کنید یا ایمیل شرکتی خود را در اختیار ما قرار دهید؛ مهندس ما ظرف ۲ ساعت کاری هر مورد را تأیید و پاسخ می‌دهد.',
+  en: 'Understood — let me route this to our project engineer for confirmation. In the meantime, here is some verified background: we are an ISO 9001:2015-certified factory with 30 CNC machines (including 5-axis machining), working with materials such as aluminum, stainless steel, titanium (Ti-6Al-4V), Inconel 718 and 17-4PH. Please send the drawing or your detailed requirements, or share your corporate email — our engineer will confirm each point within 2 business hours.',
 };
 
 function getFallbackReply(userLang, visitorLangRaw) {
@@ -1949,28 +1962,81 @@ async function callWorkersAI({ message, userId, conversationId, ai, model, syste
   }
   messages.push({ role: 'user', content: message });
 
-  const run = ai.run(model, {
-    messages,
-    stream: false,
-    max_tokens: AI_MAX_TOKENS,
-    temperature: AI_TEMPERATURE,
-  });
-
-  // env.AI.run 不接受外部 AbortSignal；用 Promise.race 做软超时，
-  // 底层调用无法真正取消，但能在超时后提前返回错误，避免 Worker 一直被挂住。
-  const timer = new Promise((_, reject) => {
-    setTimeout(() => reject(Object.assign(new Error('Workers AI timeout'), { name: 'AbortError' })), timeoutMs || AI_TIMEOUT_MS);
-  });
-
-  const response = await Promise.race([run, timer]);
-
-  const content = extractAiText(response);
-  if (!content || !content.trim()) {
-    throw new Error('Workers AI returned empty content');
+  // 候选模型链：主模型 → 备选模型（2026-12-30 加）
+  const models = [];
+  if (model) models.push(model);
+  for (const m of AI_MODEL_FALLBACKS) {
+    if (m && !models.includes(m)) models.push(m);
   }
+  if (!models.length) models.push(AI_MODEL_DEFAULT);
 
-  // conversationId：Workers AI 无服务端会话，仅回传原值供前端/日志标识，不承担记忆职责
-  return { content, conversationId: conversationId || userId };
+  const totalMs = timeoutMs || AI_TIMEOUT_MS;
+
+  // env.AI.run 不接受外部 AbortSignal；用软超时 Promise 保证最坏情况按时返回，
+  // 底层调用无法真正取消，但能在超时后提前报错降级。
+  // 并行抢答：主模型超 AI_HEDGE_DELAY_MS 未回、或快速报错，就启动下一个候选模型；
+  // 谁先返回非空内容谁胜，其余结果丢弃。
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let nextIdx = 0;
+    let pending = 0;
+    let hedgeTimer = null;
+    let lastErr = null;
+
+    const finish = (fn, arg) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(overallTimer);
+      if (hedgeTimer) clearTimeout(hedgeTimer);
+      fn(arg);
+    };
+
+    const launch = (idx) => {
+      const m = models[idx];
+      const t0 = Date.now();
+      pending++;
+      Promise.resolve()
+        .then(() => ai.run(m, {
+          messages,
+          stream: false,
+          max_tokens: AI_MAX_TOKENS,
+          temperature: AI_TEMPERATURE,
+        }))
+        .then((response) => {
+          const content = extractAiText(response);
+          if (!content || !content.trim()) throw new Error('Workers AI returned empty content');
+          console.log('Workers AI ok via ' + m + ' in ' + (Date.now() - t0) + 'ms' + (idx > 0 ? ' (hedge)' : ''));
+          finish(resolve, { content, conversationId: conversationId || userId });
+        })
+        .catch((err) => {
+          pending--;
+          if (settled) return;
+          lastErr = err;
+          console.warn('Workers AI failed [' + m + '] after ' + (Date.now() - t0) + 'ms: ' + ((err && err.message) || err));
+          // 该模型快速失败：立刻补上下一个候选；全部失败则把最后一个错误抛给上层
+          if (nextIdx < models.length) {
+            launch(nextIdx++);
+          } else if (pending === 0) {
+            finish(reject, lastErr);
+          }
+        });
+    };
+
+    const overallTimer = setTimeout(() => {
+      finish(reject, Object.assign(new Error('Workers AI timeout'), { name: 'AbortError' }));
+    }, totalMs);
+
+    launch(nextIdx++);
+    if (models.length > 1) {
+      hedgeTimer = setTimeout(() => {
+        if (settled) return;
+        if (nextIdx < models.length) {
+          console.log('Workers AI slow (>' + AI_HEDGE_DELAY_MS + 'ms) — hedging with ' + models[nextIdx]);
+          launch(nextIdx++);
+        }
+      }, Math.min(AI_HEDGE_DELAY_MS, Math.max(1000, totalMs - 4000)));
+    }
+  });
 }
 
 // ============================================================
